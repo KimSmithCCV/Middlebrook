@@ -8438,3 +8438,7 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   .map-drawer .pin.is-sheet .pin-ring { animation-duration: 1.5s; background: rgba(245, 239, 229, 0.5); }
   .map-photo:has(.pin-trail.is-sheet) .map-trail { opacity: 1; }
 }
+/* Press page reordered (December 29, 2026, client): In the news first, then At a glance, then Media inquiries at the bottom */
+.press-glance { margin: 0 auto 88px; }
+@media (max-width: 980px) { .press-glance { margin-top: 0; margin-bottom: 56px; } }
+.press-news + .press-main { border-top: 1px solid var(--line); }
