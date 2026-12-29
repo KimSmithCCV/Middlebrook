@@ -8480,3 +8480,6 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 @media (max-width: 900px) {
   .press-list { grid-template-columns: 1fr; margin-top: 56px; padding-top: 40px; }
 }
+/* Walk Main Street business cards (December 29, 2026, client): every card in a row the same height, even when a name runs to three lines */
+.tw-shops li { display: flex; }
+.tw-shops a { box-sizing: border-box; min-height: 143px; }
