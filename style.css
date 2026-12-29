@@ -8410,3 +8410,18 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 }
 /* When the map tab hides (its map is on screen), View Homes stays centered on its own */
 @media (max-width: 720px) { .side-tabs .map-tab.is-hidden { display: none; } }
+/* Full map on phones bigger (December 28, 2026, client: pins overlapping): the title and close button float over the sky
+   instead of taking a bar, and the map is a fifth larger than the screen height (a short scroll shows its bottom edge) */
+@media (orientation: landscape) and (max-height: 500px), (max-width: 720px) and (orientation: portrait) {
+  .map-drawer { position: fixed; }
+  .map-drawer-header { position: absolute; top: 0; left: 0; right: 0; z-index: 6; padding: 8px 14px 18px 20px; border: 0; background: linear-gradient(180deg, rgba(244, 239, 228, 0.92) 0%, rgba(244, 239, 228, 0.6) 60%, rgba(244, 239, 228, 0) 100%); pointer-events: none; }
+  .map-drawer-header > * { pointer-events: auto; }
+  .map-drawer-header h2 { font-size: 16px; }
+  .map-drawer-body { padding: 6px 8px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .map-drawer-map { width: min(100%, calc((100vh - 12px) * 16 / 9 * 1.2)); }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .map-drawer-map { width: min(100%, calc((100vw - 12px) * 16 / 9 * 1.2)); }
+}
