@@ -366,6 +366,7 @@ window.MIDDLEBROOK_MAP = {
   drawer.innerHTML = `
     <div class="map-drawer-header">
       <h2 class="serif" id="map-drawer-title">Explore the Agrihood</h2>
+      <button class="map-list-toggle" type="button" aria-expanded="false">List</button>
       <button class="map-drawer-close" type="button" aria-label="Close map">${icon.close}</button>
     </div>
     <div class="map-drawer-body">
@@ -373,6 +374,15 @@ window.MIDDLEBROOK_MAP = {
         <div class="map-photo" style="background-image: url('${esc(map.image)}')">${renderPins()}</div>
       </div>
       <p class="map-drawer-hint">Tap a glowing pin to learn more.</p>
+    </div>
+    <div class="map-list" aria-label="Places on the map">
+      <ul>${map.pins.filter((pin) => pin.details).map((pin) => {
+        const photo = (pin.details.photos || [])[0];
+        return `<li><button type="button" data-list-pin="${esc(pin.name)}">${photo ? `<img src="${esc(photo.src)}" alt="" loading="lazy">` : '<span></span>'}<span><span class="map-list-name">${esc(pin.name)}</span>${pin.details.walkTime ? `<span class="map-list-walk">${esc(pin.details.walkLabel || 'Walk time')}: ${esc(pin.details.walkTime)}</span>` : ''}</span></button></li>`;
+      }).join('')}</ul>
+    </div>
+    <div class="map-sheet" role="region" aria-label="Place details">
+      <button class="map-sheet-close" type="button" aria-label="Close details">${icon.close}</button>
     </div>`;
 
   // "View Homes" tab: a plain link to the Homes for Sale page, stacked with the map tab (left off on that page itself)
@@ -389,11 +399,91 @@ window.MIDDLEBROOK_MAP = {
 
   document.body.append(sideTabs, drawer);
 
+  // Upright phones (December 28, 2026, client): big upright map you drag around, cards in a bottom sheet, and a List
+  const uprightPhone = window.matchMedia('(max-width: 720px) and (orientation: portrait)');
+  const body = drawer.querySelector('.map-drawer-body');
+  const sheet = drawer.querySelector('.map-sheet');
+  const list = drawer.querySelector('.map-list');
+  const listToggle = drawer.querySelector('.map-list-toggle');
+  let sheetPin = null;
+
+  const closeSheet = () => {
+    if (!sheetPin) return;
+    const card = sheet.querySelector('.pin-tooltip');
+    if (card) sheetPin.append(card); // the card goes back inside its pin
+    sheetPin.classList.remove('is-sheet', 'is-active');
+    sheetPin = null;
+    sheet.classList.remove('is-open');
+  };
+  const openSheet = (pin) => {
+    closeSheet();
+    const card = pin.querySelector('.pin-tooltip');
+    if (!card) return;
+    sheetPin = pin;
+    pin.classList.add('is-sheet');
+    sheet.append(card);
+    sheet.scrollTop = 0;
+    sheet.classList.add('is-open');
+    // Keep the tapped pin in view above the card: slide the map so the pin sits in the open space at the top
+    const pinBox = pin.getBoundingClientRect();
+    const bodyBox = body.getBoundingClientRect();
+    const sheetTop = sheet.getBoundingClientRect().top;
+    if (pinBox.bottom > sheetTop - 16 || pinBox.top < bodyBox.top + 70) {
+      body.scrollTop += (pinBox.top + pinBox.height / 2) - (bodyBox.top + 70 + (sheetTop - bodyBox.top - 70) / 2);
+    }
+    if (pinBox.left < bodyBox.left + 20 || pinBox.right > bodyBox.right - 20) {
+      body.scrollLeft += (pinBox.left + pinBox.width / 2) - (bodyBox.left + bodyBox.width / 2);
+    }
+  };
+  // Centers the view on a spot given in percent of the map (left, top)
+  const centerOn = (left, top) => {
+    const mapBox = drawer.querySelector('.map-drawer-map');
+    body.scrollLeft = mapBox.offsetWidth * left / 100 - body.clientWidth / 2;
+    body.scrollTop = mapBox.offsetHeight * top / 100 - body.clientHeight / 2;
+  };
+  const centerOnPin = (pin) => centerOn(parseFloat(pin.style.left), parseFloat(pin.style.top));
+  const setList = (open) => {
+    list.classList.toggle('is-open', open);
+    listToggle.setAttribute('aria-expanded', String(open));
+    listToggle.textContent = open ? 'Map' : 'List';
+    if (open) closeSheet();
+  };
+
+  drawer.querySelectorAll('.pin-featured').forEach((pin) => {
+    pin.addEventListener('click', (event) => {
+      if (!uprightPhone.matches || event.target.closest('a, button')) return;
+      event.stopPropagation();
+      if (sheetPin === pin) closeSheet(); else openSheet(pin);
+    }, true);
+  });
+  sheet.querySelector('.map-sheet-close').addEventListener('click', closeSheet);
+  // A tap on the map away from any pin closes the card
+  body.addEventListener('click', (event) => {
+    if (uprightPhone.matches && !event.target.closest('.pin')) closeSheet();
+  });
+  listToggle.addEventListener('click', () => setList(!list.classList.contains('is-open')));
+  list.querySelectorAll('[data-list-pin]').forEach((item) => {
+    item.addEventListener('click', () => {
+      const pin = Array.from(drawer.querySelectorAll('.pin-featured')).find((p) => p.getAttribute('aria-label') === item.dataset.listPin);
+      setList(false);
+      if (pin) {
+        centerOnPin(pin);
+        openSheet(pin);
+      }
+    });
+  });
+
   const openDrawer = () => {
     drawer.showModal();
     document.body.classList.add('map-drawer-open');
+    if (uprightPhone.matches) {
+      setList(false);
+      closeSheet();
+      requestAnimationFrame(() => centerOn(56.7, 62)); // The Town Center
+    }
   };
   const closeDrawer = () => drawer.close();
+  drawer.addEventListener('close', closeSheet);
 
   tab.addEventListener('click', openDrawer);
   drawer.querySelector('.map-drawer-close').addEventListener('click', closeDrawer);
@@ -417,6 +507,11 @@ window.MIDDLEBROOK_MAP = {
       const pin = name && Array.from(drawer.querySelectorAll('.pin')).find((p) => p.getAttribute('aria-label') === name);
       if (pin) {
         requestAnimationFrame(() => {
+          if (uprightPhone.matches) {
+            centerOnPin(pin);
+            if (pin.classList.contains('pin-featured')) openSheet(pin);
+            return;
+          }
           // Phones scroll the map sideways, so bring the pin into view there; on larger screens the whole map already shows
           if (window.matchMedia('(max-width: 720px)').matches) pin.scrollIntoView({ block: 'nearest', inline: 'center' });
           if (pin.classList.contains('pin-featured')) pin.focus({ preventScroll: true });

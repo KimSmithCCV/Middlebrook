@@ -471,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // On phones the map scrolls sideways, so a card near the edge got cut off: slide the map until the open card shows
       if (window.matchMedia('(max-width: 720px), (orientation: landscape) and (max-height: 500px)').matches) {
         setTimeout(() => {
-          if (pin.classList.contains('is-active')) tooltip.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+          if (pin.classList.contains('is-active') && !tooltip.closest('.map-sheet')) tooltip.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
         }, 60);
       }
     }
