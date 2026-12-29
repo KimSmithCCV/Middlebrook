@@ -144,12 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const listedBy = home.agent ? `Listed by ${formatCopy(home.agent)}` : '';
       // Agent emails open with the address already in the subject line
       const contacts = (home.contacts || []).filter((person) => person.email);
-      const contactLinks = contacts.map((person) => {
-        const subject = encodeURIComponent(`Tour request: ${title}, Middlebrook`);
-        return `<a href="mailto:${escapeHtml(person.email)}?subject=${subject}">${formatCopy(person.name)}</a>`;
-      });
-      const contactLine = contactLinks.length
-        ? `<p class="listing-contact">Schedule a tour with ${contactLinks.length > 1 ? `${contactLinks.slice(0, -1).join(', ')} or ${contactLinks[contactLinks.length - 1]}` : contactLinks[0]}</p>`
+      // December 29, 2026 (client): one plain "Schedule a tour" link to the first contact (Kalen for Peoples Company homes)
+      const contactLine = contacts.length
+        ? `<p class="listing-contact"><a href="mailto:${escapeHtml(contacts[0].email)}?subject=${encodeURIComponent(`Tour request: ${title}, Middlebrook`)}">Schedule a tour</a></p>`
         : '';
       const link = home.link && !/^https?:/.test(home.link)
         ? `<a href="${escapeHtml(home.link)}" class="underline-link">${formatCopy(home.linkText || 'View listing')}</a>`
