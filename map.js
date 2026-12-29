@@ -25,10 +25,6 @@ window.MIDDLEBROOK_MAP = {
     { top: 61, left: 59.3, name: 'Historic Cumming', label: true },
     // West Des Moines: text on the map over the city on the horizon (client, December 28, 2026)
     { top: 24, left: 62, name: 'West Des Moines', label: true },
-    // Future neighborhoods: text on the map, no dot or card (client, October 28, 2026)
-    { top: 73.1, left: 38.5, name: 'Future neighborhood', label: true },
-    { top: 79.7, left: 14.6, name: 'Future neighborhood', label: true },
-    { top: 78.1, left: 75.8, name: 'Future neighborhood', label: true },
     // Positions placed by the client on October 28, 2026 (marked-up screenshot). Walk times are left off until measured.
     {
       top: 85.6, left: 27,
