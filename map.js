@@ -369,7 +369,6 @@ window.MIDDLEBROOK_MAP = {
       <button class="map-drawer-close" type="button" aria-label="Close map">${icon.close}</button>
     </div>
     <div class="map-drawer-body">
-      <p class="map-drawer-turn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 14a9 9 0 0 0 6 7"/><path d="M3 18v-4h4"/></svg>Turn your phone sideways to see the whole map, or swipe across it.</p>
       <div class="map-drawer-map">
         <div class="map-photo" style="background-image: url('${esc(map.image)}')">${renderPins()}</div>
       </div>
