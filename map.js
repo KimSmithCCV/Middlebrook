@@ -23,6 +23,8 @@ window.MIDDLEBROOK_MAP = {
   pins: [
     // West Des Moines: text on the map over the city on the horizon (client, December 28, 2026)
     { top: 24, left: 62, name: 'West Des Moines', label: true },
+    // Cumming: text label on the full-screen (pull-out) map only, where Historic Cumming was (client, December 29, 2026)
+    { top: 61, left: 59.3, name: 'Cumming', label: true },
     // Positions placed by the client on October 28, 2026 (marked-up screenshot). Walk times are left off until measured.
     {
       top: 85.6, left: 27,

@@ -8483,3 +8483,6 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 /* Walk Main Street business cards (December 29, 2026, client): every card in a row the same height, even when a name runs to three lines */
 .tw-shops li { display: flex; }
 .tw-shops a { box-sizing: border-box; min-height: 143px; }
+/* Map: the Cumming label shows only on the full-screen pull-out map (client, December 29, 2026) */
+.map-label[data-label="Cumming"] { display: none; }
+.map-drawer .map-label[data-label="Cumming"] { display: block; }
