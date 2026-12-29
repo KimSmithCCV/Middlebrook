@@ -20,7 +20,8 @@
   const STATUS = {
     'For Sale': { key: 'sale', label: 'For sale' },
     Pending: { key: 'pending', label: 'Pending' },
-    Reserved: { key: 'reserved', label: 'Reserved' },
+    // Groov's Reserved lots show as Pending; the Reserved category was removed (client, December 29, 2026)
+    Reserved: { key: 'pending', label: 'Pending' },
     Sold: { key: 'sold', label: 'Sold' }
   };
   const GRADE = { Standard: 'Flat lot', Walkout: 'Walkout lot: the lower level opens onto the backyard', Daylight: 'Daylight lot: larger lower-level windows' };
