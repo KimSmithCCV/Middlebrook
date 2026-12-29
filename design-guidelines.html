@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design Guidelines &amp; Philosophy | Middlebrook Agrihood, Cumming, Iowa</title>
+<title>Design Guidelines &amp; Philosophy | Middlebrook, Cumming, IA</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Design guidelines for Great Western Crossing at Middlebrook: front porches, pitched roofs, and garages that never dominate, inspired by historic Des Moines.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Middlebrook Agrihood">
+<meta property="og:title" content="Design Guidelines &amp; Philosophy | Middlebrook, Cumming, IA">
+<meta property="og:description" content="Design guidelines for Great Western Crossing at Middlebrook: front porches, pitched roofs, and garages that never dominate, inspired by historic Des Moines.">
+<meta property="og:url" content="https://middlebrookfarm.com/design-guidelines.html">
+<meta property="og:image" content="https://middlebrookfarm.com/images/share/design-guidelines.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,6 +24,8 @@
 </head>
 <body class="nav-light">
   <div class="page-wrap">
+    <!-- Top bar above the menu: Upcoming Events, Farm Stand, Open Houses. The words live in this-week.js; edit that file, not this markup. -->
+    <div class="topbar" data-topbar hidden></div>
     <header class="nav" data-nav>
       <a href="index.html" class="nav-brand" aria-label="Middlebrook home">
         <img class="nav-logo nav-logo--white" src="images/brand/middlebrook-logo-white.png" width="1200" height="220" alt=""><img class="nav-logo nav-logo--ink" src="images/brand/middlebrook-logo-ink.png" width="1200" height="220" alt="">
@@ -36,8 +50,7 @@
               <div class="nav-panel-inner">
                 <div class="nav-panel-intro">
                   <p class="serif nav-panel-title">Our Story</p>
-                  <p class="nav-panel-text">Middlebrook is an established Agrihood in Cumming, Iowa, where homes of every size and price point share the same streets, connected by front porches, walking paths, and events on the Farm.</p>
-                  <a href="#" class="underline-link">About Middlebrook</a>
+                  <p class="nav-panel-text">Middlebrook is Iowa’s first Agrihood, where development and agriculture grow together, connected by walking paths, Main Street, and The Farm.</p>
                 </div>
                 <div class="nav-panel-links">
                   <ul class="nav-panel-list">
@@ -47,7 +60,7 @@
                     <li><a href="our-team.html">Our Team</a></li>
                   </ul>
                 </div>
-                <a href="#" class="nav-feature">
+                <a href="index.html#map" class="nav-feature">
                   <img src="images/Interactive-Map/Townhomes/09-middlebrook-homestead-townhomes-aerial.webp" alt="" loading="lazy" decoding="async">
                   <span class="nav-feature-caption">Middlebrook from above</span>
                 </a>
@@ -74,6 +87,7 @@
                       <li><a href="villas.html">The Villas</a></li>
                       <li><a href="cottages.html">The Cottages</a></li>
                       <li><a href="townhomes.html">The Townhomes</a></li>
+                      <li><a href="live-work-townhomes.html">The LiveWork Townhomes</a></li>
                       <li><a href="middlebrook-lofts.html">The Lofts</a></li>
                       <li><a href="lots.html">Lots</a></li>
                     </ul>
@@ -87,7 +101,7 @@
                     </ul>
                   </div>
                 </div>
-                <a href="#" class="nav-feature">
+                <a href="townhomes.html" class="nav-feature">
                   <img src="images/Interactive-Map/Townhomes/01-middlebrook-homestead-townhomes-aerial-at-sunset.webp" alt="" loading="lazy" decoding="async">
                   <span class="nav-feature-caption">The Townhomes</span>
                 </a>
@@ -95,6 +109,33 @@
             </div>
           </li>
 
+          <li class="nav-item">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-invest">
+              Open Your Business<svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+            </button>
+            <div class="nav-panel" id="menu-invest">
+              <div class="nav-panel-inner">
+                <div class="nav-panel-intro">
+                  <p class="serif nav-panel-title">If you dream it, you can build it</p>
+                  <p class="nav-panel-text">Boutique and commercial space opportunities throughout Middlebrook, from storefront leasing in our Town Center to large-scale commercial sites and open ground across the development.</p>
+                  <a href="vision-board.html" class="underline-link">Vision Board</a>
+                </div>
+                <div class="nav-panel-links">
+                  <ul class="nav-panel-list">
+                    <li><a href="town-center.html">Town Center Vacancies &amp; Ground</a></li>
+                    <li><a href="live-work-townhomes.html">LiveWork Townhomes</a></li>
+                    <li><a href="market-hall.html">Market Hall</a></li>
+                    <li><a href="middlebrook-west-commercial.html">Middlebrook West Commercial</a></li>
+                    <li><a href="great-western-crossing-commercial.html">Great Western Crossing Commercial</a></li>
+                  </ul>
+                </div>
+                <a href="middlebrook-town-center.html" class="nav-feature">
+                  <img src="images/town-center/middlebrook-town-center-farm-aerial-sunset-small.webp" alt="" loading="lazy" decoding="async">
+                  <span class="nav-feature-caption">Town Center</span>
+                </a>
+              </div>
+            </div>
+          </li>
           <li class="nav-item">
             <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-visit">
               Visit<svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
@@ -104,23 +145,25 @@
                 <div class="nav-panel-intro">
                   <p class="serif nav-panel-title">Spend the day</p>
                   <p class="nav-panel-text">Local shops, dining, trails, and green space, all connected by walkable streets and paths.</p>
-                  <a href="#" class="nav-feature">
+                  <a href="town-garden.html" class="nav-feature">
                     <img src="images/middlebrook-farm-celosia-field-mercantile-schoolhouse.jpg" alt="" loading="lazy" decoding="async">
                     <span class="nav-feature-caption">The Farm</span>
                   </a>
                 </div>
                 <div class="nav-panel-links">
                   <div class="nav-panel-group">
-                    <p class="nav-panel-label">Shop &amp; Dine</p>
                     <ul class="nav-panel-list">
                       <li><a href="middlebrook-town-center.html">The Town Center</a></li>
-                      <li><a href="wilsons-orchard-and-farm.html">Wilson's Orchard &amp; Farm</a></li>
+                    </ul>
+                    <p class="nav-panel-label nav-panel-label--after">Shop &amp; Dine</p>
+                    <ul class="nav-panel-list">
+                      <li><a href="bloom-play-co.html">Bloom Play Co.</a></li>
+                      <li><a href="cups-and-cones.html">Cups &amp; Cones Ice Cream Shoppe</a></li>
+                      <li><a href="the-farmstand.html">The Farmstand by Manastash Mercantile</a></li>
+                      <li><a href="freebird-and-co.html">FreeBird &amp; Co.</a></li>
                       <li><a href="the-merc.html">The Merc</a></li>
-                      <li><a href="the-farmstand.html">The Farmstand</a></li>
-                      <li><a href="cups-and-cones.html">Cups &amp; Cones</a></li>
-                      <li><a href="bloom-play-co.html">Bloom</a></li>
-                      <li><a href="freebird-and-co.html">FreeBird &amp; Co</a></li>
                       <li><a href="reese-marie-salon.html">Reese Marie Salon</a></li>
+                      <li><a href="wilsons-orchard-and-farm.html">Wilson's Orchard &amp; Farm</a></li>
                     </ul>
                   </div>
                   <div class="nav-panel-group">
@@ -135,8 +178,8 @@
                   <div class="nav-panel-group">
                     <p class="nav-panel-label">Stay</p>
                     <ul class="nav-panel-list">
-                      <li><a href="middlebrook-farmhouse.html">The Farmhouse Airbnb</a></li>
-                      <li><a href="middlebrook-vacation-rental.html">Luxury Vacation Airbnb</a></li>
+                      <li><a href="middlebrook-farmhouse.html">The Farmhouse Vacation Rental</a></li>
+                      <li><a href="middlebrook-vacation-rental.html">Luxury Vacation Rental</a></li>
                     </ul>
                   </div>
                 </div>
@@ -152,18 +195,22 @@
               <div class="nav-panel-inner">
                 <div class="nav-panel-intro">
                   <p class="serif nav-panel-title">Gather often</p>
-                  <p class="nav-panel-text">Live music, seasonal festivals, and dinners on the Farm Grounds bring neighbors and visitors together.</p>
-                  <a href="#" class="underline-link">Event Calendar</a>
+                  <p class="nav-panel-text">Live music, seasonal festivals, and dinners on The Farm Grounds bring neighbors and visitors together.</p>
                 </div>
                 <div class="nav-panel-links">
-                  <ul class="nav-panel-list">
-                    <li><a href="fridays-at-the-farm.html">Fridays at the Farm</a></li>
-                    <li><a href="smoke-and-sip-bbq-festival.html">Smoke &amp; Sip BBQ Festival</a></li>
-                    <li><a href="farm-to-table-dinners.html">Farm to Table Dinners</a></li>
-                    <li><a href="porchfest.html">Porchfest</a></li>
-                  </ul>
+                  <div class="nav-panel-group">
+                    <ul class="nav-panel-list">
+                      <li><a href="events.html">Event Calendar</a></li>
+                    </ul>
+                    <p class="nav-panel-label nav-panel-label--after">Seasonal Events</p>
+                    <ul class="nav-panel-list">
+                      <li><a href="fridays-at-the-farm.html">Fridays at the Farm</a></li>
+                      <li><a href="smoke-and-sip-bbq-festival.html">Smoke &amp; Sip BBQ Festival</a></li>
+                      <li><a href="porchfest.html">Porchfest</a></li>
+                    </ul>
+                  </div>
                 </div>
-                <a href="farm-to-table-dinners.html" class="nav-feature">
+                <a href="events.html#farm-to-table" class="nav-feature">
                   <img src="images/home/hero/middlebrook-home-hero-farm-to-table.webp" alt="" loading="lazy" decoding="async">
                   <span class="nav-feature-caption">Farm to Table Dinners</span>
                 </a>
@@ -179,7 +226,7 @@
               <div class="nav-panel-inner">
                 <div class="nav-panel-intro">
                   <p class="serif nav-panel-title">Host your event</p>
-                  <p class="nav-panel-text">Celebrate at the Farmhouse and Farm Grounds, book The Merc for a private event, or plan a photo session on The Farm.</p>
+                  <p class="nav-panel-text">Celebrate at The Farmhouse and Farm Grounds, book The Merc for a private event, or plan a photo session on The Farm.</p>
                 </div>
                 <div class="nav-panel-links">
                   <ul class="nav-panel-list">
@@ -191,33 +238,6 @@
                 <a href="farmhouse-and-farm-grounds.html" class="nav-feature">
                   <img src="images/middlebrook-farmhouse-event-live-music.webp" alt="" loading="lazy" decoding="async">
                   <span class="nav-feature-caption">The Farmhouse</span>
-                </a>
-              </div>
-            </div>
-          </li>
-          <li class="nav-item">
-            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-invest">
-              Open Your Business<svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
-            </button>
-            <div class="nav-panel" id="menu-invest">
-              <div class="nav-panel-inner">
-                <div class="nav-panel-intro">
-                  <p class="serif nav-panel-title">If you dream it, you can build it</p>
-                  <p class="nav-panel-text">Boutique and commercial space opportunities throughout Middlebrook, from storefront leasing in our Town Center to large-scale commercial sites and open ground across the development.</p>
-                  <a href="vision-board.html" class="underline-link">Vision Board</a>
-                </div>
-                <div class="nav-panel-links">
-                  <ul class="nav-panel-list">
-                    <li><a href="town-center.html">Town Center Vacancies &amp; Ground</a></li>
-                    <li><a href="live-work-townhomes.html">Live-Work Townhomes</a></li>
-                    <li><a href="market-hall.html">Market Hall</a></li>
-                    <li><a href="middlebrook-west-commercial.html">Middlebrook West Commercial</a></li>
-                    <li><a href="#">Great Western Crossing Commercial</a></li>
-                  </ul>
-                </div>
-                <a href="middlebrook-town-center.html" class="nav-feature">
-                  <img src="images/town-center/middlebrook-town-center-main-street-solar-roof-aerial-small.webp" alt="" loading="lazy" decoding="async">
-                  <span class="nav-feature-caption">Town Center</span>
                 </a>
               </div>
             </div>
@@ -236,7 +256,7 @@
           <div class="text-hero-head">
             <div>
               <p class="eyebrow eyebrow-mustard">Live &amp; Build · Design Guidelines &amp; Philosophy</p>
-              <h1 class="serif text-hero-title" id="dg-title">Porches first. Garages second.</h1>
+              <h1 class="serif text-hero-title" id="dg-title">Porches first, garages second</h1>
             </div>
             <p class="text-hero-lede">Great Western Crossing takes its cues from Des Moines’ most treasured historic neighborhoods, like Beaverdale, Waveland Park, Waterbury, and South of Grand. Every home is its own, and every home shares the same front porch, pitched roof, and welcoming front door.</p>
           </div>
@@ -250,8 +270,8 @@
       <section class="dg-why" aria-labelledby="dg-why-title">
         <div class="dg-why-inner">
           <div class="dg-why-copy">
-            <h2 class="serif" id="dg-why-title">Built at the human scale</h2>
-            <p class="body-copy">The vision for Great Western Crossing centers on authentic architecture and a neighborhood built at the human scale, reinforced by Middlebrook’s agricultural amenities. Proper scale and proportion, combined with authentic details and variety along the street, create places to be treasured for generations.</p>
+            <h2 class="serif" id="dg-why-title">Built for walking, not driving</h2>
+            <p class="body-copy">The vision for Great Western Crossing centers on authentic architecture and a neighborhood sized for people on foot: homes close to the sidewalk, porches and front doors facing the street, with garages second. Middlebrook’s farm adds to it. Proper scale and proportion, combined with authentic details and variety along the street, create places to be treasured for generations.</p>
             <p class="body-copy">Modern and traditional farmhouse styles fit the Agrihood’s character, alongside the craftsman bungalows and brick Tudors of historic Des Moines. Celebrating each home’s own details and textures lets modern, transitional, and traditional styles sit side by side.</p>
             <p class="dg-why-architect">Learn more about the thought and inspiration that went into designing the style for the Middlebrook Agrihood. Our architect, JP Curran, shares his ideas, drawings, and references that influenced the look and architectural design standards that connect the development to agriculture and make each neighborhood unique throughout the community.</p>
             <span class="meadow-links dg-links">
@@ -273,7 +293,7 @@
         <div class="dg-styles-inner">
           <div class="dg-styles-head">
             <h2 class="serif" id="dg-styles-title">Four styles, one street</h2>
-            <p>Unless a lot calls for a specific style, choose one of four. Stay true to it: massing, materials, window grids, and roof pitches all follow the style’s long-established patterns.</p>
+            <p>Unless a lot calls for a specific style, choose one of four. Massing, materials, window grids, and roof pitches all follow the style’s long-established patterns.</p>
           </div>
           <div class="dg-tabs" role="tablist" aria-label="Architectural styles">
             <button type="button" role="tab" id="tab-farmhouse" aria-controls="panel-farmhouse" aria-selected="true">Vernacular Farmhouse</button>
@@ -298,14 +318,17 @@
                 </ol>
               </div>
             </div>
-            <figure class="dg-massing">
-              <img src="images/design-guidelines/middlebrook-style-vernacular-farmhouse-massing.jpg" width="1874" height="404" alt="Three massing models of a farmhouse: cross gable, front gable, and side gable" loading="lazy" decoding="async">
-              <figcaption><span>Cross gable</span><span>Front gable</span><span>Side gable</span></figcaption>
-            </figure>
-            <div class="dg-examples" data-lightbox-group>
+            <div class="dg-style-row">
+              <figure class="dg-massing dg-massing--key" role="img" aria-label="Three massing models of a farmhouse: cross gable, front gable, and side gable">
+                <div><img src="images/design-guidelines/middlebrook-style-vernacular-farmhouse-massing-1.webp" alt="" loading="lazy" decoding="async"><span>Cross gable</span></div>
+                <div><img src="images/design-guidelines/middlebrook-style-vernacular-farmhouse-massing-2.webp" alt="" loading="lazy" decoding="async"><span>Front gable</span></div>
+                <div><img src="images/design-guidelines/middlebrook-style-vernacular-farmhouse-massing-3.webp" alt="" loading="lazy" decoding="async"><span>Side gable</span></div>
+              </figure>
+              <div class="dg-examples" data-lightbox-group>
               <img src="images/design-guidelines/middlebrook-style-vernacular-farmhouse-example-1.jpg" alt="A white two-story farmhouse with a wide front porch and a picket fence" loading="lazy" decoding="async">
               <img src="images/design-guidelines/middlebrook-style-vernacular-farmhouse-example-2.jpg" alt="A dark gray farmhouse with a metal roof, a tall chimney, and a deep porch" loading="lazy" decoding="async">
               <img src="images/design-guidelines/middlebrook-style-vernacular-farmhouse-example-3.jpg" alt="A white farmhouse with a wraparound porch and a stone path" loading="lazy" decoding="async">
+            </div>
             </div>
           </div>
 
@@ -315,7 +338,7 @@
                 <img src="images/design-guidelines/middlebrook-style-waveland-park-craftsman-drawing.jpg" width="1617" height="816" alt="Drawing of a craftsman bungalow with a deep porch on masonry piers, a low gable roof, and a shed dormer, with five numbered features" loading="lazy" decoding="async">
               </figure>
               <div class="dg-panel-copy">
-                <p class="body-copy">The early 20th century craftsman grew from the English Arts and Crafts movement, and the bungalow quickly spread across the country. Waveland Park, Drake, and Beaverdale all have a healthy stock of them. Most mix wood cladding and trim with brick or stone accents and foundations.</p>
+                <p class="body-copy">The early 20th century craftsman grew from the English Arts and Crafts movement, and the bungalow quickly spread across the country. In Des Moines, the Waveland Park, Drake, and Beaverdale neighborhoods all have a healthy stock of them. Most mix wood cladding and trim with brick or stone accents and foundations.</p>
                 <ol class="dg-traits">
                   <li>Functional porches, full or partial width, on piers, columns, or both</li>
                   <li>Low-pitched gable roofs, side or front facing</li>
@@ -325,13 +348,16 @@
                 </ol>
               </div>
             </div>
-            <figure class="dg-massing">
-              <img src="images/design-guidelines/middlebrook-style-waveland-park-craftsman-massing.jpg" width="1858" height="404" alt="Three massing models of a craftsman: side gable, front gable, and hip roof" loading="lazy" decoding="async">
-              <figcaption><span>Side gable</span><span>Front gable</span><span>Hip roof</span></figcaption>
-            </figure>
-            <div class="dg-examples" data-lightbox-group>
+            <div class="dg-style-row">
+              <figure class="dg-massing dg-massing--key" role="img" aria-label="Three massing models of a craftsman: side gable, front gable, and hip roof">
+                <div><img src="images/design-guidelines/middlebrook-style-waveland-park-craftsman-massing-1.webp" alt="" loading="lazy" decoding="async"><span>Side gable</span></div>
+                <div><img src="images/design-guidelines/middlebrook-style-waveland-park-craftsman-massing-2.webp" alt="" loading="lazy" decoding="async"><span>Front gable</span></div>
+                <div><img src="images/design-guidelines/middlebrook-style-waveland-park-craftsman-massing-3.webp" alt="" loading="lazy" decoding="async"><span>Hip roof</span></div>
+              </figure>
+              <div class="dg-examples" data-lightbox-group>
               <img src="images/design-guidelines/middlebrook-style-waveland-park-craftsman-example-1.jpg" alt="A sage green craftsman bungalow with a stone chimney and a covered porch" loading="lazy" decoding="async">
               <img src="images/design-guidelines/middlebrook-style-waveland-park-craftsman-example-2.jpg" alt="A blue-gray two-story craftsman with a full-width front porch" loading="lazy" decoding="async">
+            </div>
             </div>
           </div>
 
@@ -341,7 +367,7 @@
                 <img src="images/design-guidelines/middlebrook-style-beaverdale-brick-drawing.jpg" width="1173" height="777" alt="Drawing of a brick Tudor revival house with steep gables, a front chimney, and an arched entry, with five numbered features" loading="lazy" decoding="async">
               </figure>
               <div class="dg-panel-copy">
-                <p class="body-copy">The Beaverdale brick draws on the Tudor revival style popular in the 1920s and 1930s, when many Beaverdale homes were built. Modeled on medieval English houses, the American versions used light wood framing and brick veneer, and were more modest than their English cousins.</p>
+                <p class="body-copy">The Beaverdale brick draws on the Tudor revival style popular in the 1920s and 1930s, when many homes in Des Moines’ Beaverdale neighborhood were built. Modeled on medieval English houses, the American versions used light wood framing and brick veneer, and were more modest than their English cousins.</p>
                 <ol class="dg-traits">
                   <li>Steeply pitched roofs, usually side gabled, often with several gable fronts</li>
                   <li>Large chimneys, often on the front facade</li>
@@ -351,14 +377,17 @@
                 </ol>
               </div>
             </div>
-            <figure class="dg-massing">
-              <img src="images/design-guidelines/middlebrook-style-beaverdale-brick-massing.jpg" width="1660" height="468" alt="Three massing models of a Tudor: multiple gable front, dominant gable front, and dormer gable front" loading="lazy" decoding="async">
-              <figcaption><span>Multiple gable front</span><span>Dominant gable front</span><span>Dormer gable front</span></figcaption>
-            </figure>
-            <div class="dg-examples" data-lightbox-group>
+            <div class="dg-style-row">
+              <figure class="dg-massing dg-massing--key" role="img" aria-label="Three massing models of a Tudor: multiple gable front, dominant gable front, and dormer gable front">
+                <div><img src="images/design-guidelines/middlebrook-style-beaverdale-brick-massing-1.webp" alt="" loading="lazy" decoding="async"><span>Multiple gable front</span></div>
+                <div><img src="images/design-guidelines/middlebrook-style-beaverdale-brick-massing-2.webp" alt="" loading="lazy" decoding="async"><span>Dominant gable front</span></div>
+                <div><img src="images/design-guidelines/middlebrook-style-beaverdale-brick-massing-3.webp" alt="" loading="lazy" decoding="async"><span>Dormer gable front</span></div>
+              </figure>
+              <div class="dg-examples" data-lightbox-group>
               <img src="images/design-guidelines/middlebrook-style-beaverdale-brick-example-1.jpg" alt="A red brick Tudor with a steep front gable, a chimney, and an arched door" loading="lazy" decoding="async">
               <img src="images/design-guidelines/middlebrook-style-beaverdale-brick-example-2.jpg" alt="A brick Tudor with green half-timbered gables" loading="lazy" decoding="async">
               <img src="images/design-guidelines/middlebrook-style-beaverdale-brick-example-3.jpg" alt="A brick Tudor with a stone-trimmed arched entry and window boxes" loading="lazy" decoding="async">
+            </div>
             </div>
           </div>
 
@@ -384,7 +413,7 @@
       <section class="dg-court" aria-labelledby="dg-court-title">
         <div class="dg-court-inner">
           <figure class="dg-court-art">
-            <img src="images/design-guidelines/middlebrook-bungalow-cottage-rendering.jpg" width="2000" height="790" alt="Rendering of a small brick bungalow cottage with twin dormers, a white columned porch, and a picket fence" loading="lazy" decoding="async">
+            <img src="images/single-family/middlebrook-courtyard-homes-sketch.webp" width="1817" height="794" alt="Hand-drawn sketch of courtyard homes: houses with fenced front yards facing a shared oval lawn, with an alley behind and cottage lots around a pocket park" loading="lazy" decoding="async">
           </figure>
           <div class="dg-court-copy">
             <h2 class="serif" id="dg-court-title">Room for the missing middle</h2>
@@ -395,92 +424,49 @@
         </div>
       </section>
 
-      <!-- Porch dimensions from the guidelines and The Front Porch page -->
-      <section class="dg-porch" aria-labelledby="dg-porch-title">
-        <div class="dg-porch-inner">
-          <figure class="dg-porch-sketch" data-lightbox-group>
+      <!-- Porch (guidelines and The Front Porch page) merged with the garage, driveway, detail, and landscape rules from the design guideline summary, December 15, 2026 (client) -->
+      <section class="dg-street" aria-labelledby="dg-street-title">
+        <div class="dg-street-inner">
+          <figure class="dg-street-sketch dg-porch-sketch" data-lightbox-group>
             <img src="images/design-guidelines/middlebrook-front-porch-elevation-sketch.jpg" width="2000" height="1294" alt="Hand-drawn elevation of a farmhouse with a deep screened front porch" loading="lazy" decoding="async">
+            <img src="images/design-guidelines/middlebrook-farmhouse-elevation-detail-sketch.jpg" width="1632" height="1035" alt="Hand-drawn front elevation of a two-story farmhouse with notes on materials and details" loading="lazy" decoding="async" hidden>
+            <figcaption>From the architect’s sketchbook</figcaption>
           </figure>
-          <div class="dg-porch-copy">
-            <h2 class="serif" id="dg-porch-title">The front porch, an American icon</h2>
-            <p class="body-copy">Every home has a front porch or a front entry courtyard. It is where neighbors stop to talk, and where the house meets the street.</p>
+          <div class="dg-street-copy">
+            <h2 class="serif" id="dg-street-title">How a home meets the street</h2>
+            <p class="body-copy">It starts with the porch. Every home has a front porch or a front entry courtyard, where neighbors stop to talk.</p>
             <dl class="dg-porch-specs">
               <div><dt class="accent">8 ft</dt><dd>Minimum depth, required on every porch</dd></div>
               <div><dt class="accent">10 ft</dt><dd>Preferred depth, room for chairs and a table</dd></div>
               <div><dt class="accent">12 ft</dt><dd>An outdoor room</dd></div>
             </dl>
-            <p class="dg-porch-tip">Keep it under 30 inches above the yard so you can skip the railing, and light it warm, under 3000K.</p>
           </div>
         </div>
-      </section>
-
-      <!-- Garage, driveway, detail, and landscape rules from the design guideline summary -->
-      <section class="dg-street" aria-labelledby="dg-street-title">
-        <div class="dg-street-inner">
-          <div class="dg-street-copy">
-            <h2 class="serif" id="dg-street-title">How a home meets the street</h2>
-            <p class="dg-street-line"><strong>Garages step back.</strong> A front-facing garage sits at least 5 feet behind the front of the house, with two bays at most. A third bay steps back 15 feet. Side-entry garages are encouraged, and some lots require them.</p>
-            <p class="dg-street-line"><strong>Driveways stay narrow.</strong> No more than 14 feet wide at the curb, widening only near the garage. A sidewalk connects the front walk to the porch.</p>
-            <p class="dg-street-line"><strong>Four sides, one house.</strong> Materials don’t change at an outside corner, trim is at least 4 inches wide, and window grids match across the house. Simple roof forms, never one of everything.</p>
-            <p class="dg-street-line"><strong>Trees on every lot.</strong> At least two shade trees, one in the front yard, plus one smaller ornamental tree. The street tree counts toward the two.</p>
-          </div>
-          <figure class="dg-street-sketch" data-lightbox-group>
-            <img src="images/design-guidelines/middlebrook-farmhouse-elevation-detail-sketch.jpg" width="1632" height="1035" alt="Hand-drawn front elevation of a two-story farmhouse with notes on materials and details" loading="lazy" decoding="async">
-            <figcaption>From the architect’s sketchbook</figcaption>
-          </figure>
+        <div class="dg-street-rules">
+          <p class="dg-street-line"><strong>Garages step back.</strong> A front-facing garage sits at least 5 feet behind the front of the house, with two bays at most. A third bay steps back 15 feet. Side-entry garages are encouraged, and some lots require them.</p>
+          <p class="dg-street-line"><strong>Driveways stay narrow.</strong> No more than 14 feet wide at the curb, widening only near the garage. A sidewalk connects the front walk to the porch.</p>
+          <p class="dg-street-line"><strong>Four sides, one house.</strong> Materials don’t change at an outside corner, trim is at least 4 inches wide, and window grids match across the house. Simple roof forms, never one of everything.</p>
+          <p class="dg-street-line"><strong>Trees on every lot.</strong> At least two shade trees, one in the front yard, plus one smaller ornamental tree. The street tree counts toward the two.</p>
         </div>
       </section>
-
-      <!-- Review process from the architect's Town Architect page (express.adobe.com/page/7S9mCBC8HSeuI) -->
-      <section class="dg-review" aria-labelledby="dg-review-title">
-        <div class="dg-review-inner">
-          <div class="dg-review-head">
-            <h2 class="serif" id="dg-review-title">Working with the Town Architect</h2>
-            <p class="body-copy">The Town Architect knows the guidelines best and reviews every single-family home in Great Western Crossing, together with the Architectural Review Board. The goal isn’t to slow a build down. It’s to make sure each home adds to a street that will be treasured for generations.</p>
-          </div>
-          <ol class="dg-review-stages">
-            <li>
-              <figure data-lightbox-group>
-                <img src="images/design-guidelines/middlebrook-town-architect-schematic-elevation-study.jpg" width="2000" height="1050" alt="A hand-drawn schematic front elevation study of a brick and stone house, with notes on materials" loading="lazy" decoding="async">
-                <img src="images/design-guidelines/middlebrook-town-architect-schematic-floor-plan-sketch.jpg" width="2000" height="1928" alt="A hand-drawn schematic first floor plan" loading="lazy" decoding="async" hidden>
-              </figure>
-              <div>
-                <p class="dg-review-stage">First, schematic design</p>
-                <h3 class="serif">Share the idea early</h3>
-                <p>Submit concept sketches while the design is still loose, along with any inspiration or precedent photos. A call or Zoom with the Town Architect can talk through questions and anything particular to your lot.</p>
-              </div>
-            </li>
-            <li>
-              <figure data-lightbox-group>
-                <img src="images/design-guidelines/middlebrook-town-architect-construction-drawing-elevations.jpg" width="2000" height="1510" alt="Construction drawing sheet with the front and side elevations of a farmhouse, fully annotated" loading="lazy" decoding="async">
-              </figure>
-              <div>
-                <p class="dg-review-stage">Next, construction drawings</p>
-                <h3 class="serif">Refine the plans</h3>
-                <p>Once the schematic design is approved, submit the final drawings. The Town Architect and the Architectural Review Board approve them or ask for changes to meet the guidelines.</p>
-              </div>
-            </li>
-            <li>
-              <figure data-lightbox-group>
-                <img src="images/design-guidelines/middlebrook-town-architect-material-color-board.jpg" width="2000" height="1184" alt="A material and color board for a stone and shingle house, with roofing, stone, and paint samples" loading="lazy" decoding="async">
-              </figure>
-              <div>
-                <p class="dg-review-stage">Last, final approvals</p>
-                <h3 class="serif">Colors, lights, and landscape</h3>
-                <p>Exterior colors, exterior light fixtures, and the landscape plan are approved last. The smallest details, coordinated with the homes next door, are what make a street feel varied and whole.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- The five steps from the Design Guideline Summary -->
-      <section class="dg-steps texture" aria-labelledby="dg-steps-title">
+      <!-- Merged December 15, 2026 (client): the five steps from the Design Guideline Summary and the review stages from the architect's Town Architect page (express.adobe.com/page/7S9mCBC8HSeuI) -->
+      <section class="dg-steps" aria-labelledby="dg-steps-title">
         <div class="dg-steps-inner">
           <div class="dg-steps-head">
             <h2 class="serif" id="dg-steps-title">Building in Great Western Crossing</h2>
-            <p>Bring your own builder. Before plans are drawn, your builder and designer should talk with the Town Architect and the Architectural Review Board, who review every home.</p>
+            <p>Bring your own builder, and start from one of the <a href="floor-plans.html" class="inline-link">floor plans designed for Middlebrook</a> or work with your own architect. The Town Architect knows the guidelines best and reviews every single-family home here, together with the Architectural Review Board. The goal isn’t to slow a build down. It’s to make sure each home adds to a street that will be treasured for generations.</p>
             <a href="lots.html" class="underline-link">See available lots</a>
+            <!-- Moved from the Team page, December 15, 2026 (client): JP is not on staff. Photo and website from the client, December 15, 2026. -->
+            <div class="dg-architect">
+              <img class="team-photo dg-architect-photo" src="images/team/middlebrook-town-architect-jp-curran.webp" width="600" height="600" alt="JP Curran" loading="lazy" decoding="async">
+              <div>
+                <p class="dg-architect-role">Town Architect</p>
+                <h3 class="serif dg-architect-name">JP Curran</h3>
+                <p class="dg-architect-firm">Curran &amp; Company Architects</p>
+                <p>JP shaped the look of Middlebrook. He wrote the design guidelines every home follows and drew the four <a href="floor-plans.html" class="inline-link">Curran Series plans</a>.</p>
+                <p class="dg-architect-contact"><a href="https://www.currancoarchitects.com/" class="underline-link" target="_blank" rel="noopener">CurranCoArchitects.com</a></p>
+              </div>
+            </div>
           </div>
           <div class="dg-steps-list">
             <details open>
@@ -488,66 +474,50 @@
               <p>Start with the lot regulating plan (page 12 of the guidelines), and confirm your lot against the recorded plat. Most lots follow the standard requirements; some require a side-entry garage, an entry court, or a particular style.</p>
             </details>
             <details>
-              <summary><span class="accent">Step 2</span> Review the lot and massing diagrams</summary>
+              <summary><span class="accent">Step 2</span> Check the setbacks and massing</summary>
               <p>Check the front, side, and rear setbacks for your lot, and place the porch within the build-to zone on pages 13 to 15. Corner lots face two streets and need extra care; a wrapping porch is encouraged.</p>
             </details>
             <details>
-              <summary><span class="accent">Step 3</span> Choose an architectural style</summary>
-              <p>Pick one of the four styles (pages 17 to 20), and design a modern but authentic take on it.</p>
+              <summary><span class="accent">Step 3</span> Choose a style, or start from a plan</summary>
+              <p>Pick one of the four styles (pages 17 to 20), and design a modern but authentic take on it. Or start from a plan on the <a href="floor-plans.html" class="inline-link">Floor Plans</a> page, already designed to meet these guidelines.</p>
             </details>
             <details>
-              <summary><span class="accent">Step 4</span> Work out forms and patterns</summary>
+              <summary><span class="accent">Step 4</span> Share the idea early</summary>
+              <figure class="dg-step-fig" data-lightbox-group>
+                <img src="images/design-guidelines/middlebrook-town-architect-schematic-elevation-study.jpg" width="2000" height="1050" alt="A hand-drawn schematic front elevation study of a brick and stone house, with notes on materials" loading="lazy" decoding="async">
+                <img src="images/design-guidelines/middlebrook-town-architect-schematic-floor-plan-sketch.jpg" width="2000" height="1928" alt="A hand-drawn schematic first floor plan" loading="lazy" decoding="async" hidden>
+              </figure>
+              <p>Submit concept sketches to the Town Architect while the design is still loose, along with any inspiration or precedent photos. A call or video meeting can talk through questions and anything particular to your lot.</p>
               <p>Keep roof forms simple and true to the style. Masonry openings get real lintels and arches, dormer windows are trimmed and fitted, and horizontal transom windows are avoided on traditional styles.</p>
             </details>
             <details>
-              <summary><span class="accent">Step 5</span> Plan the landscape</summary>
-              <p>Coordinate street trees with the developer (page 34), plant evergreens along the foundation, and see the plant lists on pages 31 and 32 and fencing on page 33.</p>
+              <summary><span class="accent">Step 5</span> Refine the plans</summary>
+              <figure class="dg-step-fig" data-lightbox-group>
+                <img src="images/design-guidelines/middlebrook-town-architect-construction-drawing-elevations.jpg" width="2000" height="1510" alt="Construction drawing sheet with the front and side elevations of a farmhouse, fully annotated" loading="lazy" decoding="async">
+              </figure>
+              <p>Once the schematic design is approved, submit the final drawings. The Town Architect and the Architectural Review Board approve them or ask for changes to meet the guidelines.</p>
+            </details>
+            <details>
+              <summary><span class="accent">Step 6</span> Colors, lights, and landscape</summary>
+              <figure class="dg-step-fig" data-lightbox-group>
+                <img src="images/design-guidelines/middlebrook-town-architect-material-color-board.jpg" width="2000" height="1184" alt="A material and color board for a stone and shingle house, with roofing, stone, and paint samples" loading="lazy" decoding="async">
+              </figure>
+              <p>Exterior colors, exterior light fixtures, and the landscape plan are approved last. Coordinate street trees with the developer (page 34), plant evergreens along the foundation, and see the plant lists on pages 31 and 32 and fencing on page 33.</p>
+              <p>The smallest details, coordinated with the homes next door, are what make a street feel varied and whole.</p>
             </details>
             <ul class="sf-docs dg-docs">
-              <li><a href="https://middlebrook-farm.s3.amazonaws.com/14249-attachment-great-western-crossing-design-guidelines-2022-09-16-152502-4439.pdf" target="_blank" rel="noopener">Design guidelines, full document</a></li>
-              <li><a href="https://middlebrook-farm.s3.amazonaws.com/14249-attachment-great-western-crossing-design-guidelines-summary.pdf" target="_blank" rel="noopener">Design guideline summary</a></li>
-              <li><a href="https://middlebrook-farm.s3.amazonaws.com/14249-attachment-great-western-crossing-covenants-2023-07-14-134031-2048.pdf" target="_blank" rel="noopener">Covenants</a></li>
+              <li><a href="docs/great-western-crossing-design-guidelines-2022.pdf" target="_blank" rel="noopener">Design guidelines, full document</a></li>
+              <li><a href="docs/great-western-crossing-design-guidelines-summary.pdf" target="_blank" rel="noopener">Design guideline summary</a></li>
+              <li><a href="docs/great-western-crossing-covenants-2023.pdf" target="_blank" rel="noopener">Covenants</a></li>
             </ul>
           </div>
         </div>
       </section>
-
-      <!-- Ground Breaker Homes' Homestead Series, from groundbreakerhomes.com/floor-plans (October 2026) -->
-      <section class="dg-plans" aria-labelledby="dg-plans-title">
-        <div class="dg-plans-inner">
-          <div class="dg-plans-head">
-            <h2 class="serif" id="dg-plans-title">Start from a plan</h2>
-            <p class="body-copy">You don’t have to start from a blank page. <a href="https://www.groundbreakerhomes.com" class="inline-link" target="_blank" rel="noopener">Ground Breaker Homes</a> developed the Homestead Series specifically for Great Western Crossing: preset floor plans already designed to meet these guidelines, from villas to four-bedroom farmhouses.</p>
-            <span class="meadow-links dg-links">
-              <a href="https://groundbreakerhomes.com/floor-plans/#homestead" class="underline-link" target="_blank" rel="noopener">See the Homestead Series</a>
-              <a href="https://groundbreakerhomes.com/floor-plans/" class="underline-link" target="_blank" rel="noopener">All Ground Breaker floor plans</a>
-            </span>
-          </div>
-          <ul class="dg-plans-list" data-gallery tabindex="0" aria-label="Homestead Series plans, scroll sideways for more">
-            <li><a href="https://groundbreakerhomes.com/liberty-ranch/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-liberty-ranch.jpg" alt="Rendering of the Liberty Ranch" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">Liberty Ranch</span><span class="dg-plan-specs">1,600 SF · 2 bed · 2 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/the-trailhead/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-the-trailhead.jpg" alt="Rendering of The Trailhead" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">The Trailhead</span><span class="dg-plan-specs">1,629 SF · 3 bed · 2.5 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/the-warren-cottage/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-the-warren-cottage.jpg" alt="Rendering of The Warren Cottage" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">The Warren Cottage</span><span class="dg-plan-specs">1,689 SF · 3 bed · 2 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/the-oxfordshire/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-the-oxfordshire.jpg" alt="Rendering of The Oxfordshire" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">The Oxfordshire</span><span class="dg-plan-specs">1,727 SF · 2 bed · 2 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/the-scott/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-the-scott.jpg" alt="Rendering of The Scott" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">The Scott</span><span class="dg-plan-specs">1,811 SF · 3 bed · 2 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/waterbury/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-waterbury.jpg" alt="Rendering of the Waterbury" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">Waterbury</span><span class="dg-plan-specs">1,839 SF · 2 bed · 2 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/the-white-oak-2/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-the-white-oak.jpg" alt="Rendering of The White Oak" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">The White Oak</span><span class="dg-plan-specs">1,895 SF · 3 bed · 2.5 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/roseman-ranch/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-roseman-ranch.jpg" alt="Rendering of the Roseman Ranch" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">Roseman Ranch</span><span class="dg-plan-specs">1,896 SF · 3 bed · 2 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/the-hampton-house/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-the-hampton-house.jpg" alt="Rendering of The Hampton House" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">The Hampton House</span><span class="dg-plan-specs">2,174 SF · 4 bed · 2.5 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/oaklyn/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-oaklyn.jpg" alt="Rendering of the Oaklyn" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">Oaklyn</span><span class="dg-plan-specs">2,446 SF · 3 bed · 2.5 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/callison-cottage/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-callison-cottage.jpg" alt="Rendering of the Callison Cottage" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">Callison Cottage</span><span class="dg-plan-specs">2,452 SF · 4 bed · 2.5 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/the-franklin-farmhouse/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-the-franklin-farmhouse.jpg" alt="Rendering of The Franklin Farmhouse" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">The Franklin Farmhouse</span><span class="dg-plan-specs">2,475 SF · 3 bed · 2.5 bath</span></a></li>
-            <li><a href="https://groundbreakerhomes.com/the-linn-cottage/" target="_blank" rel="noopener"><span class="dg-plan-img"><img src="images/design-guidelines/plans/middlebrook-homestead-series-the-linn-cottage.jpg" alt="Rendering of The Linn Cottage" loading="lazy" decoding="async"></span><span class="serif dg-plan-name">The Linn Cottage</span><span class="dg-plan-specs">2,676 SF · 3 bed · 3 bath</span></a></li>
-          </ul>
-          <div class="th-gallery-controls dg-plans-controls">            <button type="button" class="th-gallery-arrow" data-gallery-prev aria-label="Previous plans"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>            <button type="button" class="th-gallery-arrow" data-gallery-next aria-label="More plans"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>          </div>
-          <p class="dg-plans-note">The series also includes the <a href="villas.html" class="inline-link">Parkland A, Parkland B, and Brierwood villas</a>. Every home still goes through design review.</p>
-        </div>
-      </section>
-
       <section class="request-info texture" id="request-info" aria-label="Request more information">
         <img src="images/brand/sprigs/sprig-13.svg" alt="" class="sprig sprig-center" aria-hidden="true">
         <h2 class="serif">Planning a home in Middlebrook?</h2>
         <p>Tell us about your plans and we will connect you with the next step, from choosing a lot to meeting with the Design Review Board.</p>
-        <a href="#" class="btn-outline request-info-cta">Request Info</a>
+        <a href="index.html#request-info" class="btn-outline request-info-cta">Request Info</a>
       </section>
     </main>
     <footer class="site-footer" id="stay">
@@ -555,7 +525,7 @@
         <div class="footer-newsletter-label">
           <!-- Each page uses a different chicken: images/brand/chickens/chicken-01 to chicken-10 -->
           <img src="images/brand/chickens/chicken-07.svg" alt="" class="footer-chicken" aria-hidden="true">
-          <p class="serif">Be the first to hear about new lineups, events, and homes at Middlebrook.</p>
+          <p class="serif">Be the first to hear about new lineups, events, and homes at Middlebrook. Subscribe to our e-newsletter.</p>
         </div>
 
         <div class="footer-actions">
@@ -565,15 +535,15 @@
             <button type="submit" class="btn-dark">Submit</button>
           </form>
 
-          <!-- Replace each "#" with the full profile address, e.g. https://www.instagram.com/yourhandle -->
+          <!-- Profile addresses from the current middlebrookfarm.com footer, December 22, 2026. -->
           <ul class="footer-social" aria-label="Middlebrook on social media">
             <li>
-              <a href="#" target="_blank" rel="noopener" aria-label="Middlebrook on Facebook">
+              <a href="https://www.facebook.com/MiddlebrookAgrihood" target="_blank" rel="noopener" aria-label="Middlebrook on Facebook">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21h3.1Z"/></svg>
               </a>
             </li>
             <li>
-              <a href="#" target="_blank" rel="noopener" aria-label="Middlebrook on Instagram">
+              <a href="https://www.instagram.com/middlebrookagrihood/" target="_blank" rel="noopener" aria-label="Middlebrook on Instagram">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="icon-fill" cx="17.2" cy="6.8" r="1.1"/></svg>
               </a>
             </li>
@@ -588,6 +558,7 @@
           <a href="blog.html">Blog</a>
           <a href="press.html">Press</a>
           <a href="our-team.html">Our Team</a>
+          <a href="faq.html">FAQ</a>
         </div>
         <div class="footer-col">
           <h4 class="serif">Live &amp; Build</h4>
@@ -596,6 +567,7 @@
           <a href="villas.html">The Villas</a>
           <a href="cottages.html">The Cottages</a>
           <a href="townhomes.html">The Townhomes</a>
+          <a href="live-work-townhomes.html">The LiveWork Townhomes</a>
           <a href="middlebrook-lofts.html">The Lofts</a>
           <a href="lots.html">Lots</a>
           <a href="floor-plans.html">Floor Plans</a>
@@ -603,17 +575,29 @@
           <a href="geothermal.html">Geothermal</a>
         </div>
         <div class="footer-col">
+          <h4 class="serif">Open Your Business</h4>
+          <a href="vision-board.html">Vision Board</a>
+          <a href="town-center.html">Town Center Vacancies &amp; Ground</a>
+          <a href="live-work-townhomes.html">LiveWork Townhomes</a>
+          <a href="market-hall.html">Market Hall</a>
+          <a href="middlebrook-west-commercial.html">Middlebrook West Commercial</a>
+          <a href="great-western-crossing-commercial.html">Great Western Crossing Commercial</a>
+        </div>
+        <div class="footer-col">
           <h4 class="serif">Visit</h4>
+          <a href="middlebrook-town-center.html">The Town Center</a>
           <a href="town-garden.html">Town Garden</a>
-          <a href="#">Business Directory</a>
-          <a href="#">Parks &amp; Natural Spaces</a>
+          <a href="middlebrook-meadow.html">The Meadow</a>
+          <a href="great-western-trail.html">Great Western Bike Trail</a>
+          <a href="mayor-tom-becker-park.html">Mayor Tom Becker Park</a>
+          <a href="middlebrook-farmhouse.html">The Farmhouse Vacation Rental</a>
+          <a href="middlebrook-vacation-rental.html">Luxury Vacation Rental</a>
         </div>
         <div class="footer-col">
           <h4 class="serif">Events</h4>
-          <a href="#">Event Calendar</a>
+          <a href="events.html">Event Calendar</a>
           <a href="fridays-at-the-farm.html">Fridays at the Farm</a>
           <a href="smoke-and-sip-bbq-festival.html">Smoke &amp; Sip BBQ Festival</a>
-          <a href="farm-to-table-dinners.html">Farm to Table Dinners</a>
           <a href="porchfest.html">Porchfest</a>
         </div>
         <div class="footer-col">
@@ -621,15 +605,6 @@
           <a href="farmhouse-and-farm-grounds.html">Farmhouse &amp; Farm Grounds</a>
           <a href="mercantile-private-rental.html">The Merc Private Rental</a>
           <a href="private-photography.html">Private Photography</a>
-        </div>
-        <div class="footer-col">
-          <h4 class="serif">Open Your Business</h4>
-          <a href="town-center.html">Town Center Vacancies &amp; Ground</a>
-          <a href="live-work-townhomes.html">Live-Work Townhomes</a>
-          <a href="market-hall.html">Market Hall</a>
-          <a href="middlebrook-west-commercial.html">Middlebrook West Commercial</a>
-          <a href="#">Great Western Crossing Commercial</a>
-          <a href="vision-board.html">Vision Board</a>
         </div>
       </div>
 
@@ -652,5 +627,7 @@
   <script src="map.js"></script>
   <script src="search.js"></script>
   <script src="request-info.js"></script>
+  <script src="events-calendar.js"></script>
+  <script src="this-week.js"></script>
   <script src="script.js"></script>
 </body>

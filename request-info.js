@@ -23,30 +23,25 @@ window.MIDDLEBROOK_REQUEST_INFO = {
   INBOX: 'Kalen@PeoplesCompany.com',
   RENTALS_INBOX: 'Events@MiddlebrookFarm.com',
   COMMERCIAL_INBOX: 'Tim@DiligentDevelopment.com',
-  INTERESTS: ['Townhomes', 'Villas', 'Cottages', 'Homes for sale', 'Lots and custom builds', 'Live-Work Townhomes', 'Rental loft apartments', 'Renting a house', 'Not sure yet'],
+  INTERESTS: ['Townhomes', 'Villas', 'Cottages', 'Homes for sale', 'Lots and custom builds', 'LiveWork Townhomes', 'Rental loft apartments', 'Renting a house', 'Not sure yet'],
   RENTALS: ['Farmhouse & Farm Grounds', 'The Merc private rental', 'Private photography session'],
   COMMERCIAL: ['Town Center storefronts', 'Market Hall', 'Middlebrook West Commercial', 'Land to build on']
 };
 
+/*
+  The same form can also sit right on a page (the FAQ page, December 28, 2026): add
+  <div class="ri-inline" data-request-info-inline data-title="..." data-lede="..."></div>
+  and the form fills it. It sends to the same inboxes as the pop-up.
+*/
 document.addEventListener('DOMContentLoaded', () => {
   const settings = window.MIDDLEBROOK_REQUEST_INFO;
-  const dialog = document.createElement('dialog');
-  dialog.className = 'ri-dialog';
-  dialog.setAttribute('aria-labelledby', 'ri-title');
-  dialog.innerHTML = `
-    <button class="profile-dialog-close ri-close" type="button" aria-label="Close">
-      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
-    </button>
-    <div class="ri-grid">
-      <figure class="ri-photo">
-        <img src="images/middlebrook-front-porch-neighbors.webp" width="1000" height="1500" alt="Two neighbors talking on the front porch of a white farmhouse at Middlebrook" decoding="async">
-        <figcaption class="ri-photo-caption"><span class="season-stamp">Cumming, Iowa</span></figcaption>
-      </figure>
-      <div class="ri-body">
+
+  // The form markup, shared by the pop-up and any form placed on a page
+  const formHTML = (titleId, title, lede, doneLabel) => `
         <div class="ri-head">
           <img src="images/brand/sprigs/sprig-12.svg" alt="" class="ri-sprig" aria-hidden="true">
-          <h2 class="serif ri-title" id="ri-title">Find your place at Middlebrook</h2>
-          <p class="ri-lede">Tell us a little about what you are looking for, from a new home to a private event or a place for your business, and we will follow up.</p>
+          <h2 class="serif ri-title" id="${titleId}">${title}</h2>
+          <p class="ri-lede">${lede}</p>
         </div>
         <form class="ri-form" novalidate>
           <div class="ri-row">
@@ -79,35 +74,124 @@ document.addEventListener('DOMContentLoaded', () => {
           <img src="images/brand/sprigs/sprig-12.svg" alt="" class="ri-sprig" aria-hidden="true">
           <p class="serif ri-title">Thank you</p>
           <p class="ri-lede" data-ri-thanks-text></p>
-          <button type="button" class="btn-dark" data-ri-done>Close</button>
-        </div>
+          <button type="button" class="btn-dark" data-ri-done>${doneLabel}</button>
+        </div>`;
+
+  // Checks and sends one copy of the form. onDone runs after a successful send.
+  const wire = (body, onDone) => {
+    const form = body.querySelector('.ri-form');
+    const error = body.querySelector('.ri-error');
+    const thanks = body.querySelector('.ri-thanks');
+    const head = body.querySelector('.ri-head');
+    const api = {
+      reset() { form.hidden = false; head.hidden = false; thanks.hidden = true; error.hidden = true; },
+      thanksShown: () => !thanks.hidden,
+      form
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const interests = data.getAll('interest');
+      const rentals = data.getAll('rental');
+      const commercial = data.getAll('commercial');
+      const firstBad = form.querySelector('input:invalid, textarea:invalid');
+      if (firstBad || !(interests.length + rentals.length + commercial.length)) {
+        error.textContent = firstBad
+          ? 'Please add your first and last name, email, and a 5-digit zip code.'
+          : 'Please choose at least one home, private rental, or commercial option.';
+        error.hidden = false;
+        (firstBad || form.querySelector('[name="interest"]')).focus();
+        return;
+      }
+      error.hidden = true;
+
+      const name = `${data.get('first_name')} ${data.get('last_name')}`.trim();
+      const done = (text) => {
+        body.querySelector('[data-ri-thanks-text]').textContent = text;
+        form.hidden = true;
+        head.hidden = true;
+        thanks.hidden = false;
+        if (onDone) onDone();
+      };
+
+      // Each group's inbox gets the request; a mixed request goes to all of them (client, October 28, 2026)
+      const groups = [
+        interests.length && settings.INBOX,
+        rentals.length && settings.RENTALS_INBOX,
+        commercial.length && settings.COMMERCIAL_INBOX
+      ].filter(Boolean);
+      const subject = `Request More Information: ${name}`;
+      const failed = () => {
+        error.textContent = 'Sorry, your request did not go through. Please try again in a moment, or call us at 515.309.0705.';
+        error.hidden = false;
+      };
+
+      // Sent straight from the page by FormSubmit to the first inbox, with the others copied
+      const [to, ...cc] = groups;
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      fetch(`${settings.ENDPOINT}${encodeURIComponent(to)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: subject,
+          _cc: cc.join(','),
+          _template: 'table',
+          Name: name,
+          email: data.get('email'),
+          Phone: data.get('phone') || 'not given',
+          'Zip code': data.get('zip'),
+          Homes: interests.join(', ') || 'none',
+          'Private rentals': rentals.join(', ') || 'none',
+          Commercial: commercial.join(', ') || 'none',
+          Comments: data.get('comments') || 'none',
+          'Sent from': document.title
+        })
+      })
+        .then((response) => response.json())
+        .then((result) => {
+          if (String(result.success) !== 'true') throw new Error(result.message);
+          done('We received your request, and someone from Middlebrook will be in touch soon.');
+        })
+        .catch(failed)
+        .finally(() => { button.disabled = false; });
+    });
+    return api;
+  };
+
+  // The pop-up
+  const dialog = document.createElement('dialog');
+  dialog.className = 'ri-dialog';
+  dialog.setAttribute('aria-labelledby', 'ri-title');
+  dialog.innerHTML = `
+    <button class="profile-dialog-close ri-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+    <div class="ri-grid">
+      <figure class="ri-photo">
+        <img src="images/middlebrook-front-porch-neighbors.webp" width="1000" height="1500" alt="Two neighbors talking on the front porch of a white farmhouse at Middlebrook" decoding="async">
+        <figcaption class="ri-photo-caption"><span class="season-stamp">Cumming, Iowa</span></figcaption>
+      </figure>
+      <div class="ri-body">${formHTML('ri-title', 'Find your place at Middlebrook', 'Tell us a little about what you are looking for, from a new home to a private event or a place for your business, and we will follow up.', 'Close')}
       </div>
     </div>`;
   document.body.appendChild(dialog);
 
-  const form = dialog.querySelector('.ri-form');
-  const error = dialog.querySelector('.ri-error');
-  const thanks = dialog.querySelector('.ri-thanks');
-  const head = dialog.querySelector('.ri-head');
   // The thank-you screen swaps the porch photo for string lights at dusk (client, October 28, 2026)
   const photo = dialog.querySelector('.ri-photo img');
   const photos = {
     form: { src: photo.getAttribute('src'), alt: photo.alt },
-    thanks: { src: 'images/middlebrook-string-lights-vertical.webp', alt: 'String lights glowing at dusk on the Farm' }
+    thanks: { src: 'images/middlebrook-string-lights-vertical.webp', alt: 'String lights glowing at dusk on The Farm' }
   };
   const showPhoto = (which) => { photo.src = photos[which].src; photo.alt = photos[which].alt; };
-  const reset = () => {
-    form.hidden = false;
-    head.hidden = false;
-    showPhoto('form');
-    thanks.hidden = true;
-    error.hidden = true;
-  };
+  const popup = wire(dialog.querySelector('.ri-body'), () => showPhoto('thanks'));
+  const reset = () => { popup.reset(); showPhoto('form'); };
   dialog.querySelector('.ri-close').addEventListener('click', () => dialog.close());
   dialog.querySelector('[data-ri-done]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
-    if (!thanks.hidden) {
-      form.reset();
+    if (popup.thanksShown()) {
+      popup.form.reset();
       reset();
     }
   });
@@ -125,72 +209,17 @@ document.addEventListener('DOMContentLoaded', () => {
     dialog.showModal();
   });
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const interests = data.getAll('interest');
-    const rentals = data.getAll('rental');
-    const commercial = data.getAll('commercial');
-    const firstBad = form.querySelector('input:invalid, textarea:invalid');
-    if (firstBad || !(interests.length + rentals.length + commercial.length)) {
-      error.textContent = firstBad
-        ? 'Please add your first and last name, email, and a 5-digit zip code.'
-        : 'Please choose at least one home, private rental, or commercial option.';
-      error.hidden = false;
-      (firstBad || form.querySelector('[name="interest"]')).focus();
-      return;
-    }
-    error.hidden = true;
+  // Opens on its own for links from the old site's /request-more-information page (see _redirects)
+  if (new URLSearchParams(location.search).has('request-info')) {
+    reset();
+    dialog.showModal();
+  }
 
-    const name = `${data.get('first_name')} ${data.get('last_name')}`.trim();
-    const done = (text) => {
-      dialog.querySelector('[data-ri-thanks-text]').textContent = text;
-      form.hidden = true;
-      head.hidden = true;
-      showPhoto('thanks');
-      thanks.hidden = false;
-    };
-
-    // Each group's inbox gets the request; a mixed request goes to all of them (client, October 28, 2026)
-    const groups = [
-      interests.length && settings.INBOX,
-      rentals.length && settings.RENTALS_INBOX,
-      commercial.length && settings.COMMERCIAL_INBOX
-    ].filter(Boolean);
-    const subject = `Request More Information: ${name}`;
-    const failed = () => {
-      error.textContent = 'Sorry, your request did not go through. Please try again in a moment, or call us at 515.309.0705.';
-      error.hidden = false;
-    };
-
-    // Sent straight from the page by FormSubmit to the first inbox, with the others copied
-    const [to, ...cc] = groups;
-    const button = form.querySelector('[type="submit"]');
-    button.disabled = true;
-    fetch(`${settings.ENDPOINT}${encodeURIComponent(to)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        _subject: subject,
-        _cc: cc.join(','),
-        _template: 'table',
-        Name: name,
-        email: data.get('email'),
-        Phone: data.get('phone') || 'not given',
-        'Zip code': data.get('zip'),
-        Homes: interests.join(', ') || 'none',
-        'Private rentals': rentals.join(', ') || 'none',
-        Commercial: commercial.join(', ') || 'none',
-        Comments: data.get('comments') || 'none',
-        'Sent from': document.title
-      })
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        if (String(result.success) !== 'true') throw new Error(result.message);
-        done('We received your request, and someone from Middlebrook will be in touch soon.');
-      })
-      .catch(failed)
-      .finally(() => { button.disabled = false; });
+  // Forms placed on a page
+  document.querySelectorAll('[data-request-info-inline]').forEach((box, i) => {
+    box.classList.add('ri-body');
+    box.innerHTML = formHTML(`ri-inline-title-${i}`, box.dataset.title || 'Find your place at Middlebrook', box.dataset.lede || 'Tell us a little about what you are looking for, and we will follow up.', 'Send another');
+    const inline = wire(box);
+    box.querySelector('[data-ri-done]').addEventListener('click', () => { inline.form.reset(); inline.reset(); });
   });
 });

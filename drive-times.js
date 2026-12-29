@@ -10,8 +10,8 @@
 */
 
 window.MIDDLEBROOK_DRIVE_TIMES = [
-  { place: 'Downtown Des Moines', minutes: '[20]' },
-  { place: 'Des Moines International Airport', minutes: '[15]' },
-  { place: 'West Des Moines', minutes: '[10]' },
-  { place: 'Norwalk', minutes: '[10]' }
+  { place: 'Downtown Des Moines', minutes: '25' },
+  { place: 'Des Moines International Airport', minutes: '20' },
+  { place: 'West Des Moines', minutes: '15' },
+  { place: 'Norwalk', minutes: '10' }
 ];

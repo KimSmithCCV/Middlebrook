@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const rows = Array.from(rowsList.children);
   const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const money = (n) => (n >= 1000000 ? `$${(n / 1000000).toFixed(n % 1000000 ? 2 : 0)}M` : `$${Math.round(n / 1000)}K`);
-  const typeNames = { 'single-family': 'Single-family', villas: 'Villas', townhomes: 'Townhomes', cottages: 'Cottages', lots: 'Lots', 'live-work': 'Live-work townhomes' };
+  const typeNames = { 'single-family': 'Single-family', villas: 'Villas', townhomes: 'Townhomes', cottages: 'Cottages', lots: 'Lots', 'live-work': 'LiveWork Townhomes' };
   const state = { q: '', min: 0, max: Infinity, types: new Set(), statuses: new Set(), beds: 0, baths: 0, sort: 'featured' };
 
   // Build the checkbox lists from the homes actually listed, with a count for each
@@ -68,7 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
       featured: (a, b) => a.dataset.order - b.dataset.order,
       'price-asc': (a, b) => a.dataset.price - b.dataset.price,
       'price-desc': (a, b) => b.dataset.price - a.dataset.price,
+      'sqft-asc': (a, b) => (Number(a.dataset.sqft) || 1e9) - (Number(b.dataset.sqft) || 1e9),
       'sqft-desc': (a, b) => b.dataset.sqft - a.dataset.sqft,
+      'beds-asc': (a, b) => (Number(a.dataset.beds) || 99) - (Number(b.dataset.beds) || 99) || a.dataset.price - b.dataset.price,
       'beds-desc': (a, b) => b.dataset.beds - a.dataset.beds || a.dataset.price - b.dataset.price
     }[state.sort];
     rows.slice().sort(by).forEach((row) => rowsList.appendChild(row));

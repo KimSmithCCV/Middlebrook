@@ -18,7 +18,7 @@
 window.MIDDLEBROOK_TESTIMONIALS = {
   home: {
     quote: 'It gives a piece of country life, while still being just minutes away from the urban center of Des Moines.',
-    name: '[Name], resident',
+    name: '', // General statement, no credit needed (client, December 22, 2026). Also on the current middlebrookfarm.com home page.
     photo: 'images/middlebrook-neighborhood-residents-walking-home.webp',
     alt: 'A family walking home along a Middlebrook sidewalk, the kids on scooters'
   },
@@ -26,7 +26,7 @@ window.MIDDLEBROOK_TESTIMONIALS = {
     quote: 'Fridays at the Farm turned into a weekly ritual for us. It is the kind of place where the community really shows up.',
     name: 'Robert, resident',
     photo: 'images/middlebrook-fridays-at-the-farm-farmhouse-porch-band.webp',
-    alt: 'A band playing on the Farmhouse porch as guests gather on the lawn at Fridays at the Farm'
+    alt: 'A band playing on The Farmhouse porch as guests gather on the lawn at Fridays at the Farm'
   },
   vision: {
     quote: 'The neighborhood feels layered and lived in, not staged. It gives you room to grow and room to gather, all at the same time.',

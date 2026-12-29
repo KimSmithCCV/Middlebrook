@@ -23,6 +23,8 @@ window.MIDDLEBROOK_MAP = {
   pins: [
     // Historic Cumming: text on the map, no dot or card (client, November 2, 2026)
     { top: 61, left: 59.3, name: 'Historic Cumming', label: true },
+    // West Des Moines: text on the map over the city on the horizon (client, December 28, 2026)
+    { top: 24, left: 62, name: 'West Des Moines', label: true },
     // Future neighborhoods: text on the map, no dot or card (client, October 28, 2026)
     { top: 73.1, left: 38.5, name: 'Future neighborhood', label: true },
     { top: 79.7, left: 14.6, name: 'Future neighborhood', label: true },
@@ -35,7 +37,7 @@ window.MIDDLEBROOK_MAP = {
         tag: '50+ acres',
         photos: [
           { src: 'images/middlebrook-meadow-trailhead-map.webp', alt: 'Two children reading the Middlebrook Meadow trailhead map' },
-          { src: 'images/middlebrook-meadow-trail-children.webp', alt: 'A family walking a mowed trail through the Meadow' },
+          { src: 'images/middlebrook-meadow-trail-children.webp', alt: 'A family walking a mowed trail through The Meadow' },
           { src: 'images/middlebrook-meadow-native-grasses.webp', alt: 'Native grasses in Middlebrook Meadow' }
         ],
         description: 'Fifty-plus acres of native grasses, wildflowers, and quiet trails, with three trailheads.',
@@ -55,7 +57,7 @@ window.MIDDLEBROOK_MAP = {
         ],
         description: 'Pick-your-own fruit, a farm market and bakery, and wood-fired pizza and hard cider at the Ciderhouse.',
         walkLabel: 'Town Center Walkability',
-        walkTime: '10 minutes',
+        walkTime: '15 minutes',
         link: { text: 'Wilson’s Orchard & Farm', href: 'wilsons-orchard-and-farm.html' }
       }
     },
@@ -69,7 +71,7 @@ window.MIDDLEBROOK_MAP = {
           { src: 'images/middlebrook-west-commercial/middlebrook-west-commercial-lot-2-aerial-corner.webp', alt: 'Aerial view of Lot 2 at Highway G14 and 15th Avenue' },
           { src: 'images/middlebrook-west-commercial/middlebrook-west-commercial-aerial-caseys-hy-vee.webp', alt: 'Aerial view of the commercial site beside Casey’s, across from the Hy-Vee Distribution Center' }
         ],
-        description: 'Casey’s, Starbucks, and Hy-Vee Fast & Fresh are already open at Highway G14 and 15th Avenue, just east of Interstate 35. One lot on this busy corner is still available: bring your own plan and build on your own timeline.',
+        description: 'Casey’s and Hy-Vee Fast & Fresh, with a Starbucks inside, are already open at Highway G14 and 15th Avenue, just east of Interstate 35. One lot on this busy corner is still available: bring your own plan and build on your own timeline.',
         link: { text: 'Middlebrook West Commercial', href: 'middlebrook-west-commercial.html' }
       }
     },
@@ -79,9 +81,15 @@ window.MIDDLEBROOK_MAP = {
       details: {
         tag: 'geothermal',
         photos: [
-          { src: 'images/cottages/middlebrook-cottages-street-rendering.jpg', alt: 'Rendering of the Cottages along a tree-lined street' },
-          { src: 'images/cottages/middlebrook-cottage-two-story-exterior-rendering.jpg', alt: 'Rendering of a two-story cottage' },
-          { src: 'images/cottages/middlebrook-cottage-one-story-kitchen-rendering.jpg', alt: 'Rendering of a one-story cottage kitchen' }
+          { src: 'images/cottages/middlebrook-cottages-two-story-twilight.webp', alt: 'A two-story cottage at twilight, with lit windows in white and wood board and batten siding and a row of cottages beyond' },
+          { src: 'images/cottages/middlebrook-cottages-front-walks.webp', alt: 'Cottages with white, wood, and dark board and batten siding, each with a front walk off a shared path' },
+          { src: 'images/cottages/middlebrook-cottages-aerial-great-western-trail.webp', alt: 'The Cottages from above, a row of homes along the Great Western Trail with The Town Center and farm fields beyond' },
+          { src: 'images/cottages/photos/middlebrook-cottage-one-story-twilight.webp', alt: 'A one-story cottage at dusk, with lit windows, wood-look and dark siding, and path lights' },
+          { src: 'images/cottages/photos/middlebrook-cottage-two-story-exterior-evening.webp', alt: 'A two-story cottage in evening light, with dark board and batten siding, a tall wood-look accent, and a front walk' },
+          { src: 'images/cottages/photos/middlebrook-cottage-one-story-3023-kitchen-island.webp', alt: 'The kitchen island with seating for three under a vaulted ceiling' },
+          { src: 'images/cottages/photos/middlebrook-cottage-one-story-3023-living-to-kitchen.webp', alt: 'The living room open to the kitchen' },
+          { src: 'images/cottages/photos/middlebrook-cottage-two-story-3021-living-room.webp', alt: 'The living room with three windows and the stairs to the second floor' },
+          { src: 'images/cottages/photos/middlebrook-cottage-two-story-3021-patio.webp', alt: 'The concrete side patio beside the two-story cottage' }
         ],
         description: 'Modern one- and two-story cottages with a private fenced patio yard, geothermal heating and cooling, and lawn care and snow removal covered by the HOA.',
         walkLabel: 'Town Center Walkability',
@@ -107,11 +115,11 @@ window.MIDDLEBROOK_MAP = {
       details: {
         tag: 'solar powered',
         photos: [
-          { src: 'images/town-center/middlebrook-town-center-lofts-peoples-company-farm-aerial.webp', alt: 'Aerial view of the Lofts and the Peoples Company building, with the Farm beyond' },
+          { src: 'images/town-center/middlebrook-town-center-lofts-peoples-company-farm-aerial.webp', alt: 'Aerial view of The Lofts and the Peoples Company building, with The Farm beyond' },
           { src: 'images/town-center/middlebrook-town-center-main-street-storefronts-sidewalk.webp', alt: 'The sidewalk along the Main Street storefronts' },
-          { src: 'images/town-center/middlebrook-main-street-west-building-storefronts.webp', alt: 'The brick storefronts of the Lofts building on Main Street' }
+          { src: 'images/town-center/middlebrook-main-street-west-building-storefronts.webp', alt: 'The brick storefronts of The Lofts building on Main Street' }
         ],
-        description: 'Where Middlebrook comes together: brick storefronts with the Lofts apartments upstairs, all heated and cooled by geothermal and powered by solar on their own roofs. Walk in to get a haircut, pick up a gift, or grab a cone after dinner.',
+        description: 'Where Middlebrook comes together: brick storefronts with The Lofts apartments upstairs, all heated and cooled by geothermal and powered by solar on their own roofs. Walk in to get a haircut, pick up a gift, or grab a cone after dinner.',
         link: { text: 'The Town Center', href: 'middlebrook-town-center.html' }
       }
     },
@@ -122,10 +130,10 @@ window.MIDDLEBROOK_MAP = {
         tag: 'events',
         photos: [
           { src: 'images/farmhouse/middlebrook-farmhouse-front-porch-summer.jpg', alt: 'The Farmhouse front porch with white hydrangeas' },
-          { src: 'images/farm-grounds/middlebrook-farmhouse-lawn-private-event-spring.jpg', alt: 'Guests at picnic tables on the Farmhouse lawn under a blooming tree' },
+          { src: 'images/farm-grounds/middlebrook-farmhouse-lawn-private-event-spring.jpg', alt: 'Guests at picnic tables on The Farmhouse lawn under a blooming tree' },
           { src: 'images/farmhouse/middlebrook-farmhouse-dining-table-flowers-fireplace.jpg', alt: 'The Farmhouse dining table set with flowers beside the fireplace' }
         ],
-        description: 'A turn-of-the-century farmhouse on Middlebrook Farm. Host a shower, reunion, or dinner on the Farm Grounds, or book a weeknight stay.',
+        description: 'A turn-of-the-century farmhouse on Middlebrook Farm. Host a shower, reunion, or dinner on The Farm Grounds, or book an overnight stay.',
         link: { text: 'Farmhouse and Farm Grounds', href: 'farmhouse-and-farm-grounds.html' }
       }
     },
@@ -135,11 +143,11 @@ window.MIDDLEBROOK_MAP = {
       details: {
         tag: 'May to September',
         photos: [
-          { src: 'images/home/Fridays-at-the-Farm/01-middlebrook-fridays-at-the-farm-band-on-porch.webp', alt: 'A band plays on the Farmhouse porch under string lights' },
+          { src: 'images/home/Fridays-at-the-Farm/01-middlebrook-fridays-at-the-farm-band-on-porch.webp', alt: 'A band plays on The Farmhouse porch under string lights' },
           { src: 'images/home/Fridays-at-the-Farm/07-middlebrook-fridays-at-the-farm-children-at-fence.webp', alt: 'Children watch the festivities from a wooden fence' },
           { src: 'images/home/Fridays-at-the-Farm/11-middlebrook-fridays-at-the-farm-flower-garden-visitors.webp', alt: 'Visitors walk through the flower garden' }
         ],
-        description: 'Live music, food trucks, and farmers’ market vendors on the Farm Grounds, every Friday from mid-May through September.',
+        description: 'Live music, food trucks, and farmers’ market vendors on The Farm Grounds, every Friday from mid-May through September.',
         link: { text: 'Fridays at the Farm', href: 'fridays-at-the-farm.html' }
       }
     },
@@ -149,11 +157,11 @@ window.MIDDLEBROOK_MAP = {
       details: {
         tag: 'town garden',
         photos: [
-          { src: 'images/middlebrook-town-garden-aerial-windmill-high-tunnel.webp', alt: 'Aerial view of the Town Garden, windmill, and high tunnel' },
+          { src: 'images/middlebrook-town-garden-aerial-windmill-high-tunnel.webp', alt: 'Aerial view of The Town Garden, windmill, and high tunnel' },
           { src: 'images/middlebrook-farm-stand-open-doors.webp', alt: 'The Farm Stand with its doors open and produce inside' },
           { src: 'images/middlebrook-you-pick-flower-field-black-eyed-susans.webp', alt: 'Black-eyed Susans in the you-pick flower field' }
         ],
-        description: 'Two acres growing in the heart of the Town Center. Pick up fresh produce and eggs at the Farm Stand, say hello to the chickens, cut a bouquet in the you-pick flower field, or rent a garden plot of your own, even one in the high tunnel that grows all winter.',
+        description: 'Two acres growing in the heart of The Town Center. Pick up fresh produce and eggs at The Farm Stand, say hello to the chickens, cut a bouquet in the you-pick flower field, or rent a garden plot of your own, even one in the high tunnel that grows all winter.',
         link: { text: 'The Town Garden', href: 'town-garden.html' }
       }
     },
@@ -163,7 +171,7 @@ window.MIDDLEBROOK_MAP = {
       details: {
         photos: [
           { src: 'images/middlebrook-mercantile-schoolhouse-string-lights.webp', alt: 'Middlebrook Mercantile, a restored brick schoolhouse, under string lights' },
-          { src: 'images/mercantile/middlebrook-mercantile-interior-brick-bar.webp', alt: 'The brick bar room inside the Mercantile' }
+          { src: 'images/mercantile/middlebrook-mercantile-interior-brick-bar.webp', alt: 'The brick bar room inside The Mercantile' }
         ],
         description: 'Cocktails, wine, and local beer in Cumming’s 1900 one-room schoolhouse, with live music on weekends.',
         walkLabel: 'Town Center Walkability',
@@ -244,7 +252,7 @@ window.MIDDLEBROOK_MAP = {
         ],
         description: 'Middlebrook’s first neighborhood, where front porches line the streets and no two homes are the same, with Mayor Tom Becker Park at its heart. Find a new build or resale, or buy a lot and build with the builder you trust.',
         walkLabel: 'Town Center Walkability',
-        walkTime: '10 minutes',
+        walkTime: '10 to 15 minutes',
         link: { text: 'Single-family homes', href: 'single-family.html' }
       }
     }
@@ -273,7 +281,7 @@ window.MIDDLEBROOK_MAP = {
     const photos = d.photos || [];
     const gallery = photos.length ? `
       <div class="pin-gallery" aria-label="${esc(pin.name)} photos">
-        ${photos.map((photo, i) => `<img class="pin-thumb" src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" data-gallery-image${i ? ' hidden' : ''}>`).join('')}
+        ${photos.map((photo, i) => `<img class="pin-thumb" src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" data-gallery-image${i ? ' hidden loading="lazy"' : ''}>`).join('')}
         ${photos.length > 1 ? `
           <button class="pin-gallery-control pin-gallery-prev" type="button" aria-label="Previous ${esc(pin.name)} photo">${icon.prev}</button>
           <span class="pin-gallery-count" aria-live="polite">1 / ${photos.length}</span>
@@ -367,7 +375,19 @@ window.MIDDLEBROOK_MAP = {
       <p class="map-drawer-hint">Tap a glowing pin to learn more. On a phone, swipe sideways to see the whole map.</p>
     </div>`;
 
-  document.body.append(tab, drawer);
+  // "View Homes" tab: a plain link to the Homes for Sale page, stacked with the map tab (left off on that page itself)
+  const sideTabs = document.createElement('div');
+  sideTabs.className = 'side-tabs';
+  if (!/homes-for-sale\.html$/.test(location.pathname)) {
+    const homesTab = document.createElement('a');
+    homesTab.className = 'map-tab homes-tab';
+    homesTab.href = 'homes-for-sale.html';
+    homesTab.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 2.5l5.5 5"/><path d="M4 6.5v7h8v-7"/><path d="M6.8 13.5v-3.5h2.4v3.5"/></svg><span>View Homes</span>';
+    sideTabs.append(homesTab);
+  }
+  sideTabs.append(tab);
+
+  document.body.append(sideTabs, drawer);
 
   const openDrawer = () => {
     drawer.showModal();

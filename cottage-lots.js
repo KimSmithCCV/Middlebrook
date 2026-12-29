@@ -1,6 +1,6 @@
 /*
   COTTAGE LOTS (Design Options sheet, Cottages/Add ons Fixtures/Design Options.pdf)
-  Draws the clickable lot map on the Cottages page and the sold count in its hero.
+  Draws the clickable lot map on The Cottages page and the sold count in its hero.
 
   How to update it:
   - When a lot sells, change its sold: false to sold: true. The map and the "sold" count update on their own.
@@ -18,9 +18,9 @@ window.MIDDLEBROOK_COTTAGE_LOTS = {
     { lot: 3, address: '3002 Saddle Way', plan: 'one', pkg: 'A', siding: 'dark', accent: 'walnut', premium: 5000, sold: false, x: 12.3, y: 52.7 },
     { lot: 4, address: '3003 Saddle Way', plan: 'two', pkg: 'B', siding: 'dark', accent: 'oak', premium: 5000, sold: false, x: 12.3, y: 41.9 },
     { lot: 5, address: '3004 Saddle Way', plan: 'one', pkg: 'B', siding: 'light', accent: 'oak', premium: 0, sold: false, x: 12.3, y: 36.3 },
-    { lot: 6, address: '3005 Saddle Way', plan: 'two', pkg: 'A', siding: 'light', accent: 'walnut', premium: 10000, sold: false, x: 12.3, y: 30.5 },
-    { lot: 7, address: '3006 Spoke Drive', plan: 'two', pkg: 'A', siding: 'dark', accent: 'oak', premium: 10000, sold: true, x: 28.3, y: 37.8 },
-    { lot: 8, address: '3008 Spoke Drive', plan: 'one', pkg: 'B', siding: 'light', accent: 'oak', premium: 10000, sold: true, x: 33.4, y: 37.6 },
+    { lot: 6, address: '3005 Saddle Way', plan: 'two', pkg: 'A', siding: 'light', accent: 'walnut', premium: 10000, sold: true, x: 12.3, y: 30.5 },
+    { lot: 7, address: '3006 Spoke Drive', plan: 'two', pkg: 'A', siding: 'dark', accent: 'oak', premium: 10000, sold: false, x: 28.3, y: 37.8 },
+    { lot: 8, address: '3008 Spoke Drive', plan: 'one', pkg: 'B', siding: 'light', accent: 'oak', premium: 10000, sold: false, x: 33.4, y: 37.6 },
     { lot: 9, address: '3010 Spoke Drive', plan: 'two', pkg: 'B', siding: 'light', accent: 'walnut', premium: 10000, sold: false, x: 38.3, y: 36.6 },
     { lot: 10, address: '3012 Spoke Drive', plan: 'one', pkg: 'B', siding: 'dark', accent: 'walnut', premium: 10000, sold: true, x: 43.3, y: 35.8 },
     { lot: 11, address: '3014 Spoke Drive', plan: 'two', pkg: 'B', siding: 'dark', accent: 'oak', premium: 10000, sold: false, x: 48.5, y: 35.2 },

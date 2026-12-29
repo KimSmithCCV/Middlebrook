@@ -22,7 +22,7 @@ Great Western Crossing, Mayor Tom Becker Park, The LiveWork Townhomes, Middlebro
 
 ### Outside-publication phrasing
 - Mayor Tom Becker Park → "featuring an agriculture-inspired playground"
-- Middlebrook Meadow → "Middlebrook Meadow nature trails" or "a 2.5 mile out and back nature trail"
+- Middlebrook Meadow → "Middlebrook Meadow nature trails" or "1.5 miles of trails" (total; the trail is a Y, three arms from three trailheads meeting in the middle, so it is not a loop and one walk does not cover all of it; client, December 22, 2026)
 - Middlebrook Town Center → "an extension of historic Cumming," "embodies the feel of small-town Iowa main streets." **Never** call it "Middlebrook Main Street."
 
 ## Farm-area terminology
@@ -34,6 +34,8 @@ Great Western Crossing, Mayor Tom Becker Park, The LiveWork Townhomes, Middlebro
 - "town garden"
 - Farm Stand
 - The Farmhouse
+
+**Capital "The" before places (client, December 14, 2026):** write "The" with a capital T before Middlebrook places, even mid-sentence: The Farm, The Farmhouse, The Farm Grounds, The Farm Stand, The Farmstand, The Town Garden, The Meadow, The Town Center, The Mercantile, The Lofts, The Cottages, The Villas, The Townhomes, The Homestead Townhomes, The Live-Work Townhomes. Event names keep their own spelling ("Fridays at the Farm").
 
 ## Businesses at Middlebrook
 | Full name | Use case |
@@ -86,4 +88,21 @@ Great Western Crossing, Mayor Tom Becker Park, The LiveWork Townhomes, Middlebro
 ### For the website specifically
 - Lean on the neutral/secondary palette (white, light grey, sage green) as the dominant base, with mustard and the floral linework as accents — not dominant background fills. This was a deliberate shift from the original print materials, which the client felt leaned too heavily on mustard to read as "light, airy, and sophisticated" on screen.
 - Texture: subtle procedural grain on solid-color sections, not a tiled photo (a tiled paper-stock photo with a multiply blend looked muddy and showed visible seams — avoid this approach).
-- Third accent font for the site: Bebas Neue (Google Fonts, free) for stat numbers and badges — not part of the original print brand guide, chosen because Niagara Solid isn't freely licensed for web use.
+- Third accent font for the site: **Niagara**, loaded through Adobe Fonts (kit tcg6hwg in style.css, `--font-accent`). It works while the Creative Cloud plan is active; if the plan lapses, the site falls back to Arial Narrow. (An earlier plan to use Bebas Neue was dropped.)
+- Links: a link inside a sentence is bold mustard (`--mustard-deep`, weight 600), underlined on hover (class `inline-link`; it was bold dark ink until December 14, 2026). A link that stands on its own line after a paragraph uses `underline-link`. On dark backgrounds, sentence links are white.
+
+### When to use Niagara on the website
+Niagara is the farm-sign voice: **a word or a number painted or stamped on something.** Decided December 14, 2026.
+
+**Use it for:**
+| Role | Examples | Size | Color |
+|---|---|---|---|
+| Stamped tags (`.season-stamp`) | "Full for 2026", "Coming soon", "Season wrapped", event dates | 20px, outlined, tilted about 2° | Mustard deep on light; mustard tint on dark |
+| Big numbers | Stats band, Farm Grounds facts, BBQ prices, square feet on plan drawings | 48px and up | Forest or mustard |
+| Captions | Under drawings and photos, photo counts | 20px | Sage deep |
+| Labels on things | Map labels, lot status chips, Town Center building names, photo and video tile titles | 20px, often on a cream chip | Forest |
+| Short list titles | Over a short list of notes: "Parking", "Seating", "Play", trailhead names, "Where you'll find it"; on dark bands, the home "Built differently" points | 20px | Mustard deep or forest on light; mustard tint on dark |
+
+**Always:** uppercase, letter spacing about 0.08em, regular weight, a few words at most. Every Niagara word is 20px sitewide (decided December 15, 2026); only numbers (square feet, prices, stats) and the lot labels drawn inside the map run larger or smaller. Small screens may scale a label down where it would crowd.
+
+**Never:** section headings (Playfair Display), sentences or body copy (Montserrat), buttons or the menu (Montserrat). A stamp may be clickable when it names the place it goes (the "The Vision Board" stamp on the commercial pages), but it never stands in for a button or a section heading. A section heading set as a Niagara stamp (the old home page "Explore the map") reads as a tag, not a heading; use a Playfair heading instead.

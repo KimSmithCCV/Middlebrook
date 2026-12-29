@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fridays at the Farm | Middlebrook Agrihood, Cumming, Iowa</title>
+<title>Fridays at the Farm | Middlebrook, Cumming, IA</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Free live music, food trucks, and farmers’ market vendors on The Farm Grounds at Middlebrook in Cumming, Iowa, every Friday from mid-May through September.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Middlebrook Agrihood">
+<meta property="og:title" content="Fridays at the Farm | Middlebrook, Cumming, IA">
+<meta property="og:description" content="Free live music, food trucks, and farmers’ market vendors on The Farm Grounds at Middlebrook in Cumming, Iowa, every Friday from mid-May through September.">
+<meta property="og:url" content="https://middlebrookfarm.com/fridays-at-the-farm.html">
+<meta property="og:image" content="https://middlebrookfarm.com/images/share/fridays-at-the-farm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,6 +24,8 @@
 </head>
 <body>
   <div class="page-wrap">
+    <!-- Top bar above the menu: Upcoming Events, Farm Stand, Open Houses. The words live in this-week.js; edit that file, not this markup. -->
+    <div class="topbar" data-topbar hidden></div>
     <header class="nav" data-nav>
       <a href="index.html" class="nav-brand" aria-label="Middlebrook home">
         <img class="nav-logo nav-logo--white" src="images/brand/middlebrook-logo-white.png" width="1200" height="220" alt=""><img class="nav-logo nav-logo--ink" src="images/brand/middlebrook-logo-ink.png" width="1200" height="220" alt="">
@@ -36,8 +50,7 @@
               <div class="nav-panel-inner">
                 <div class="nav-panel-intro">
                   <p class="serif nav-panel-title">Our Story</p>
-                  <p class="nav-panel-text">Middlebrook is an established Agrihood in Cumming, Iowa, where homes of every size and price point share the same streets, connected by front porches, walking paths, and events on the Farm.</p>
-                  <a href="#" class="underline-link">About Middlebrook</a>
+                  <p class="nav-panel-text">Middlebrook is Iowa’s first Agrihood, where development and agriculture grow together, connected by walking paths, Main Street, and The Farm.</p>
                 </div>
                 <div class="nav-panel-links">
                   <ul class="nav-panel-list">
@@ -47,7 +60,7 @@
                     <li><a href="our-team.html">Our Team</a></li>
                   </ul>
                 </div>
-                <a href="#" class="nav-feature">
+                <a href="index.html#map" class="nav-feature">
                   <img src="images/Interactive-Map/Townhomes/09-middlebrook-homestead-townhomes-aerial.webp" alt="" loading="lazy" decoding="async">
                   <span class="nav-feature-caption">Middlebrook from above</span>
                 </a>
@@ -74,6 +87,7 @@
                       <li><a href="villas.html">The Villas</a></li>
                       <li><a href="cottages.html">The Cottages</a></li>
                       <li><a href="townhomes.html">The Townhomes</a></li>
+                      <li><a href="live-work-townhomes.html">The LiveWork Townhomes</a></li>
                       <li><a href="middlebrook-lofts.html">The Lofts</a></li>
                       <li><a href="lots.html">Lots</a></li>
                     </ul>
@@ -87,7 +101,7 @@
                     </ul>
                   </div>
                 </div>
-                <a href="#" class="nav-feature">
+                <a href="townhomes.html" class="nav-feature">
                   <img src="images/Interactive-Map/Townhomes/01-middlebrook-homestead-townhomes-aerial-at-sunset.webp" alt="" loading="lazy" decoding="async">
                   <span class="nav-feature-caption">The Townhomes</span>
                 </a>
@@ -95,6 +109,33 @@
             </div>
           </li>
 
+          <li class="nav-item">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-invest">
+              Open Your Business<svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+            </button>
+            <div class="nav-panel" id="menu-invest">
+              <div class="nav-panel-inner">
+                <div class="nav-panel-intro">
+                  <p class="serif nav-panel-title">If you dream it, you can build it</p>
+                  <p class="nav-panel-text">Boutique and commercial space opportunities throughout Middlebrook, from storefront leasing in our Town Center to large-scale commercial sites and open ground across the development.</p>
+                  <a href="vision-board.html" class="underline-link">Vision Board</a>
+                </div>
+                <div class="nav-panel-links">
+                  <ul class="nav-panel-list">
+                    <li><a href="town-center.html">Town Center Vacancies &amp; Ground</a></li>
+                    <li><a href="live-work-townhomes.html">LiveWork Townhomes</a></li>
+                    <li><a href="market-hall.html">Market Hall</a></li>
+                    <li><a href="middlebrook-west-commercial.html">Middlebrook West Commercial</a></li>
+                    <li><a href="great-western-crossing-commercial.html">Great Western Crossing Commercial</a></li>
+                  </ul>
+                </div>
+                <a href="middlebrook-town-center.html" class="nav-feature">
+                  <img src="images/town-center/middlebrook-town-center-farm-aerial-sunset-small.webp" alt="" loading="lazy" decoding="async">
+                  <span class="nav-feature-caption">Town Center</span>
+                </a>
+              </div>
+            </div>
+          </li>
           <li class="nav-item">
             <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-visit">
               Visit<svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
@@ -104,23 +145,25 @@
                 <div class="nav-panel-intro">
                   <p class="serif nav-panel-title">Spend the day</p>
                   <p class="nav-panel-text">Local shops, dining, trails, and green space, all connected by walkable streets and paths.</p>
-                  <a href="#" class="nav-feature">
+                  <a href="town-garden.html" class="nav-feature">
                     <img src="images/middlebrook-farm-celosia-field-mercantile-schoolhouse.jpg" alt="" loading="lazy" decoding="async">
                     <span class="nav-feature-caption">The Farm</span>
                   </a>
                 </div>
                 <div class="nav-panel-links">
                   <div class="nav-panel-group">
-                    <p class="nav-panel-label">Shop &amp; Dine</p>
                     <ul class="nav-panel-list">
                       <li><a href="middlebrook-town-center.html">The Town Center</a></li>
-                      <li><a href="wilsons-orchard-and-farm.html">Wilson's Orchard &amp; Farm</a></li>
+                    </ul>
+                    <p class="nav-panel-label nav-panel-label--after">Shop &amp; Dine</p>
+                    <ul class="nav-panel-list">
+                      <li><a href="bloom-play-co.html">Bloom Play Co.</a></li>
+                      <li><a href="cups-and-cones.html">Cups &amp; Cones Ice Cream Shoppe</a></li>
+                      <li><a href="the-farmstand.html">The Farmstand by Manastash Mercantile</a></li>
+                      <li><a href="freebird-and-co.html">FreeBird &amp; Co.</a></li>
                       <li><a href="the-merc.html">The Merc</a></li>
-                      <li><a href="the-farmstand.html">The Farmstand</a></li>
-                      <li><a href="cups-and-cones.html">Cups &amp; Cones</a></li>
-                      <li><a href="bloom-play-co.html">Bloom</a></li>
-                      <li><a href="freebird-and-co.html">FreeBird &amp; Co</a></li>
                       <li><a href="reese-marie-salon.html">Reese Marie Salon</a></li>
+                      <li><a href="wilsons-orchard-and-farm.html">Wilson's Orchard &amp; Farm</a></li>
                     </ul>
                   </div>
                   <div class="nav-panel-group">
@@ -135,8 +178,8 @@
                   <div class="nav-panel-group">
                     <p class="nav-panel-label">Stay</p>
                     <ul class="nav-panel-list">
-                      <li><a href="middlebrook-farmhouse.html">The Farmhouse Airbnb</a></li>
-                      <li><a href="middlebrook-vacation-rental.html">Luxury Vacation Airbnb</a></li>
+                      <li><a href="middlebrook-farmhouse.html">The Farmhouse Vacation Rental</a></li>
+                      <li><a href="middlebrook-vacation-rental.html">Luxury Vacation Rental</a></li>
                     </ul>
                   </div>
                 </div>
@@ -152,18 +195,22 @@
               <div class="nav-panel-inner">
                 <div class="nav-panel-intro">
                   <p class="serif nav-panel-title">Gather often</p>
-                  <p class="nav-panel-text">Live music, seasonal festivals, and dinners on the Farm Grounds bring neighbors and visitors together.</p>
-                  <a href="#" class="underline-link">Event Calendar</a>
+                  <p class="nav-panel-text">Live music, seasonal festivals, and dinners on The Farm Grounds bring neighbors and visitors together.</p>
                 </div>
                 <div class="nav-panel-links">
-                  <ul class="nav-panel-list">
-                    <li><a href="fridays-at-the-farm.html">Fridays at the Farm</a></li>
-                    <li><a href="smoke-and-sip-bbq-festival.html">Smoke &amp; Sip BBQ Festival</a></li>
-                    <li><a href="farm-to-table-dinners.html">Farm to Table Dinners</a></li>
-                    <li><a href="porchfest.html">Porchfest</a></li>
-                  </ul>
+                  <div class="nav-panel-group">
+                    <ul class="nav-panel-list">
+                      <li><a href="events.html">Event Calendar</a></li>
+                    </ul>
+                    <p class="nav-panel-label nav-panel-label--after">Seasonal Events</p>
+                    <ul class="nav-panel-list">
+                      <li><a href="fridays-at-the-farm.html">Fridays at the Farm</a></li>
+                      <li><a href="smoke-and-sip-bbq-festival.html">Smoke &amp; Sip BBQ Festival</a></li>
+                      <li><a href="porchfest.html">Porchfest</a></li>
+                    </ul>
+                  </div>
                 </div>
-                <a href="farm-to-table-dinners.html" class="nav-feature">
+                <a href="events.html#farm-to-table" class="nav-feature">
                   <img src="images/home/hero/middlebrook-home-hero-farm-to-table.webp" alt="" loading="lazy" decoding="async">
                   <span class="nav-feature-caption">Farm to Table Dinners</span>
                 </a>
@@ -179,7 +226,7 @@
               <div class="nav-panel-inner">
                 <div class="nav-panel-intro">
                   <p class="serif nav-panel-title">Host your event</p>
-                  <p class="nav-panel-text">Celebrate at the Farmhouse and Farm Grounds, book The Merc for a private event, or plan a photo session on The Farm.</p>
+                  <p class="nav-panel-text">Celebrate at The Farmhouse and Farm Grounds, book The Merc for a private event, or plan a photo session on The Farm.</p>
                 </div>
                 <div class="nav-panel-links">
                   <ul class="nav-panel-list">
@@ -195,33 +242,6 @@
               </div>
             </div>
           </li>
-          <li class="nav-item">
-            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-invest">
-              Open Your Business<svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
-            </button>
-            <div class="nav-panel" id="menu-invest">
-              <div class="nav-panel-inner">
-                <div class="nav-panel-intro">
-                  <p class="serif nav-panel-title">If you dream it, you can build it</p>
-                  <p class="nav-panel-text">Boutique and commercial space opportunities throughout Middlebrook, from storefront leasing in our Town Center to large-scale commercial sites and open ground across the development.</p>
-                  <a href="vision-board.html" class="underline-link">Vision Board</a>
-                </div>
-                <div class="nav-panel-links">
-                  <ul class="nav-panel-list">
-                    <li><a href="town-center.html">Town Center Vacancies &amp; Ground</a></li>
-                    <li><a href="live-work-townhomes.html">Live-Work Townhomes</a></li>
-                    <li><a href="market-hall.html">Market Hall</a></li>
-                    <li><a href="middlebrook-west-commercial.html">Middlebrook West Commercial</a></li>
-                    <li><a href="#">Great Western Crossing Commercial</a></li>
-                  </ul>
-                </div>
-                <a href="middlebrook-town-center.html" class="nav-feature">
-                  <img src="images/town-center/middlebrook-town-center-main-street-solar-roof-aerial-small.webp" alt="" loading="lazy" decoding="async">
-                  <span class="nav-feature-caption">Town Center</span>
-                </a>
-              </div>
-            </div>
-          </li>
         </ul>
 
         <a href="index.html#request-info" class="btn-outline nav-cta">Request Info</a>
@@ -233,14 +253,12 @@
         <div class="page-hero-copy">
           <p class="eyebrow eyebrow-light">Events · Fridays at the Farm</p>
           <h1 class="serif page-hero-title" id="fridays-title">Fridays at the Farm</h1>
-          <p class="page-hero-lede">Live music, food trucks, and farmers’ market vendors on the Farm Grounds, every Friday from mid-May through September.</p>
+          <p class="page-hero-lede">Live music, food trucks, and farmers’ market vendors on The Farm Grounds, every Friday from mid-May through September.</p>
           <div class="page-hero-actions">
           <button class="video-play-button" type="button" aria-haspopup="dialog" data-video-src="images/home/middlebrook-fridays-at-the-farm-video.mp4" data-video-poster="images/middlebrook-farmhouse-event-live-music.webp" data-title="Fridays at the Farm">
             <span class="video-play-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5L12 8l-7 4.5v-9Z"/></svg></span>
             <span>Watch Fridays at the Farm</span>
           </button>
-            <!-- Same link as the lineup section below; update both together -->
-            <a href="#" class="underline-link page-hero-link">2026 Music and Food Truck Lineup</a>
           </div>
         </div>
       </section>
@@ -251,8 +269,8 @@
           <div class="park-intro-copy">
             <img src="images/brand/sprigs/sprig-20.svg" alt="" class="sprig" aria-hidden="true">
             <h2 class="label" id="fridays-intro-title">Kick off the weekend</h2>
-            <p class="serif park-intro-lead">Experience Middlebrook the way neighbors do, with a Friday evening on the Farm Grounds.</p>
-            <p class="body-copy">Experience Middlebrook by joining us on Fridays for live music, food trucks, farmers’ market vendors, fresh organic produce, and more at Fridays at the Farm! Middlebrook welcomes friends and families to kick off their weekends by enjoying this free event at Middlebrook Farm every Friday mid-May through the end of September from 4:30 PM to 7:30 PM.</p>
+            <p class="serif park-intro-lead">Experience Middlebrook the way neighbors do, with a Friday evening on The Farm Grounds.</p>
+            <p class="body-copy">Experience Middlebrook by joining us on Fridays for live music, food trucks, farmers’ market vendors, fresh organic produce, and more at Fridays at the Farm! Middlebrook welcomes friends and families to kick off their weekends by enjoying this free event at Middlebrook Farm every Friday mid-May through the end of September from 4:30&nbsp;PM to&nbsp;7:30&nbsp;PM.</p>
             <dl class="garden-facts fridays-facts">
               <div><dt class="accent">Fridays</dt><dd>mid-May through September</dd></div>
               <div><dt class="accent">4:30–7:30</dt><dd>PM, every week</dd></div>
@@ -277,60 +295,60 @@
             <h2 class="label">Plan your Friday</h2>
             <h3 class="serif park-amenities-title" id="fridays-expect-title">Good to know</h3>
             <figure class="amenities-photo">
-              <img src="images/home/Fridays-at-the-Farm/middlebrook-fridays-at-the-farm-friends-picnic-table-photo.webp" width="1200" height="1800" alt="Two friends pose for a photo at a picnic table while a band plays on the Farmhouse porch behind them" loading="lazy" decoding="async">
-              <figcaption>Music on the porch, friends at the tables</figcaption>
+              <img src="images/home/Fridays-at-the-Farm/middlebrook-fridays-at-the-farm-friends-picnic-table-photo.webp" width="1200" height="1800" alt="Two friends pose for a photo at a picnic table while a band plays on The Farmhouse porch behind them" loading="lazy" decoding="async">
             </figure>
           </div>
           <div class="meadow-notes">
             <div class="meadow-note">
               <h4 class="accent">Food and drink</h4>
-              <p>The Middlebrook Mercantile Wine Wagen pours wine by the bottle or glass, and the beer tent next to it serves a variety of beer and seltzers. Each week, a rotating selection of local food trucks will be present.</p>
+              <p>The Middlebrook Mercantile Wine Wagen serves wine by the bottle or glass, and the beer tent next to it offers beer and seltzer. Each week, a rotating selection of local food trucks will be present.</p>
               <p class="meadow-note-fine">You’re welcome to bring your own picnic to The Farm, but no outside alcoholic drinks or coolers are permitted.</p>
             </div>
             <div class="meadow-note">
               <h4 class="accent">Vendors</h4>
-              <p>Each week, browse a wide selection of local vendors in our Vendor Village, located just south of the Farmhouse stage. There you’ll find baked goods, original art, handmade jewelry, and more.</p>
-              <a href="#" class="underline-link">2026 Farmers’ Market Vendor Schedule</a>
+              <p>Each week, browse a wide selection of local vendors in our Vendor Village, located just south of The Farmhouse stage. There you’ll find baked goods, original art, handmade jewelry, and more.</p>
+              <!-- Placeholder: link the 2027 vendor schedule here when it is ready -->
+              <p class="meadow-note-fine">2027 Farmers’ Market Vendor Schedule coming soon.</p>
             </div>            <div class="meadow-note">
               <h4 class="accent">Accessibility</h4>
-              <p>Fridays at the Farm is an outdoor event held on natural terrain, including grass, mulch, and gravel, with some uneven areas. There will be porta-potties available on site, including a handicap-accessible unit. Please note that accessing the Farm Stand requires stepping up into the structure.</p>
-              <p class="meadow-note-fine">Questions or need accommodations? Reach out to <a href="mailto:Events@MiddlebrookFarm.com">Events@MiddlebrookFarm.com</a> before you visit.</p>
+              <p>Fridays at the Farm is an outdoor event held on natural terrain, including grass, mulch, and gravel, with some uneven areas. There will be porta-potties available on site, including a handicap-accessible unit. Please note that accessing The Farm Stand requires stepping up into the structure.</p>
+              <p class="meadow-note-fine">Questions or need accommodations? Reach out to <a href="mailto:Jayne@MiddlebrookFarm.com">Jayne@MiddlebrookFarm.com</a> before you visit.</p>
             </div>
             <div class="meadow-note">
               <h4 class="accent">Parking</h4>
               <p>Park in Middlebrook Town Center (south of G14/Cumming Avenue) along S. 44th Street or Main Street, or in our field parking (accessible from Town Center; signs will guide you).</p>
-              <p>Parking near the Farm Grounds fills up quickly, so we recommend arriving as close to the 4:30 PM start time as possible to secure a nearby spot. Live nearby? Walk or bike over on the sidewalks and the Great Western Trail.</p>
+              <p>Parking near The Farm Grounds fills up quickly, so we recommend arriving as close to the 4:30 PM start time as possible to secure a nearby spot. Live nearby? Walk or bike over on the sidewalks and the Great Western Trail.</p>
             </div>
 
             <div class="meadow-note">
               <h4 class="accent">Seating</h4>
-              <p>Bring your own lawn chairs or blankets, or reserve a picnic table or the Farmhouse. Reservations are first come, first served.</p>
+              <p>Bring your own lawn chairs or blankets, or reserve a picnic table or The Farmhouse. Reservations are first come, first served.</p>
               <a href="#reserve" class="underline-link">See reservation options</a>
             </div>
             <div class="meadow-note">
               <h4 class="accent">Questions?</h4>
-              <p>Get the 101 on Fridays at the Farm and learn more about parking, restrooms, accessibility, and more. Didn’t find what you’re looking for? Reach out to <a href="mailto:Events@MiddlebrookFarm.com">Events@MiddlebrookFarm.com</a>.</p>
-              <a href="#" class="underline-link">Fridays at the Farm 101</a>
+              <p>Questions about parking, restrooms, accessibility, or anything else? Reach out to <a href="mailto:Jayne@MiddlebrookFarm.com">Jayne@MiddlebrookFarm.com</a>.</p>
+              <!-- Add a "Fridays at the Farm 101" link here once that page or PDF exists (see TODO.md). -->
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Reservations. Details and 2026 prices from the 2026 Fridays at the Farm Reservation Form (Google Form, now closed).
+      <!-- Reservations. Details and 2026 prices from the 2026 Fridays at the Farm Reservation Form (Google Form, now closed). Client confirmed December 22, 2026: same prices for 2027.
            Each season: update the prices, the status line, and the form link (replace the email link with the new form). -->
       <section class="fri-reserve" id="reserve" aria-labelledby="fri-reserve-title">
         <div class="fri-reserve-inner">
           <div class="fri-reserve-head">
             <h2 class="label">Reserve a space</h2>
-            <h3 class="serif" id="fri-reserve-title">Save your seat at the Farm</h3>
-            <p>Skip the lawn-chair shuffle. Reserve a picnic table with your name on it, or take over the Farmhouse for a VIP night with your group.</p>
-            <p class="season-notice fri-reserve-status"><span class="season-stamp">2027 coming soon</span> 2026 reservations are closed. Check back for the 2027 season.</p>
+            <h3 class="serif" id="fri-reserve-title">Save your seat at The Farm</h3>
+            <p>Skip the lawn-chair shuffle. Reserve a picnic table with your name on it, or take over The Farmhouse for a VIP night with your group.</p>
+            <p class="season-notice fri-reserve-status"><span class="season-stamp">2027 season</span> Reservations for 2027 opening soon.</p>
           </div>
 
           <div class="fri-options">
             <article class="fri-option">
               <figure class="fri-option-photo">
-                <img src="images/middlebrook-reserved-picnic-table-farmhouse-porch.webp" width="2000" height="1334" alt="A Reserved sign and vases of snapdragons on a checked tablecloth, with the Farmhouse porch behind" loading="lazy" decoding="async">
+                <img src="images/middlebrook-reserved-picnic-table-farmhouse-porch.webp" width="2000" height="1334" alt="A Reserved sign and vases of snapdragons on a checked tablecloth, with The Farmhouse porch behind" loading="lazy" decoding="async">
                 <span class="fri-price accent">$50 <small>per table</small></span>
               </figure>
               <div class="fri-option-copy">
@@ -352,7 +370,7 @@
               </figure>
               <div class="fri-option-copy">
                 <h4 class="serif">The Farmhouse</h4>
-                <p>Throw open the windows and hear the music from the front porch while your group relaxes indoors on the Farmhouse’s first floor.</p>
+                <p>Throw open the windows and hear the music from the front porch while your group relaxes indoors on The Farmhouse’s first floor.</p>
                 <ul class="fri-option-list">
                   <li>Room for 20 to 50+ guests, seated and standing</li>
                   <li>Lounge areas and air conditioning</li>
@@ -366,7 +384,7 @@
           </div>
 
           <div class="fri-reserve-foot">
-            <a href="mailto:Events@MiddlebrookFarm.com?subject=Fridays%20at%20the%20Farm%20reservation" class="btn-dark">Ask about 2027 reservations</a>
+            <a href="mailto:Jayne@MiddlebrookFarm.com?subject=Fridays%20at%20the%20Farm%20reservation" class="btn-dark">Ask about 2027 reservations</a>
             <p>A member of the Farm team follows up to confirm each reservation and collect payment. Requests close 48 hours before each Friday. If weather cancels a Friday, we will help you move your reservation to another week.</p>
           </div>
         </div>
@@ -391,7 +409,7 @@
             <!-- Confirm the kids' activities offered each week -->
             <p class="body-copy">Fridays at the Farm is kid friendly from start to finish. Kids can kick a ball around on the soccer field, jump into a round of gaga ball, and run free across the open lawns while the grown-ups enjoy the music.</p>
           </div>
-          <img class="overlap-feature-photo" src="images/home/Fridays-at-the-Farm/07-middlebrook-fridays-at-the-farm-children-at-fence.webp" alt="Kids climbing into the gaga ball pit at Fridays at the Farm, with the Farmhouse and the crowd behind them" loading="lazy" decoding="async">
+          <img class="overlap-feature-photo" src="images/home/Fridays-at-the-Farm/07-middlebrook-fridays-at-the-farm-children-at-fence.webp" alt="Kids climbing into the gaga ball pit at Fridays at the Farm, with The Farmhouse and the crowd behind them" loading="lazy" decoding="async">
         </div>
       </section>
 
@@ -400,30 +418,29 @@
         <div class="lineup-inner">
           <div>
             <h2 class="label" id="lineup-title">The lineup</h2>
-            <p class="season-notice"><span class="season-stamp">Season wrapped</span> Thank you for spending your Fridays with us. See you in May!</p>
+            <p class="season-notice"><span class="season-stamp">Season wrapped</span> Thank you for spending your Fridays with us. See you in May! The 2027 lineup comes out around March.</p>
             <span class="meadow-links lineup-links">
-              <a href="#" class="underline-link">2026 Music and Food Truck Lineup</a>
               <a href="#newsletter" class="underline-link">Get 2027 lineup updates by email</a>
             </span>
           </div>
           <div class="lineup-join">
             <h2 class="label">Want to be part of Fridays at the Farm?</h2>
             <span class="meadow-links lineup-links">
-              <a href="#" class="underline-link">2027 Musician Application</a>
-              <a href="#" class="underline-link">2027 Food Truck Application</a>
+              <a href="mailto:Jayne@MiddlebrookFarm.com?subject=2027%20Musician%20Application" class="underline-link">2027 Musician Application</a>
+              <a href="mailto:Jayne@MiddlebrookFarm.com?subject=2027%20Food%20Truck%20Application" class="underline-link">2027 Food Truck Application</a>
             </span>
-            <p class="lineup-sponsor">Reach out to <a href="mailto:Events@MiddlebrookFarm.com">Events@MiddlebrookFarm.com</a> for more information on sponsorships.</p>
+            <p class="lineup-sponsor">Reach out to <a href="mailto:Jayne@MiddlebrookFarm.com">Jayne@MiddlebrookFarm.com</a> for more information on sponsorships.</p>
           </div>
         </div>
       </section>
 
       <section class="photo-strip" aria-label="Photos from Fridays at the Farm">
         <figure>
-          <img src="images/middlebrook-fridays-at-the-farm-porch-musician.webp" alt="A musician performing on the Farmhouse porch" loading="lazy" decoding="async">
+          <img src="images/middlebrook-fridays-at-the-farm-porch-musician.webp" alt="A musician performing on The Farmhouse porch" loading="lazy" decoding="async">
           <figcaption>On the porch</figcaption>
         </figure>
         <figure>
-          <img src="images/middlebrook-fridays-at-the-farm-food-trailer.webp" alt="Guests lined up at a food trailer on the Farm Grounds" loading="lazy" decoding="async">
+          <img src="images/middlebrook-fridays-at-the-farm-food-trailer.webp" alt="Guests lined up at a food trailer on The Farm Grounds" loading="lazy" decoding="async">
           <figcaption>Dinner, handled</figcaption>
         </figure>
         <figure>
@@ -446,7 +463,7 @@
             <img src="images/brand/sprigs/sprig-14.svg" alt="" class="sprig sprig-center" aria-hidden="true">
             <p class="label">From Middlebrook Mercantile</p>
             <h2 class="serif" id="wine-wagen-title">Meet the Wine Wagen</h2>
-            <p class="body-copy">Look for the vintage VW bus parked on the lawn. The Middlebrook Mercantile Wine Wagen pours wine by the bottle or glass all evening long, and the beer tent right next to it serves a variety of beer and seltzers.</p>
+            <p class="body-copy">Look for the vintage VW bus parked on the lawn. The Middlebrook Mercantile Wine Wagen serves wine by the bottle or glass all evening long, and the beer tent right next to it offers beer and seltzer.</p>
           </div>
           <img class="overlap-feature-photo" src="images/middlebrook-wine-wagen-pouring-wine.webp" alt="A guest chats at the Wine Wagen as a bottle of wine is opened at the tap on the vintage VW bus" loading="lazy" decoding="async">
         </div>
@@ -454,13 +471,12 @@
 
       <section class="after-hours" aria-labelledby="after-hours-title">
         <div class="after-hours-inner">
-          <p class="accent after-hours-time">7:00–10:00 PM</p>
+          <p class="accent after-hours-time">6:00–9:00 PM</p>
           <div class="after-hours-copy">
             <h2 class="serif" id="after-hours-title">Keep the evening going</h2>
-            <p>Not ready to head home? Keep the evening going with live music at the Mercantile, just across the street, from 7:00 PM to 10:00 PM.</p>
+            <p>Not ready to head home? Keep the evening going with live music at The Mercantile, just across the street, from 6:00&nbsp;PM to&nbsp;9:00&nbsp;PM.</p>
           </div>
-          <!-- Replace "#" with the Mercantile events calendar link -->
-          <a href="#" class="underline-link after-hours-link" target="_blank" rel="noopener">See the Mercantile calendar</a>
+          <a href="https://middlebrookmercantile.com/events" class="underline-link after-hours-link" target="_blank" rel="noopener">See The Mercantile calendar</a>
         </div>
       </section>
 
@@ -486,7 +502,7 @@
         <img src="images/brand/sprigs/sprig-13.svg" alt="" class="sprig sprig-center" aria-hidden="true">
         <h2 class="serif">Ready to see Middlebrook for yourself?</h2>
         <p>Tell us what you are looking for and we will reach out with the next step, whether you are exploring a home, a lot, or the community itself.</p>
-        <a href="#" class="btn-outline request-info-cta">Request Info</a>
+        <a href="index.html#request-info" class="btn-outline request-info-cta">Request Info</a>
       </section>
     </main>
 
@@ -495,7 +511,7 @@
         <div class="footer-newsletter-label">
           <!-- Each page uses a different chicken: images/brand/chickens/chicken-01 to chicken-10 -->
           <img src="images/brand/chickens/chicken-08.svg" alt="" class="footer-chicken" aria-hidden="true">
-          <p class="serif">Be the first to hear about new lineups, events, and homes at Middlebrook.</p>
+          <p class="serif">Be the first to hear about new lineups, events, and homes at Middlebrook. Subscribe to our e-newsletter.</p>
         </div>
 
         <div class="footer-actions">
@@ -505,15 +521,15 @@
             <button type="submit" class="btn-dark">Submit</button>
           </form>
 
-          <!-- Replace each "#" with the full profile address, e.g. https://www.instagram.com/yourhandle -->
+          <!-- Profile addresses from the current middlebrookfarm.com footer, December 22, 2026. -->
           <ul class="footer-social" aria-label="Middlebrook on social media">
             <li>
-              <a href="#" target="_blank" rel="noopener" aria-label="Middlebrook on Facebook">
+              <a href="https://www.facebook.com/MiddlebrookAgrihood" target="_blank" rel="noopener" aria-label="Middlebrook on Facebook">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21h3.1Z"/></svg>
               </a>
             </li>
             <li>
-              <a href="#" target="_blank" rel="noopener" aria-label="Middlebrook on Instagram">
+              <a href="https://www.instagram.com/middlebrookagrihood/" target="_blank" rel="noopener" aria-label="Middlebrook on Instagram">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="icon-fill" cx="17.2" cy="6.8" r="1.1"/></svg>
               </a>
             </li>
@@ -528,6 +544,7 @@
           <a href="blog.html">Blog</a>
           <a href="press.html">Press</a>
           <a href="our-team.html">Our Team</a>
+          <a href="faq.html">FAQ</a>
         </div>
         <div class="footer-col">
           <h4 class="serif">Live &amp; Build</h4>
@@ -536,6 +553,7 @@
           <a href="villas.html">The Villas</a>
           <a href="cottages.html">The Cottages</a>
           <a href="townhomes.html">The Townhomes</a>
+          <a href="live-work-townhomes.html">The LiveWork Townhomes</a>
           <a href="middlebrook-lofts.html">The Lofts</a>
           <a href="lots.html">Lots</a>
           <a href="floor-plans.html">Floor Plans</a>
@@ -543,17 +561,29 @@
           <a href="geothermal.html">Geothermal</a>
         </div>
         <div class="footer-col">
+          <h4 class="serif">Open Your Business</h4>
+          <a href="vision-board.html">Vision Board</a>
+          <a href="town-center.html">Town Center Vacancies &amp; Ground</a>
+          <a href="live-work-townhomes.html">LiveWork Townhomes</a>
+          <a href="market-hall.html">Market Hall</a>
+          <a href="middlebrook-west-commercial.html">Middlebrook West Commercial</a>
+          <a href="great-western-crossing-commercial.html">Great Western Crossing Commercial</a>
+        </div>
+        <div class="footer-col">
           <h4 class="serif">Visit</h4>
+          <a href="middlebrook-town-center.html">The Town Center</a>
           <a href="town-garden.html">Town Garden</a>
-          <a href="#">Business Directory</a>
-          <a href="#">Parks &amp; Natural Spaces</a>
+          <a href="middlebrook-meadow.html">The Meadow</a>
+          <a href="great-western-trail.html">Great Western Bike Trail</a>
+          <a href="mayor-tom-becker-park.html">Mayor Tom Becker Park</a>
+          <a href="middlebrook-farmhouse.html">The Farmhouse Vacation Rental</a>
+          <a href="middlebrook-vacation-rental.html">Luxury Vacation Rental</a>
         </div>
         <div class="footer-col">
           <h4 class="serif">Events</h4>
-          <a href="#">Event Calendar</a>
+          <a href="events.html">Event Calendar</a>
           <a href="fridays-at-the-farm.html">Fridays at the Farm</a>
           <a href="smoke-and-sip-bbq-festival.html">Smoke &amp; Sip BBQ Festival</a>
-          <a href="farm-to-table-dinners.html">Farm to Table Dinners</a>
           <a href="porchfest.html">Porchfest</a>
         </div>
         <div class="footer-col">
@@ -561,15 +591,6 @@
           <a href="farmhouse-and-farm-grounds.html">Farmhouse &amp; Farm Grounds</a>
           <a href="mercantile-private-rental.html">The Merc Private Rental</a>
           <a href="private-photography.html">Private Photography</a>
-        </div>
-        <div class="footer-col">
-          <h4 class="serif">Open Your Business</h4>
-          <a href="town-center.html">Town Center Vacancies &amp; Ground</a>
-          <a href="live-work-townhomes.html">Live-Work Townhomes</a>
-          <a href="market-hall.html">Market Hall</a>
-          <a href="middlebrook-west-commercial.html">Middlebrook West Commercial</a>
-          <a href="#">Great Western Crossing Commercial</a>
-          <a href="vision-board.html">Vision Board</a>
         </div>
       </div>
 
@@ -592,5 +613,7 @@
   <script src="listings.js"></script>
   <script src="search.js"></script>
   <script src="request-info.js"></script>
+  <script src="events-calendar.js"></script>
+  <script src="this-week.js"></script>
   <script src="script.js"></script>
 </body>

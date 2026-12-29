@@ -10,3 +10,5 @@ wrangler.jsonc
 *.ps1
 ~$*
 images/video/
+images/vision-board/stock-originals/
+images/home/hero/Middlebrook_Home_Hero_Desktop_v13.mp4

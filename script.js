@@ -1,3 +1,27 @@
+// Old site section links (December 28, 2026). _redirects sends each old page to a new one, and the browser keeps the
+// old "#section" part. If that section doesn't exist on the new page, this sends the visitor where it moved.
+// Listed by the new page each old page redirects to. '' means stay at the top of this page. Update with _redirects.
+(() => {
+  const OLD_SITE_ANCHORS = {
+    index: { calendar: 'events.html#calendar' },
+    vision: { 'what-is-an-agrihood': 'blog-what-is-an-agrihood.html', 'about-middlebrook': '', 'the-vision': '', 'middlebrook-book': '', 'middlebrook-messenger': '', 'in-the-news': 'press.html#in-the-news' },
+    'our-team': { 'contact-us': '', 'lot-home-sales': '#kalen-ludwig', 'middlebrook-events': '#jayne-durnin', 'middlebrook-farm': '#mosa-shayan', 'middlebrook-developer': '#tim-portzen', social_media: '#stay', directions: 'middlebrook-town-center.html#tw-visit', 'in-the-news': 'press.html#in-the-news' },
+    events: { events: '', 'smoke-sip-bbq-festival': 'smoke-and-sip-bbq-festival.html', 'fridays-at-the-farm': 'fridays-at-the-farm.html', 'middlebrook-porchfest': 'porchfest.html', 'reserve-a-spot': 'farmhouse-and-farm-grounds.html' },
+    // The old menu's Live in the Agrihood links were numbered: 1 Townhomes, 2 Villas, 3 Homes, 4 Cottages, 5 Lots, 6 Rent
+    'homes-for-sale': { 1: 'townhomes.html', 2: 'villas.html', 3: 'single-family.html', 4: 'cottages.html', 5: 'lots.html', 6: 'middlebrook-lofts.html', 'live-in-the-agrihood': '', 'homes-for-sale': '', 'the-homestead-townhomes': 'townhomes.html', 'the-villas-at-middlebrook': 'villas.html', 'cottages-for-sale': 'cottages.html', 'lots-for-sale': 'lots.html', 'for-rent': 'middlebrook-lofts.html', philosophy: 'design-guidelines.html' },
+    'town-garden': { 'shop-our-produce': '#farm-stand', 'middlebrook-garden': '', 'wilson-s-orchard': 'wilsons-orchard-and-farm.html', meadow: 'middlebrook-meadow.html', calendar: 'events.html#calendar' },
+    'middlebrook-town-center': { 'town-center': '', directions: '#tw-visit', 'middlebrook-farm': 'town-garden.html', 'the-farm': 'town-garden.html', 'middlebrook-mercantile': 'the-merc.html', 'middlebrook-park': 'mayor-tom-becker-park.html', 'great-western-bike-trail': 'great-western-trail.html', 'middlebrook-airbnb': 'middlebrook-vacation-rental.html', farmhouse: 'middlebrook-farmhouse.html', 'market-hall': 'market-hall.html' }
+  };
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || document.getElementById(id)) return;
+  const page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+  const map = OLD_SITE_ANCHORS[page];
+  if (!map || !(id in map)) return;
+  const to = map[id];
+  if (to === '') { history.replaceState(null, '', location.pathname + location.search); return; }
+  if (to.startsWith('#')) { history.replaceState(null, '', to); const el = document.getElementById(to.slice(1)); if (el) el.scrollIntoView(); return; }
+  location.replace(to);
+})();
 document.addEventListener('DOMContentLoaded', () => {
   const yearNode = document.getElementById('year');
   if (yearNode) {
@@ -43,12 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Farm Stand availability (farm-stand.js): full list on the Town Garden page,
+  // Farm Stand availability (farm-stand.js): full list on The Town Garden page,
   // and a short "{produce}" summary that this-week.js can drop into its text.
   const farmStand = window.MIDDLEBROOK_FARM_STAND;
   const farmStandList = document.querySelector('[data-farm-stand-list]');
 
-  if (farmStand && farmStandList && farmStand.items && farmStand.items.length) {
+  if (farmStand && farmStandList && !farmStand.closed && farmStand.items && farmStand.items.length) {
     farmStandList.querySelector('[data-farm-stand-updated]').textContent = `Updated ${farmStand.updated}. While supplies last.`;
     farmStandList.querySelector('[data-farm-stand-items]').innerHTML = farmStand.items.map((item) => `
       <li>
@@ -63,7 +87,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // With none listed, the page keeps its built-in "nothing listed right now" message.
   const listings = window.MIDDLEBROOK_LISTINGS || { homes: [] };
   const listingId = (home) => String(home.address || home.plan || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  document.querySelectorAll('[data-listings]').forEach((section) => {
+  // Homes for Sale: a box under the filters for the Great Western Crossing lots, counted from the Groov lot data
+  // (gwc-lots-snapshot.js): how many are for sale, the acre range, and the lowest price. Hidden if none are for sale.
+  const lotBox = document.querySelector('[data-lot-box]');
+  if (lotBox) {
+    const lots = ((window.MIDDLEBROOK_GWC_SNAPSHOT || {}).properties || []).filter((p) => /^for ?sale$/i.test(p.status || '') && Number(p.price) > 0);
+    if (lots.length) {
+      const low = Math.min(...lots.map((p) => Number(p.price)));
+      lotBox.innerHTML = `
+        <a href="lots.html" class="lot-side-photo"><img src="images/single-family/middlebrook-great-western-crossing-aerial-evening-2026.webp" alt="Aerial view of homes and open lots in Great Western Crossing at dusk" loading="lazy" decoding="async"></a>
+        <div class="lot-side-body">
+          <p class="label lot-side-place">Great Western Crossing</p>
+          <h2 class="serif lot-side-title">Lots for sale</h2>
+          <p class="accent lot-side-price">From $${low.toLocaleString('en-US')}</p>
+          <p class="lot-side-facts">Lot sizes vary, with larger lots in Plat 7. Pick your lot on the map and bring your own builder.</p>
+          <a href="lots.html" class="underline-link lot-side-link">See the lot map</a>
+          <p class="lot-side-agent">Listed by Kalen Ludwig, REALTOR®, Peoples Company</p>
+        </div>`;
+      lotBox.hidden = false;
+    }
+  }  document.querySelectorAll('[data-listings]').forEach((section) => {
     const homes = (listings.homes || []).filter((home) => section.dataset.listings === 'all' || home.type === section.dataset.listings);
     const rows = section.querySelector('[data-listings-rows]');
     const updated = section.querySelector('[data-listings-updated]');
@@ -74,8 +117,11 @@ document.addEventListener('DOMContentLoaded', () => {
       // Model homes can leave out the address; the plan name becomes the title
       const title = home.address || home.plan || 'Home';
       const photos = home.photos || (home.photo ? [{ src: home.photo, alt: title }] : []);
+      // Single-family photos open the home's listing instead of the lightbox
+      const photoLinks = home.type === 'single-family' && Boolean(home.link);
       // Each spec is a large figure over a small label, e.g. "3" over "beds"
       const specs = [
+        home.count ? [home.count, home.type === 'lots' ? 'lots for sale' : 'available'] : null,
         home.beds ? [home.beds, Number(home.beds) === 1 ? 'bed' : 'beds'] : null,
         home.baths ? [home.baths, Number(home.baths) === 1 ? 'bath' : 'baths'] : null,
         home.sqft ? [home.sqft, 'sq ft'] : null,
@@ -85,10 +131,12 @@ document.addEventListener('DOMContentLoaded', () => {
         home.acres ? [home.acres, 'acres'] : null
       ].filter(Boolean).map(([figure, label]) => `<div><dt class="accent">${formatCopy(figure)}</dt><dd>${formatCopy(label)}</dd></div>`).join('');
       // Type label for rows without a plan name (single-family homes), and the directory's filters
-      const typeLabel = { townhomes: 'Townhome', villas: 'Villa', cottages: 'Cottage', 'single-family': 'Single-family home', lots: 'Lot', 'live-work': 'Live-work townhome' }[home.type] || '';
+      const typeLabel = { townhomes: 'Townhome', villas: 'Villa', cottages: 'Cottage', 'single-family': 'Single-family home', lots: 'Lot', 'live-work': 'LiveWork Townhome' }[home.type] || '';
       const kicker = [home.address ? (home.plan || typeLabel) : '', home.neighborhood].filter(Boolean).map(formatCopy).join(' · ');
       const priceValue = Number(String(home.price || '').replace(/[^0-9.]/g, '')) || 0;
-      const team = [home.builder, home.agent].filter(Boolean).map(formatCopy).join(' · ');
+      // Builder on one line, the listing agent on the next, e.g. "Listed by Kalen Ludwig, REALTOR® | Peoples Company | Cumming, Iowa | Licensed in Iowa"
+      const team = home.builder ? formatCopy(home.builder) : '';
+      const listedBy = home.agent ? `Listed by ${formatCopy(home.agent)}` : '';
       // Agent emails open with the address already in the subject line
       const contacts = (home.contacts || []).filter((person) => person.email);
       const contactLinks = contacts.map((person) => {
@@ -96,16 +144,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<a href="mailto:${escapeHtml(person.email)}?subject=${subject}">${formatCopy(person.name)}</a>`;
       });
       const contactLine = contactLinks.length
-        ? `<p class="listing-contact">Schedule a tour: contact ${contactLinks.length > 1 ? `${contactLinks.slice(0, -1).join(', ')} or ${contactLinks[contactLinks.length - 1]}` : contactLinks[0]}</p>`
+        ? `<p class="listing-contact">Schedule a tour with ${contactLinks.length > 1 ? `${contactLinks.slice(0, -1).join(', ')} or ${contactLinks[contactLinks.length - 1]}` : contactLinks[0]}</p>`
         : '';
-      const link = home.link
+      const link = home.link && !/^https?:/.test(home.link)
+        ? `<a href="${escapeHtml(home.link)}" class="underline-link">${formatCopy(home.linkText || 'View listing')}</a>`
+        : home.link
         ? `<a href="${escapeHtml(home.link)}" class="underline-link" target="_blank" rel="noopener">View listing<span class="sr-only"> for ${escapeHtml(title)} (opens in a new tab)</span></a>`
         : (contactLine ? '' : `<a href="#request-info" class="underline-link">Ask about this home</a>`);
       return `
         <li class="listing" id="${listingId(home)}" data-type="${escapeHtml(home.type || '')}" data-price="${priceValue}" data-beds="${Number(home.beds) || 0}" data-baths="${Number(home.baths) || 0}" data-sqft="${Number(String(home.sqft || '').replace(/[^0-9]/g, '')) || 0}" data-status="${escapeHtml(home.status || '')}" data-order="${index}" data-search="${escapeHtml([title, home.plan, typeLabel, home.neighborhood, home.builder, home.status].filter(Boolean).join(' ').toLowerCase())}">
           <div class="listing-media pin-gallery" aria-label="${escapeHtml(title)} photos">
-            <div class="listing-photo" data-lightbox-group>
-              ${photos.map((photo, i) => `<button type="button" class="listing-photo-open" data-gallery-image data-lightbox="${i}"${i ? ' hidden' : ''} aria-label="View larger photo ${i + 1} of ${photos.length}" style="--bg: url('${escapeHtml(photo.src)}')"><img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt || title)}" loading="lazy" decoding="async"></button>`).join('')}
+            <div class="listing-photo"${photoLinks ? '' : ' data-lightbox-group'}>
+              ${photos.map((photo, i) => photoLinks
+                ? `<a href="${escapeHtml(home.link)}" class="listing-photo-open listing-photo-link" data-gallery-image target="_blank" rel="noopener"${i ? ' hidden' : ''} aria-label="View the listing for ${escapeHtml(title)} (opens in a new tab)" style="--bg: url('${escapeHtml(photo.src)}')"><img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt || title)}" loading="lazy" decoding="async"></a>`
+                : `<button type="button" class="listing-photo-open" data-gallery-image data-lightbox="${i}"${i ? ' hidden' : ''} aria-label="View larger photo ${i + 1} of ${photos.length}" style="--bg: url('${escapeHtml(photo.src)}')"><img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt || title)}" loading="lazy" decoding="async"></button>`).join('')}
               ${home.status ? `<span class="pin-tag">${formatCopy(home.status)}</span>` : ''}
             </div>
             ${photos.length > 1 ? `
@@ -120,12 +172,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="serif listing-address">${formatCopy(title)}</h3>
             ${specs ? `<dl class="listing-specs">${specs}</dl>` : ''}
             ${home.perk ? `<p class="listing-perk">${formatCopy(home.perk)}</p>` : ''}
-            ${home.features ? `<p class="listing-features">${formatCopy(home.features)}</p>` : ''}
-            ${team ? `<p class="listing-team">${team}</p>` : ''}
+            ${home.features && !('hideFeatures' in section.dataset) ? `<p class="listing-features">${formatCopy(home.features)}</p>` : ''}
+            ${team ? `<p class="listing-team">${team}</p>` : ''}${listedBy ? `<p class="listing-team listing-agent">${listedBy}</p>` : ''}
           </div>
           <div class="listing-side">
             <p class="accent listing-price">${formatCopy(home.price || '')}</p>
             ${link}
+            ${home.tour ? `<a href="${escapeHtml(home.tour)}" class="underline-link listing-tour" target="_blank" rel="noopener">Schedule a U-Tour<span class="sr-only"> for ${escapeHtml(title)} (opens in a new tab)</span></a>` : ''}
             ${contactLine}
             <button type="button" class="listing-share" data-share-listing="${listingId(home)}" data-share-title="${escapeHtml(title)}, Middlebrook">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3 9v4.5h10V9"/></svg><span data-share-label>Share this home</span>
@@ -140,6 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
       button.addEventListener('click', async () => {
         const url = `${window.location.origin}${window.location.pathname}#${button.dataset.shareListing}`;
         const label = button.querySelector('[data-share-label]');
+        const resetText = label.textContent;
         if (navigator.share) {
           try { await navigator.share({ title: button.dataset.shareTitle, url }); } catch (error) { /* closed the share menu */ }
           return;
@@ -150,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
           window.prompt('Copy this link to share the home:', url);
         }
-        setTimeout(() => { label.textContent = 'Share this home'; }, 2200);
+        setTimeout(() => { label.textContent = resetText; }, 2200);
       });
     });
 
@@ -192,6 +246,58 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Top bar above the menu (home page): one dropdown per "This week" item, opened one at a time
+  const topbar = document.querySelector('[data-topbar]');
+  if (topbar) {
+    const todayIso = new Date().toLocaleDateString('en-CA');
+    const items = (window.MIDDLEBROOK_THIS_WEEK || [])
+      .filter((item) => (!item.showFrom || item.showFrom <= todayIso) && (!item.showUntil || item.showUntil >= todayIso));
+    // nextEvents: fill the item from the next events in events-calendar.js (date order, past ones skipped)
+    const longDate = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    items.forEach((item) => {
+      if (!item.nextEvents) return;
+      const next = (window.MIDDLEBROOK_EVENTS || [])
+        .filter((e) => (e.ends || e.date) >= todayIso)
+        .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+        .slice(0, item.nextEvents);
+      if (!next.length) return;
+      item.title = `${next[0].title}, ${longDate(next[0].date)}`;
+      item.events = next;
+    });
+    if (items.length) {
+      topbar.innerHTML = `<ul class="topbar-list">${items.map((item, i) => `
+        <li class="topbar-item">
+          <button type="button" class="topbar-toggle" aria-expanded="false" aria-controls="topbar-panel-${i}">
+            <span class="topbar-label">${formatCopy(item.label)}</span>
+            <span class="topbar-peek">${formatCopy(item.title)}</span>
+            <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
+          <div class="topbar-panel" id="topbar-panel-${i}" hidden>
+            ${item.events ? `<ul class="topbar-events">${item.events.map((e) => `
+              <li><a href="events.html#${escapeHtml(window.MIDDLEBROOK_EVENT_ID ? window.MIDDLEBROOK_EVENT_ID(e) : '')}">
+                ${e.type ? `<span class="topbar-event-type">${formatCopy(e.type)}</span>` : ''}
+                <span class="serif topbar-event-title">${formatCopy(e.title)}</span>
+                <span class="topbar-event-meta">${formatCopy([e.when, e.location].filter(Boolean).join(' · '))}</span>
+              </a></li>`).join('')}</ul>` : `
+            <p class="serif topbar-panel-title">${formatCopy(item.title)}</p>
+            ${item.detail ? `<p class="topbar-panel-detail">${formatCopy(item.detail)}</p>` : ''}`}
+            ${[item.link, item.link2].filter(Boolean).length ? `<p class="topbar-links">${[item.link, item.link2].filter(Boolean).map((link) => `<a href="${escapeHtml(link.href)}" class="underline-link"${/^https?:/.test(link.href) ? ' target="_blank" rel="noopener"' : ''}>${formatCopy(link.text)}</a>`).join('')}</p>` : ''}
+          </div>
+        </li>`).join('')}</ul>`;
+      topbar.hidden = false;
+      document.body.classList.add('has-topbar');
+      const toggles = Array.from(topbar.querySelectorAll('.topbar-toggle'));
+      const setOpen = (target) => toggles.forEach((button) => {
+        const open = button === target && button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      });
+      toggles.forEach((button) => button.addEventListener('click', () => setOpen(button)));
+      document.addEventListener('click', (event) => { if (!topbar.contains(event.target)) setOpen(null); });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(null); });
+    }
+  }
+
   const weekSection = document.querySelector('[data-this-week-section]');
 
   if (weekSection) {
@@ -207,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (items.length) {
       const monday = new Date(today);
       monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
-      weekOf.textContent = `Week of ${monday.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
+      if (weekOf) weekOf.textContent = `Week of ${monday.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
 
       weekList.innerHTML = items.map((item) => `
         <li class="this-week-item">
@@ -362,6 +468,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tooltip) {
       tooltip.style.left = '';
       tooltip.style.right = '';
+      // On phones the map scrolls sideways, so a card near the edge got cut off: slide the map until the open card shows
+      if (window.matchMedia('(max-width: 720px)').matches) {
+        setTimeout(() => {
+          if (pin.classList.contains('is-active')) tooltip.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+        }, 60);
+      }
     }
   };
 
@@ -807,7 +919,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('click', (event) => {
     // event.detail is 0 for keyboard clicks (Enter on a form button), which carry no pointer position
-    if (event.detail !== 0 && !event.target.closest('.pin-video-button, .resident-video-button, .event-video-button, [data-youtube], [data-dialog-open], [data-video-src], [data-request-info]')) {
+    if (event.detail !== 0 && !event.target.closest('.pin-video-button, .resident-video-button, .event-video-button, [data-youtube], [data-dialog-open], [data-video-src], [data-request-info], [data-search-open]')) {
       // The map drawer handles its own backdrop clicks (see map.js)
       document.querySelectorAll('dialog[open]:not(.map-drawer)').forEach((dialog) => {
         const bounds = dialog.getBoundingClientRect();
@@ -824,4 +936,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+});
+
+// Search schema for homes for sale (December 28, 2026). Built from listings.js on any page with a listings section
+// (Homes for Sale and each home type page), so it updates whenever listings.js does. Sold homes drop out when their block is deleted.
+document.addEventListener('DOMContentLoaded', () => {
+  const listings = window.MIDDLEBROOK_LISTINGS;
+  const sections = document.querySelectorAll('[data-listings]');
+  if (!listings || !sections.length) return;
+  const kinds = [...sections].map((s) => s.dataset.listings);
+  const homes = (listings.homes || []).filter((h) => kinds.includes('all') || kinds.includes(h.type));
+  const abs = (src) => new URL(src, location.href).href;
+  const num = (v) => { const n = Number(String(v || '').replace(/[^0-9.]/g, '')); return n || undefined; };
+  const residence = { townhomes: 'House', 'live-work': 'House', villas: 'SingleFamilyResidence', cottages: 'SingleFamilyResidence', 'single-family': 'SingleFamilyResidence' };
+  const items = homes.filter((h) => residence[h.type]).map((h, i) => {
+    const name = h.address || h.plan;
+    const photo = (h.photos && h.photos[0]) || h.photo;
+    const price = num(h.price);
+    const sqft = num(h.sqft);
+    const listing = {
+      '@type': 'RealEstateListing',
+      name: `${name}, Cumming, Iowa`,
+      url: h.link || location.href,
+      image: photo ? abs(photo.src || photo) : undefined,
+      offers: price ? { '@type': 'Offer', price, priceCurrency: 'USD', availability: /pending/i.test(h.status || '') ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock' } : undefined,
+      about: {
+        '@type': residence[h.type],
+        name,
+        address: { '@type': 'PostalAddress', streetAddress: h.address || undefined, addressLocality: 'Cumming', addressRegion: 'IA', postalCode: '50061', addressCountry: 'US' },
+        numberOfBedrooms: h.beds || undefined,
+        numberOfBathroomsTotal: h.baths || undefined,
+        floorSize: sqft ? { '@type': 'QuantitativeValue', value: sqft, unitCode: 'FTK' } : undefined
+      }
+    };
+    return { '@type': 'ListItem', position: i + 1, item: listing };
+  });
+  if (!items.length) return;
+  const tag = document.createElement('script');
+  tag.type = 'application/ld+json';
+  tag.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Homes for sale at Middlebrook', itemListElement: items });
+  document.head.appendChild(tag);
 });
