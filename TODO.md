@@ -77,7 +77,7 @@ Last updated: October 28, 2026. Check items off with `[x]` as they are done.
 
 ## Confirm facts (Vision page timeline)
 
-- [x] Drive times (drive-times.js, shown in the site footer and the press page): checked against road routing and updated to 25 min to downtown Des Moines, 20 to the airport, 15 to West Des Moines, and 10 to Norwalk
+- [x] Drive times (drive-times.js, shown in the site footer and the press page): checked against road routing and updated to 25 min to downtown Des Moines, 20 to the airport, 15 to West Des Moines, and 10 to Norwalk; December 29, 2026 (client): 5 minutes off each, now 20 to downtown, 15 to the airport, 10 to West Des Moines, and 5 to Norwalk, everywhere on the site
 - [ ] About 80 homes built today
 - [ ] Fridays at the Farm began in 2019
 - [x] Restored buildings (Vision page): December 28, 2026: The Merc built 1900 and restored 2022; The Farmhouse built early 1900s and restored 2024 (client); the barn is now "Historic timber frame · Relocated 2019" (the Middlebrook Book says it was relocated in 2019; no build year on record).

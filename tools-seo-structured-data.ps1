@@ -5,7 +5,7 @@ $base = 'https://middlebrookfarm.com/'
 $rs = [char]0x2019
 
 $desc = [ordered]@{
-  'index.html' = "Middlebrook is Iowa${rs}s first Agrihood: new homes, a working farm, a Town Garden, and Main Street shops in Cumming, about 25 minutes from downtown Des Moines."
+  'index.html' = "Middlebrook is Iowa${rs}s first Agrihood: new homes, a working farm, a Town Garden, and Main Street shops in Cumming, about 20 minutes from downtown Des Moines."
   'cottages.html' = "Modern one-story and two-story cottages at Middlebrook in Cumming, Iowa, with fenced patio yards, geothermal heating and cooling, and HOA lawn care and snow removal."
   'design-guidelines.html' = "Middlebrook${rs}s design guidelines for Great Western Crossing: front porches, pitched roofs, and garages that never dominate, inspired by Des Moines${rs} historic neighborhoods."
   'fridays-at-the-farm.html' = "Free live music, food trucks, and farmers${rs} market vendors on the Farm Grounds at Middlebrook in Cumming, Iowa, every Friday from mid-May through September."
