@@ -337,7 +337,7 @@ window.MIDDLEBROOK_MAP = {
       const position = `top: ${Number(pin.top)}%; left: ${Number(pin.left)}%;`;
       const label = pin.name && !/^\[/.test(pin.name) ? ` aria-label="${esc(pin.name)}"` : '';
       if (pin.label) {
-        return `<span class="map-label" style="${position}">${esc(pin.name)}</span>`;
+        return `<span class="map-label" style="${position}" data-label="${esc(pin.name)}">${esc(pin.name)}</span>`;
       }
       if (!pin.details) {
         return `<div class="pin" style="${position}"${label}><span class="pin-ring"></span><span class="pin-dot"></span></div>`;

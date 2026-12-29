@@ -8390,3 +8390,23 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   }
   .map-teaser-open svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 }
+/* Phones (December 28, 2026, client): the heading sits on the map like on desktop, over a soft white fade at the top,
+   with the Explore the Map button near the bottom of the picture */
+@media (max-width: 720px) {
+  .map-teaser > .map-photo { height: 640px; }
+  .map-teaser > .map-card.map-card--band {
+    grid-area: 1 / 1;
+    align-self: start;
+    z-index: 3;
+    padding: 30px var(--gutter) 120px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 55%, rgba(255, 255, 255, 0.6) 72%, rgba(255, 255, 255, 0.25) 86%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+  .map-teaser > .map-card--band .map-card-heading { font-size: 30px; }
+  .map-teaser-open { align-self: end; margin-bottom: 36px; }
+}
+@media (max-width: 720px) {
+  .map-teaser > .map-photo .map-label[data-label="West Des Moines"] { display: none; }
+}
+/* When the map tab hides (its map is on screen), View Homes stays centered on its own */
+@media (max-width: 720px) { .side-tabs .map-tab.is-hidden { display: none; } }
