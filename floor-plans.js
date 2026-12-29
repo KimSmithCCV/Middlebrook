@@ -159,8 +159,37 @@ document.querySelectorAll('[data-fp-catalog]').forEach((root) => {
   const toggles = root.querySelectorAll('[data-fp-dd-toggle]');
   const pickedButtons = (attr) => Array.from(root.querySelectorAll(`[${attr}][aria-pressed="true"]`));
 
+  // Sort (December 29, 2026): Featured keeps the page order; square feet and bedrooms sort either way.
+  // Bedrooms come from each card's figures; plans with the same bedroom count fall back to square feet.
+  const listEl = root.querySelector('.fp-list');
+  const beds = (plan) => {
+    const fig = Array.from(plan.querySelectorAll('.fp-figs > div')).find((d) => /bed/.test(d.querySelector('dd').textContent));
+    return fig ? parseFloat(fig.querySelector('dt').textContent) || 0 : 0;
+  };
+  plans.forEach((plan, i) => { plan.dataset.order = String(i); plan.dataset.beds = String(beds(plan)); });
+  const sortButtons = root.querySelectorAll('[data-fp-sort]');
+  const sortToggle = root.querySelector('[data-fp-sort-toggle]');
+  const SORTS = {
+    'sf-asc': (a, b) => a.dataset.sf - b.dataset.sf,
+    'sf-desc': (a, b) => b.dataset.sf - a.dataset.sf,
+    'beds-asc': (a, b) => (a.dataset.beds - b.dataset.beds) || (a.dataset.sf - b.dataset.sf),
+    'beds-desc': (a, b) => (b.dataset.beds - a.dataset.beds) || (b.dataset.sf - a.dataset.sf)
+  };
+  sortButtons.forEach((btn) => btn.addEventListener('click', () => {
+    sortButtons.forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
+    const by = SORTS[btn.dataset.fpSort] || ((a, b) => a.dataset.order - b.dataset.order);
+    plans.slice().sort(by).forEach((plan) => listEl.appendChild(plan));
+    if (sortToggle) {
+      sortToggle.textContent = btn.textContent;
+      sortToggle.classList.toggle('is-active', !!btn.dataset.fpSort);
+      sortToggle.setAttribute('aria-expanded', 'false');
+      document.getElementById(sortToggle.getAttribute('aria-controls')).hidden = true;
+    }
+  }));
+
   // Each dropdown button shows what is chosen, such as "Style: Ranch, 2-story"
   const labelToggles = () => toggles.forEach((tg) => {
+    if (tg === sortToggle) return;
     const names = Array.from(document.getElementById(tg.getAttribute('aria-controls')).querySelectorAll('[aria-pressed="true"]')).map((b) => b.textContent);
     tg.textContent = !names.length ? tg.dataset.label : names.length > 2 ? `${tg.dataset.label}: ${names.length} chosen` : `${tg.dataset.label}: ${names.join(', ')}`;
     tg.classList.toggle('is-active', names.length > 0);
@@ -188,7 +217,7 @@ document.querySelectorAll('[data-fp-catalog]').forEach((root) => {
   }));
   clears.forEach((link) => link.addEventListener('click', (e) => {
     e.preventDefault();
-    root.querySelectorAll('.fp-check').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    root.querySelectorAll('.fp-check[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     apply();
   }));
 
