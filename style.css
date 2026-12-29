@@ -8423,3 +8423,10 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   /* Room to slide the map up so a pin near the bottom can sit above the open card */
   .map-drawer:has(.map-sheet.is-open) .map-drawer-body { padding-bottom: 62vh; }
 }
+/* "Drag to explore" hint on the upright phone map: shows when the map opens, fades on the first drag, pin tap, or after 8 seconds */
+.map-drag-hint { display: none; }
+@media (max-width: 720px) and (orientation: portrait) {
+  .map-drag-hint { position: absolute; left: 50%; bottom: 28px; z-index: 6; display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 20px; border-radius: 999px; background: rgba(28, 34, 22, 0.86); color: #fff; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 500; white-space: nowrap; box-shadow: 0 10px 30px rgba(20, 24, 16, 0.3); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+  .map-drag-hint svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .map-drawer.show-drag-hint .map-drag-hint { opacity: 1; }
+}

@@ -381,6 +381,7 @@ window.MIDDLEBROOK_MAP = {
         return `<li><button type="button" data-list-pin="${esc(pin.name)}">${photo ? `<img src="${esc(photo.src)}" alt="" loading="lazy">` : '<span></span>'}<span><span class="map-list-name">${esc(pin.name)}</span>${pin.details.walkTime ? `<span class="map-list-walk">${esc(pin.details.walkLabel || 'Walk time')}: ${esc(pin.details.walkTime)}</span>` : ''}</span></button></li>`;
       }).join('')}</ul>
     </div>
+    <p class="map-drag-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.8-2.4L4.3 15a1.5 1.5 0 0 1 2.3-1.9L9 15V11"/><path d="M3 5h3M3 5l1.5-1.5M3 5l1.5 1.5M21 5h-3M21 5l-1.5-1.5M21 5l-1.5 1.5"/></svg><span>Drag to explore · Tap a pin for details</span></p>
     <div class="map-sheet" role="region" aria-label="Place details">
       <button class="map-sheet-close" type="button" aria-label="Close details">${icon.close}</button>
     </div>`;
@@ -415,7 +416,20 @@ window.MIDDLEBROOK_MAP = {
     sheetPin = null;
     sheet.classList.remove('is-open');
   };
+  // The drag hint fades once the visitor drags the map or taps a pin
+  let hintTimer;
+  const hideHint = () => {
+    clearTimeout(hintTimer);
+    drawer.classList.remove('show-drag-hint');
+  };
+  const showHint = () => {
+    drawer.classList.add('show-drag-hint');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(hideHint, 8000);
+  };
+  body.addEventListener('touchmove', hideHint, { passive: true });
   const openSheet = (pin) => {
+    hideHint();
     closeSheet();
     const card = pin.querySelector('.pin-tooltip');
     if (!card) return;
@@ -446,7 +460,10 @@ window.MIDDLEBROOK_MAP = {
     list.classList.toggle('is-open', open);
     listToggle.setAttribute('aria-expanded', String(open));
     listToggle.textContent = open ? 'Map' : 'List';
-    if (open) closeSheet();
+    if (open) {
+      closeSheet();
+      hideHint();
+    }
   };
 
   drawer.querySelectorAll('.pin-featured').forEach((pin) => {
@@ -479,7 +496,10 @@ window.MIDDLEBROOK_MAP = {
     if (uprightPhone.matches) {
       setList(false);
       closeSheet();
-      requestAnimationFrame(() => centerOn(56.7, 62)); // The Town Center
+      requestAnimationFrame(() => {
+        centerOn(56.7, 62); // The Town Center
+        showHint();
+      });
     }
   };
   const closeDrawer = () => drawer.close();
