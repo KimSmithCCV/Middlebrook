@@ -205,3 +205,5 @@ Once a month, check each Shop & Dine business's hours (and prices, where the pag
 | Wilson's Orchard & Farm | `wilsons-orchard-and-farm.html` | WilsonsOrchard.com/des-moines | Site footer is dated 2022; confirm each season. Farm and Ciderhouse list the same hours as of December 21, 2026 | December 21, 2026 |
 
 Also check the hours shown for Middlebrook's own places when their seasons turn: the Town Garden Farm Stand (`farm-stand.js`), Fridays at the Farm, and The Merc's private rental page.
+## File version stamps (December 28, 2026)
+Every page links its CSS and JS with ?v=20261228b so phones download fresh copies after a push. When style.css or a .js file changes, bump the stamp on every page, e.g. sed -i "s/?v=20261228b/?v=NEWSTAMP/g" *.html
