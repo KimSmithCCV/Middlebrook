@@ -47,6 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
     slot.outerHTML = driveTimes.map((item) => `
       <div class="press-fact"><dt>Drive to ${formatCopy(item.place)}</dt><dd>${formatCopy(item.minutes)} minutes</dd></div>`).join('');
   });
+  // Press page At a glance band: one big-number stat per drive time
+  document.querySelectorAll('[data-drive-time-stats]').forEach((slot) => {
+    slot.outerHTML = driveTimes.map((item) => `
+      <div class="stat"><div class="accent stat-value">${formatCopy(item.minutes)}<span class="stat-unit">min</span></div><div class="stat-label">drive to ${formatCopy(item.place)}</div></div>`).join('');
+  });
 
   const testimonialSection = document.querySelector('[data-testimonial]');
 

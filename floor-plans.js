@@ -1,8 +1,7 @@
 /*
   FLOOR PLANS (floor-plans.html)
   - Each plan in the list carries its style (data-type) and listed square footage (data-sf).
-  - "Fits my lot" and the line under each plan compare that square footage to the lot minimums in gwc-minimums.js,
-    so updating a minimum there updates this page and the lot map together.
+  - Every plan can be modified to meet the minimum on any lot (a note above the filters says so; the "Fits my lot" filter was removed December 29, 2026).
   - Villas are built in their own neighborhood, so the lot filter leaves them out.
   - One list holds both plan sets: the Curran Series (JP Curran, data-set="middlebrook") and Ground Breaker's Homestead Series (data-set="homestead"), with a Plans filter for each.
 */
@@ -134,30 +133,22 @@ document.querySelectorAll('[data-fp-catalog]').forEach((root) => {
   const fits = (plan, range) => COLUMN[plan.dataset.type] && Number(plan.dataset.sf) >= range.row[COLUMN[plan.dataset.type]];
   const list = (labels) => labels.length < 3 ? labels.join(' and ') : `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
 
-  // The line under each single-family plan
-  plans.filter((plan) => COLUMN[plan.dataset.type]).forEach((plan) => {
-    const yes = ranges.filter((r) => fits(plan, r)).map((r) => r.label);
-    const no = ranges.filter((r) => !fits(plan, r)).map((r) => r.label);
-    const line = plan.querySelector('[data-fits]');
-    if (!no.length) line.textContent = 'Meets the minimum on every lot';
-    else if (!yes.length) line.textContent = 'Can be modified to meet the minimum on any lot';
-    else if (yes.length >= no.length) line.textContent = `Meets the minimum on every lot except ${list(no)}, and can be modified for those`;
-    else line.textContent = `Meets the minimum on ${list(yes)}, and can be modified for the rest`;
-    if (no.length) plan.classList.add('fp-fits-some');
-  });
-
-  // Lot choices: tick any number; a plan shows if it meets the minimum on at least one ticked lot
+  // December 29, 2026 (client): the "Fits my lot" filter and the lot-by-lot line under each plan are gone. One highlighted
+  // note above the filters says every plan can be modified to meet the minimum on any lot. The code below stays ready
+  // if a [data-fp-lots] menu is ever added back.
   const lotMenu = root.querySelector('[data-fp-lots]');
-  ranges.forEach((r, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'fp-check';
-    b.dataset.fpLotpick = String(i);
-    b.setAttribute('aria-pressed', 'false');
-    b.textContent = r.label;
-    lotMenu.appendChild(b);
-  });
-  const lotButtons = lotMenu.querySelectorAll('[data-fp-lotpick]');
+  if (lotMenu) {
+    ranges.forEach((r, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fp-check';
+      b.dataset.fpLotpick = String(i);
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = r.label;
+      lotMenu.appendChild(b);
+    });
+  }
+  const lotButtons = lotMenu ? lotMenu.querySelectorAll('[data-fp-lotpick]') : [];
 
   // Style and Series work like checkboxes: tick any number; nothing ticked shows everything
   const checks = root.querySelectorAll('[data-fp-type], [data-fp-set]');
