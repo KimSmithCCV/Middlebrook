@@ -24,7 +24,7 @@
     Reserved: { key: 'pending', label: 'Pending' },
     Sold: { key: 'sold', label: 'Sold' }
   };
-  const GRADE = { Standard: 'Flat lot', Walkout: 'Walkout lot: the lower level opens onto the backyard', Daylight: 'Daylight lot: larger lower-level windows' };
+  const GRADE = { Standard: 'Flat', Walkout: 'Walkout', Daylight: 'Daylight' };
   const FACING = { N: 'North', S: 'South', E: 'East', W: 'West', NE: 'Northeast', NW: 'Northwest', SE: 'Southeast', SW: 'Southwest' };
 
   const root = document.querySelector('[data-gwc-map]');
