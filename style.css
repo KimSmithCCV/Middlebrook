@@ -5314,7 +5314,7 @@ body.map-drawer-open { overflow: hidden; }
 .dg-panel-main--modern { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
 .dg-examples--modern { margin-top: 0; }
 .dg-examples--modern img { aspect-ratio: 3 / 4; }
-.dg-modern-rule { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: center; margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.dg-modern-rule { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--text-soft); }
 .dg-modern-rule .accent { grid-row: span 2; font-size: 56px; line-height: 1; color: var(--mustard-deep); }
 
 /* Porch */
