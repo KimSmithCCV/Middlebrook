@@ -48,6 +48,6 @@ window.MIDDLEBROOK_THIS_WEEK = [
     detail: 'Check back here for the next open house. In the meantime, see what is for sale at Middlebrook.',
     link: { text: 'See homes for sale', href: 'homes-for-sale.html' },
     // Ground Breaker Homes self-guided showings (same link as listings.js and The Cottages page)
-    link2: { text: 'U-Tour a cottage on your own', href: 'https://groundbreaker.utourhomes.com/visitor' }
+    link2: { text: 'U-Tour homes on your own', href: 'https://groundbreaker.utourhomes.com/visitor' }
   }
 ];
