@@ -270,6 +270,8 @@
       <section class="map-teaser map-teaser--trim" id="map" aria-label="Interactive map teaser">
         <!-- Pins come from map.js, shared with every page -->
         <div class="map-photo" data-map-pins></div>
+        <!-- Phones: no pins on this preview; the button opens the full map (client, December 28, 2026) -->
+        <button class="map-teaser-open" type="button" data-open-map><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4.2-4.5-7.7a4.5 4.5 0 0 1 9 0c0 3.5-4.5 7.7-4.5 7.7z"/><circle cx="8" cy="6.8" r="1.6"/></svg><span>Explore the Map</span></button>
 
         <!-- Wide screens: the heading sits on the map's top edge over a soft white fade, with no box (client, December 14, 2026).
              Narrower screens: a sand strip under the map. Every pin stays clear and clickable. -->
