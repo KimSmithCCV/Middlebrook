@@ -469,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tooltip.style.left = '';
       tooltip.style.right = '';
       // On phones the map scrolls sideways, so a card near the edge got cut off: slide the map until the open card shows
-      if (window.matchMedia('(max-width: 720px)').matches) {
+      if (window.matchMedia('(max-width: 720px), (orientation: landscape) and (max-height: 500px)').matches) {
         setTimeout(() => {
           if (pin.classList.contains('is-active')) tooltip.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
         }, 60);
