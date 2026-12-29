@@ -8469,3 +8469,14 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 .fp-radio[aria-checked="true"] { color: var(--forest); }
 .fp-radio[aria-checked="true"]::before { border-color: var(--forest); background: radial-gradient(circle, var(--forest) 0 4px, #fff 4.5px); }
 @media (max-width: 860px) { .fp-sort-word { margin-left: 0; } }
+/* Press At a glance (December 29, 2026, client): back to a list below Media inquiries. Heading on the left, ruled rows on the right
+   with the label on the left and the figure on the right. Replaces the sage stats band. */
+.press-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px 72px; max-width: 1120px; margin: 88px auto 0; padding-top: 56px; border-top: 1px solid var(--line); }
+.press-list h2 { margin: 0; font-family: var(--font-accent); font-size: 40px; font-weight: 400; line-height: 1.1; text-transform: uppercase; color: var(--forest); }
+.press-list .press-facts { display: block; margin: 0; border-top: 1px solid var(--line); }
+.press-list .press-fact { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); background: none; font-size: 15px; }
+.press-list .press-fact dt { color: var(--text-soft); font-weight: 400; }
+.press-list .press-fact dd { margin: 0; text-align: right; white-space: nowrap; color: var(--forest); font-weight: 600; }
+@media (max-width: 900px) {
+  .press-list { grid-template-columns: 1fr; margin-top: 56px; padding-top: 40px; }
+}
