@@ -20,7 +20,7 @@ window.MIDDLEBROOK_COTTAGE_LOTS = {
     { lot: 5, address: '3004 Saddle Way', plan: 'one', pkg: 'B', siding: 'light', accent: 'oak', premium: 0, sold: false, x: 12.3, y: 36.3 },
     { lot: 6, address: '3005 Saddle Way', plan: 'two', pkg: 'A', siding: 'light', accent: 'walnut', premium: 10000, sold: true, x: 12.3, y: 30.5 },
     { lot: 7, address: '3006 Spoke Drive', plan: 'two', pkg: 'A', siding: 'dark', accent: 'oak', premium: 10000, sold: false, x: 28.3, y: 37.8 },
-    { lot: 8, address: '3008 Spoke Drive', plan: 'one', pkg: 'B', siding: 'light', accent: 'oak', premium: 10000, sold: false, x: 33.4, y: 37.6 },
+    { lot: 8, address: '3008 Spoke Drive', plan: 'one', pkg: 'B', siding: 'light', accent: 'oak', premium: 10000, sold: true, x: 33.4, y: 37.6 },
     { lot: 9, address: '3010 Spoke Drive', plan: 'two', pkg: 'B', siding: 'light', accent: 'walnut', premium: 10000, sold: false, x: 38.3, y: 36.6 },
     { lot: 10, address: '3012 Spoke Drive', plan: 'one', pkg: 'B', siding: 'dark', accent: 'walnut', premium: 10000, sold: true, x: 43.3, y: 35.8 },
     { lot: 11, address: '3014 Spoke Drive', plan: 'two', pkg: 'B', siding: 'dark', accent: 'oak', premium: 10000, sold: false, x: 48.5, y: 35.2 },
