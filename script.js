@@ -766,7 +766,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['mouseenter', 'focusin', 'pointerdown'].forEach((type) => pin.addEventListener(type, () => constrainTooltip(pin)));
   });
 
-  initializeGallery(document.querySelector('.event-gallery'));
+  document.querySelectorAll('.event-gallery').forEach(initializeGallery);
 
   const residentVideoButton = document.querySelector('.resident-video-button');
   const residentVideoDialog = document.querySelector('.resident-video-dialog');

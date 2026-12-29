@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/tcg6hwg.css">
-<link rel="stylesheet" href="style.css?v=20261229p">
+<link rel="stylesheet" href="style.css?v=20261229q">
 </head>
 <body>
   <div class="page-wrap">
@@ -393,7 +393,26 @@
             </article>
 
             <article class="event-card">
-              <div class="event-photo event-photo-two"></div>
+              <div class="event-gallery pin-gallery" aria-label="Private Rentals photos">
+                <img class="event-gallery-image" src="images/middlebrook-farmhouse-event-live-music.webp" alt="Guests at picnic tables on The Farmhouse lawn while a duo plays on the porch under string lights" loading="lazy" decoding="async" data-gallery-image>
+                <img class="event-gallery-image" src="images/farm-grounds/middlebrook-farmhouse-lawn-private-event-spring-1200.webp" alt="Guests at picnic tables on The Farmhouse lawn under a blooming tree" loading="lazy" decoding="async" data-gallery-image hidden>
+                <img class="event-gallery-image" src="images/mercantile/middlebrook-mercantile-private-party.webp" alt="Guests gathered around tables at a private party in The Mercantile" loading="lazy" decoding="async" data-gallery-image hidden>
+                <img class="event-gallery-image" src="images/mercantile/middlebrook-mercantile-party-flowers-balloons.webp" alt="Tulips and a balloon arch set up for a party at The Mercantile" loading="lazy" decoding="async" data-gallery-image hidden>
+                <img class="event-gallery-image" src="images/mercantile/middlebrook-mercantile-event-crowd.webp" alt="A crowd mingling at an event inside The Mercantile" loading="lazy" decoding="async" data-gallery-image hidden>
+                <button class="pin-gallery-control pin-gallery-prev" type="button" aria-label="Previous Private Rentals photo">
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5L4 6l4.5 4.5"/></svg>
+                </button>
+                <div class="event-gallery-dots" role="group" aria-label="Choose a Private Rentals photo">
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 1 of 5" aria-current="true"></button>
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 2 of 5" aria-current="false"></button>
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 3 of 5" aria-current="false"></button>
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 4 of 5" aria-current="false"></button>
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 5 of 5" aria-current="false"></button>
+                </div>
+                <button class="pin-gallery-control pin-gallery-next" type="button" aria-label="Next Private Rentals photo">
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5L8 6l-4.5 4.5"/></svg>
+                </button>
+              </div>
               <div class="event-body">
                 <h3 class="serif">Private Rentals</h3>
                 <p>Gather at The Farmhouse, The Mercantile, or on The Farm Grounds for celebrations that feel rooted in place.</p>
@@ -402,15 +421,28 @@
             </article>
 
             <article class="event-card">
-              <div class="event-photo event-photo-three"></div>
+              <div class="event-gallery pin-gallery" aria-label="Community Events photos">
+                <img class="event-gallery-image" src="images/home/Fridays-at-the-Farm/05-middlebrook-fridays-at-the-farm-food-truck-crowd.webp" alt="Guests gather near a food truck at Fridays at the Farm" loading="lazy" decoding="async" data-gallery-image>
+                <img class="event-gallery-image" src="images/porchfest/middlebrook-porchfest-2026-farmhouse-finale-crowd.webp" alt="The Porchfest closing show crowd on The Farmhouse lawn under the oak and string lights" loading="lazy" decoding="async" data-gallery-image hidden>
+                <img class="event-gallery-image" src="images/bbq-fest/middlebrook-smoke-and-sip-bbq-festival-crowd.webp" alt="Lines of guests at the vendor tents during the Smoke and Sip BBQ Festival" loading="lazy" decoding="async" data-gallery-image hidden>
+                <img class="event-gallery-image" src="images/middlebrook-farm-to-table-dinner-long-table-guests.webp" alt="Guests seated along a long table at a Farm to Table Dinner under string lights" loading="lazy" decoding="async" data-gallery-image hidden>
+                <button class="pin-gallery-control pin-gallery-prev" type="button" aria-label="Previous Community Events photo">
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5L4 6l4.5 4.5"/></svg>
+                </button>
+                <div class="event-gallery-dots" role="group" aria-label="Choose a Community Events photo">
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 1 of 4" aria-current="true"></button>
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 2 of 4" aria-current="false"></button>
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 3 of 4" aria-current="false"></button>
+                  <button class="event-gallery-dot" type="button" data-gallery-dot aria-label="Show photo 4 of 4" aria-current="false"></button>
+                </div>
+                <button class="pin-gallery-control pin-gallery-next" type="button" aria-label="Next Community Events photo">
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5L8 6l-4.5 4.5"/></svg>
+                </button>
+              </div>
               <div class="event-body">
                 <h3 class="serif">Community Events</h3>
-                <p>From dinner gatherings to seasonal festivals, there is always something to attend, enjoy, and share.</p>
-                <span class="event-links">
-                  <a href="porchfest.html" class="underline-link">Porchfest</a>
-                  <a href="smoke-and-sip-bbq-festival.html" class="underline-link">Smoke &amp; Sip BBQ Festival</a>
-                  <a href="events.html#farm-to-table" class="underline-link">Farm to Table Dinners</a>
-                </span>
+                <p>Fridays at the Farm, Porchfest, the Smoke &amp; Sip BBQ Festival, and Farm to Table Dinners, plus yoga, cooking classes, sauna pop-ups, and workshops. There is always something to attend, enjoy, and share.</p>
+                <a href="events.html" class="underline-link">See the Event Calendar</a>
               </div>
             </article>
           </div>
@@ -580,15 +612,15 @@
     </footer>
   </div>
 
-  <script src="farm-stand.js?v=20261229p"></script>
+  <script src="farm-stand.js?v=20261229q"></script>
 
-  <script src="events-calendar.js?v=20261229p"></script>
-  <script src="this-week.js?v=20261229p"></script>
-  <script src="testimonials.js?v=20261229p"></script>
-  <script src="drive-times.js?v=20261229p"></script>
-  <script src="map.js?v=20261229p"></script>
-  <script src="listings.js?v=20261229p"></script>
-  <script src="search.js?v=20261229p"></script>
-  <script src="request-info.js?v=20261229p"></script>
-  <script src="script.js?v=20261229p"></script>
+  <script src="events-calendar.js?v=20261229q"></script>
+  <script src="this-week.js?v=20261229q"></script>
+  <script src="testimonials.js?v=20261229q"></script>
+  <script src="drive-times.js?v=20261229q"></script>
+  <script src="map.js?v=20261229q"></script>
+  <script src="listings.js?v=20261229q"></script>
+  <script src="search.js?v=20261229q"></script>
+  <script src="request-info.js?v=20261229q"></script>
+  <script src="script.js?v=20261229q"></script>
 </body>
