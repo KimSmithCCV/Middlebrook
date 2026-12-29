@@ -4,6 +4,7 @@
 # (OLD_SITE_ANCHORS) sends each one on to the right new page. Update both together.
 # Old pages crawled December 28, 2026: /, /about, /connect, /contact, /events, /live-in-the-agrihood,
 # /request-more-information, /the-farm, /visit.
+# No line for /events: Cloudflare already serves events.html at /events, and a redirect there loops forever.
 
 /about                      /vision.html                    301
 /about/                     /vision.html                    301
@@ -11,8 +12,6 @@
 /connect/                   /our-team.html                  301
 /contact                    /our-team.html                  301
 /contact/                   /our-team.html                  301
-/events                     /events.html                    301
-/events/                    /events.html                    301
 /live-in-the-agrihood       /homes-for-sale.html            301
 /live-in-the-agrihood/      /homes-for-sale.html            301
 /request-more-information   /index.html?request-info        301
