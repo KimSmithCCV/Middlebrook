@@ -19,7 +19,7 @@ Last updated: October 28, 2026. Check items off with `[x]` as they are done.
 - [x] **Lofts exterior photo:** "The back" in the Lofts gallery is now the 6,000 px original (7D2A8808, Middlebrook Lofts/Photos/Full Res) at 2,400 px, December 22, 2026.
 - [ ] **Press page:** logo files press can download (for the press kit).
 - [ ] **Fridays at the Farm reservations (new "Save your seat at the Farm" section):** prices stay the same for 2027 ($50 picnic table for up to 6; $600 VIP Farmhouse first floor for 20 to 50+ guests; confirmed December 22, 2026). When the 2027 reservation form is ready, send the link; Claude will swap the "Ask about 2027 reservations" email button for the form and update the "2027 coming soon" stamp.
-- [ ] **Town Center Vacancies & Ground page (built October 20, 2026 from the Lofts Phase II leasing deck):** (1) "Open now on Main Street" lists East Building suites 101, 103, 104 and West Building Suite 111: update as suites lease (Suite 111 shows as pending on the page; client confirmed December 22, 2026).
+- [ ] **Town Center Vacancies & Ground page (built October 20, 2026 from the Lofts Phase II leasing deck):** (1) "Open now on Main Street" lists East Building suites 101, 103, and 104: update as suites lease. Suite 111 under The Lofts went to Reese Marie Salon (client, December 29, 2026); The Lofts now show as fully leased.
 
 - [x] **Bloom Play Co. Q and A (December 17, 2026):** posted as blog-bloom-play-co.html and linked from the Bloom page and the Blog
 - [x] **Bloom blog post:** the Airbnb link for Ashlee and Kyle’s vacation rental above Bloom (the Bonus section has no link yet)
