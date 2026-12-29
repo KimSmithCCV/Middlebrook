@@ -21,8 +21,6 @@ window.MIDDLEBROOK_MAP = {
   // Points are "left,top" in percent, like the pins, traced from the client's markup along the tree line (October 28, 2026; upper stretch moved onto the tree belt, the run up to Main Street straightened along the edge of the old town to match the client's sharpie line, the stretch from the barn to the lower left traced onto the path drawn in the image, November 2, 2026).
   trail: '99.6,44.6 86,44.9 81,45.3 75,46.1 71.9,47.2 69.2,48.9 67.2,49.9 64.3,52.1 61.6,54.9 59.45,57.7 57.3,60.3 55.1,63 54.4,65.2 53.7,67.9 53.4,69.8 53,73 52.65,75.4 52.2,77.2 51,80.2 49.7,81.9 47.6,84 45.9,85.5 44.3,86.4 41.6,87.7 39.3,88.5 37.7,89.1 32.9,90.3 30,91 24,92.1 21.2,93.1 18.1,94 15.4,95.2 12.7,97 8.6,100',
   pins: [
-    // Historic Cumming: text on the map, no dot or card (client, November 2, 2026)
-    { top: 61, left: 59.3, name: 'Historic Cumming', label: true },
     // West Des Moines: text on the map over the city on the horizon (client, December 28, 2026)
     { top: 24, left: 62, name: 'West Des Moines', label: true },
     // Positions placed by the client on October 28, 2026 (marked-up screenshot). Walk times are left off until measured.
