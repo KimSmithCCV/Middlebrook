@@ -3073,10 +3073,13 @@ body.map-drawer-open { overflow: hidden; }
 @media (max-width: 720px) {
   .side-tabs {
     top: auto;
-    right: 16px;
+    left: 50%;
+    right: auto;
     bottom: 16px;
     flex-direction: row;
-    transform: none;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    transform: translateX(-50%);
   }
 
   .map-tab {
