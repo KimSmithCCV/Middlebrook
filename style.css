@@ -8515,3 +8515,23 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   .footer-col.is-open .footer-col-links { display: flex; }
   .footer-col-links a { padding: 8px 0; font-size: 15px; }
 }
+
+/* Request Info popup, larger screens: wider dialog, narrower photo, contact fields on one row and tighter spacing,
+   so the whole form fits a laptop screen without scrolling (client, December 30, 2026) */
+@media (min-width: 861px) {
+  .ri-dialog:not(.mc-bk-dialog) { width: min(1320px, calc(100vw - 32px)); }
+  .ri-dialog:not(.mc-bk-dialog) .ri-grid { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); height: auto; max-height: calc(100vh - 32px); }
+  .ri-dialog:not(.mc-bk-dialog) .ri-body { padding: 34px 48px 30px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-sprig { width: 44px; margin-bottom: 8px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-title { font-size: clamp(28px, 2.4vw, 34px); margin-bottom: 6px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-lede { max-width: 640px; line-height: 1.6; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-head { margin-bottom: 22px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-row { grid-template-columns: 1fr 1fr 1.4fr 1fr 0.7fr; gap: 18px 22px; margin-bottom: 22px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-row .ri-field:nth-child(n) { grid-column: auto; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-interests legend { margin-bottom: 8px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-interests span { padding: 7px 14px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-interests--rentals { margin-top: 16px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-field--wide { margin-top: 18px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-field textarea { min-height: 56px; }
+  .ri-dialog:not(.mc-bk-dialog) .ri-send { margin-top: 20px; }
+}
