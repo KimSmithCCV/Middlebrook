@@ -10,7 +10,7 @@
     The first request to each inbox triggers a one-time "Activate form" email from FormSubmit to that inbox;
     someone has to click it before that inbox starts receiving requests.
   - The visitor never leaves the page or sees their email app. If sending fails, the form says so and
-    gives the Middlebrook office number (515.309.0705).
+    gives the Info@MiddlebrookFarm.com address (the office phone was taken off the site, client, December 30, 2026).
   - To use a different service later, change ENDPOINT and the fetch call below.
 
   To change the choices, edit INTERESTS (homes) and COMMERCIAL. Private rentals were taken out of this form (client, December 30, 2026). A visitor picks at least one.
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ].filter(Boolean);
       const subject = `Request More Information: ${name}`;
       const failed = () => {
-        error.textContent = 'Sorry, your request did not go through. Please try again in a moment, or call us at 515.309.0705.';
+        error.textContent = 'Sorry, your request did not go through. Please try again in a moment, or email Info@MiddlebrookFarm.com.';
         error.hidden = false;
       };
 

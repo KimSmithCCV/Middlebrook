@@ -68,7 +68,7 @@ Great Western Crossing, Mayor Tom Becker Park, The LiveWork Townhomes, Middlebro
 - Never frame a specific home type as being "for" a specific age group or family role — describe configuration/function instead (fair housing).
 
 ## Admin / contact info
-- Phone: 515.309.0705
+- Phone: none on the site (the office line, 515.309.0705, was removed December 30, 2026)
 - Email: Info@MiddlebrookFarm.com
 - Site: MiddlebrookFarm.com
 - Address: 4300 Cumming Ave, Cumming, Iowa 50061
