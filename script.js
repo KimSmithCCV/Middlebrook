@@ -144,9 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const listedBy = home.agent ? `Listed by ${formatCopy(home.agent)}` : '';
       // Agent emails open with the address already in the subject line
       const contacts = (home.contacts || []).filter((person) => person.email);
-      // December 29, 2026 (client): one plain "Schedule a tour" link to the first contact (Kalen for Peoples Company homes)
+      // December 30, 2026 (client): "Schedule an agent tour" link to the first contact (Kalen for Peoples Company homes)
       const contactLine = contacts.length
-        ? `<p class="listing-contact"><a href="mailto:${escapeHtml(contacts[0].email)}?subject=${encodeURIComponent(`Tour request: ${title}, Middlebrook`)}">Schedule a tour</a></p>`
+        ? `<p class="listing-contact"><a href="mailto:${escapeHtml(contacts[0].email)}?subject=${encodeURIComponent(`Tour request: ${title}, Middlebrook`)}">Schedule an agent tour</a></p>`
         : '';
       const link = home.link && !/^https?:/.test(home.link)
         ? `<a href="${escapeHtml(home.link)}" class="underline-link">${formatCopy(home.linkText || 'View listing')}</a>`
@@ -180,8 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="listing-side">
             <p class="accent listing-price">${formatCopy(home.price || '')}</p>
             ${link}
-            ${home.tour ? `<a href="${escapeHtml(home.tour)}" class="underline-link listing-tour" target="_blank" rel="noopener">Schedule a U-Tour<span class="sr-only"> for ${escapeHtml(title)} (opens in a new tab)</span></a>` : ''}
             ${contactLine}
+            ${home.tour ? `<p class="listing-contact listing-tour"><a href="${escapeHtml(home.tour)}" target="_blank" rel="noopener">Schedule a self-tour<span class="sr-only"> for ${escapeHtml(title)} (opens in a new tab)</span></a></p>` : ''}
             <button type="button" class="listing-share" data-share-listing="${listingId(home)}" data-share-title="${escapeHtml(title)}, Middlebrook">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3 9v4.5h10V9"/></svg><span data-share-label>Share this home</span>
             </button>
