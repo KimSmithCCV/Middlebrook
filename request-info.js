@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <img src="images/middlebrook-front-porch-neighbors.webp" width="1000" height="1500" alt="Two neighbors talking on the front porch of a white farmhouse at Middlebrook" decoding="async">
         <figcaption class="ri-photo-caption"><span class="season-stamp">Cumming, Iowa</span></figcaption>
       </figure>
-      <div class="ri-body">${formHTML('ri-title', 'Find your place at Middlebrook', 'Tell us a little about what you are looking for, from a new home to a private event or a place for your business, and we will follow up.', 'Close')}
+      <div class="ri-body">${formHTML('ri-title', 'Find your place at Middlebrook', 'Tell us a little about what you are looking for, from a new home to a place for your business, or something else, and we will follow up.', 'Close')}
       </div>
     </div>`;
   document.body.appendChild(dialog);
