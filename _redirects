@@ -20,3 +20,7 @@
 /the-farm/                  /town-garden.html               301
 /visit                      /middlebrook-town-center.html   301
 /visit/                     /middlebrook-town-center.html   301
+
+# The Geothermal page became a blog post (December 30, 2026)
+/geothermal.html            /blog-geothermal-at-middlebrook.html   301
+/geothermal                 /blog-geothermal-at-middlebrook.html   301

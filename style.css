@@ -8684,3 +8684,6 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 /* A booking form field that needs fixing (window.mbFormProblems in script.js) */
 .ri-field--bad .label, fieldset.ri-field--bad legend { color: #8a3a22; }
 .ri-field--bad input, .ri-field--bad select, .ri-field--bad textarea { border-bottom-color: #8a3a22; }
+
+/* Geothermal blog post: the comparison charts stack in the narrow post column */
+.post-charts { grid-template-columns: 1fr !important; gap: 40px; margin: 28px 0; }

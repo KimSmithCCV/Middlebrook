@@ -20,7 +20,7 @@ window.MIDDLEBROOK_SEARCH_PAGES = [
   'freebird-and-co.html',
   'reese-marie-salon.html',
   'homes-for-sale.html',
-  'geothermal.html',
+  'blog-geothermal-at-middlebrook.html',
   'vision.html',
   'press.html',
   'faq.html',
