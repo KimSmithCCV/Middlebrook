@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <legend class="label">Commercial <em>Choose any</em></legend>
             ${settings.COMMERCIAL.map((item) => `<label><input type="checkbox" name="commercial" value="${item}"><span>${item}</span></label>`).join('')}
           </fieldset>
-          <label class="ri-field ri-field--wide"><span class="label">Comments <em>Optional</em></span><textarea name="comments" rows="3" placeholder="Timing, questions, or anything else we should know"></textarea></label>
+          <label class="ri-field ri-field--wide"><span class="label">Comments / Other <em>Optional</em></span><textarea name="comments" rows="3" placeholder="Timing, questions, or anything else we should know"></textarea></label>
           <p class="ri-error" role="alert" hidden></p>
           <div class="ri-send">
             <button type="submit" class="btn-dark">Send my request</button>
