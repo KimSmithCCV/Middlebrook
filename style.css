@@ -8621,3 +8621,6 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   .ev-mosaic { grid-auto-rows: 140px; }
   .ev-mosaic span { left: 12px; bottom: 10px; font-size: 17px; }
 }
+
+/* Events page: the Upcoming events area sits on white below the sand hero */
+.ev-split + .evg { background: #fff; }
