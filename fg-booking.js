@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        _subject: `Farm Private Event Request: ${name}, ${date}`,
+        _subject: `Private Event Request: ${name}, ${date}`,
         _template: 'table',
         Name: name,
         email: data.get('email'),
