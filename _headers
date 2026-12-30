@@ -1,4 +1,4 @@
-# Cloudflare settings. While this deployment is only a preview, keep search engines from listing it.
-# Remove this rule at launch (see TODO.md).
-/*
+# Cloudflare settings. The site is live at middlebrookfarm.com (December 30, 2026), so search engines may list it.
+# Only the Cloudflare preview address stays out of search results, so it never competes with the real site.
+https://middlebrook.kim-6f1.workers.dev/*
   X-Robots-Tag: noindex
