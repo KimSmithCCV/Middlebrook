@@ -7955,7 +7955,7 @@ a.evg-photo:hover img { transform: scale(1.03); }
 .evg-facts dt { font-weight: 600; color: var(--forest); }
 .evg-facts dd { margin: 0; }
 /* Event Calendar: Farm to Table, one section */
-.ft-one { padding: 96px var(--gutter) 104px; background: #fff; }
+.ft-one { padding: 96px var(--gutter) 104px; background: var(--sand); }
 .ft-one-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 72px; align-items: start; max-width: var(--container); margin: 0 auto; }
 .ft-one-copy h2 { margin: 0 0 20px; font-size: clamp(34px, 3.8vw, 52px); font-weight: 400; color: var(--forest); }
 .ft-one-dates { margin: 24px 0 28px; font-size: 15px; color: var(--forest); }
