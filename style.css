@@ -8687,3 +8687,51 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 
 /* Geothermal blog post: the comparison charts stack in the narrow post column */
 .post-charts { grid-template-columns: 1fr !important; gap: 40px; margin: 28px 0; }
+
+/* Cookie notice (December 30, 2026): small white card at the bottom left, brand type and colors. Built in script.js. */
+.cookie-notice {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9000;
+  max-width: 420px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lift);
+  padding: 22px 24px 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+.cookie-notice-text { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.cookie-notice-text a { color: var(--mustard-deep); font-weight: 600; text-decoration: none; }
+.cookie-notice-text a:hover { text-decoration: underline; }
+.cookie-notice-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.cookie-notice-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  cursor: pointer;
+  border: 1px solid var(--forest);
+}
+.cookie-notice-btn--decline { background: transparent; color: var(--forest); }
+.cookie-notice-btn--accept { background: var(--forest); color: #fff; }
+.cookie-notice-btn:hover { opacity: 0.88; }
+.cookie-notice-btn:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .cookie-notice { left: 12px; right: 12px; bottom: 12px; max-width: none; padding: 18px; }
+}
+/* The footer's "Cookie settings" button looks like the links beside it */
+.footer-cookie-settings {
+  background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.cookie-policy-body { max-width: 760px; margin: 0 auto; padding: 72px var(--gutter) 96px; }
+.cookie-policy-body h2 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 26px; margin: 44px 0 12px; color: var(--forest); }
+.cookie-policy-body p, .cookie-policy-body li { font-size: 16px; line-height: 1.75; color: var(--text-soft); }
+.cookie-policy-body table { width: 100%; border-collapse: collapse; margin: 8px 0 8px; font-size: 14px; }
+.cookie-policy-body th, .cookie-policy-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-soft); }
+.cookie-policy-body th { font-weight: 600; color: var(--ink); }
+.cookie-policy-body a { color: var(--mustard-deep); font-weight: 600; text-decoration: none; }

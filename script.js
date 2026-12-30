@@ -1156,3 +1156,45 @@ document.addEventListener('change', (event) => {
   const box = event.target.closest && event.target.closest('.ri-field--bad');
   if (box) box.classList.remove('ri-field--bad');
 });
+
+// Cookie notice (December 30, 2026). Google Analytics starts with analytics cookies turned off (consent default in each
+// page's <head>). This banner asks once; the choice is saved in this browser as mb_cookie_consent ('accepted' or 'declined').
+// "Cookie settings" in the footer opens the banner again. The full wording lives on cookie-policy.html.
+(() => {
+  const KEY = 'mb_cookie_consent';
+  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const save = (value) => { try { localStorage.setItem(KEY, value); } catch (e) { /* private browsing: ask again next visit */ } };
+  let banner = null;
+  const close = () => { if (banner) { banner.remove(); banner = null; } };
+  const choose = (value) => {
+    save(value);
+    if (window.gtag) gtag('consent', 'update', { analytics_storage: value === 'accepted' ? 'granted' : 'denied' });
+    close();
+  };
+  const open = () => {
+    if (banner) return;
+    banner = document.createElement('div');
+    banner.className = 'cookie-notice';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Cookie notice');
+    banner.innerHTML =
+      '<p class="cookie-notice-text">We use cookies to see how visitors use this site, so we can keep improving it. ' +
+      'You can say no, and the site works the same. <a href="cookie-policy.html">Cookie Policy</a></p>' +
+      '<div class="cookie-notice-actions">' +
+      '<button type="button" class="cookie-notice-btn cookie-notice-btn--decline" data-cookie-choice="declined">Decline</button>' +
+      '<button type="button" class="cookie-notice-btn cookie-notice-btn--accept" data-cookie-choice="accepted">Accept</button>' +
+      '</div>';
+    banner.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-cookie-choice]');
+      if (btn) choose(btn.getAttribute('data-cookie-choice'));
+    });
+    document.body.appendChild(banner);
+  };
+  document.addEventListener('click', (event) => {
+    if (event.target.closest && event.target.closest('[data-cookie-settings]')) { event.preventDefault(); close(); open(); }
+  });
+  if (!read()) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open);
+    else open();
+  }
+})();
