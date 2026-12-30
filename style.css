@@ -8735,3 +8735,18 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 .cookie-policy-body th, .cookie-policy-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-soft); }
 .cookie-policy-body th { font-weight: 600; color: var(--ink); }
 .cookie-policy-body a { color: var(--mustard-deep); font-weight: 600; text-decoration: none; }
+
+/* Find your lot on phones and tablets: one column (intro, map, key, lot card, color key), card full width */
+@media (max-width: 900px) {
+  .ct-lots-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .ct-lots-copy, .ct-lots-figure { display: contents; }
+  .ct-lots-copy h2 { order: 1; }
+  .ct-lots-copy .body-copy { order: 2; margin-bottom: 28px; }
+  .ct-lots-map { order: 4; width: 100%; }
+  .ct-lots-copy .ct-lots-key { order: 5; margin: 16px 0 28px; }
+  .ct-lot-card { order: 6; }
+  .ct-lots-exterior { order: 7; margin-top: 36px; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  .ct-lots-exterior { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
