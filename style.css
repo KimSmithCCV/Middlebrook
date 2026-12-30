@@ -8486,3 +8486,15 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 /* Map: the Cumming label shows only on the full-screen pull-out map (client, December 29, 2026) */
 .map-label[data-label="Cumming"] { display: none; }
 .map-drawer .map-label[data-label="Cumming"] { display: block; }
+
+/* Stats band on phones: a ruled ledger, number left and label beside it, so five facts never leave one stranded */
+@media (max-width: 560px) {
+  .stats-band { padding: 40px var(--gutter); }
+  .stats-grid { grid-template-columns: 1fr; gap: 0; text-align: left; }
+  .stat { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; column-gap: 18px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, 0.35); }
+  .stat:first-child { border-top: 0; padding-top: 0; }
+  .stat:last-child { padding-bottom: 0; }
+  .stat-value { font-size: 52px; white-space: nowrap; }
+  .stat-unit { font-size: 22px; }
+  .stat-label { max-width: none; margin: 0; font-size: 15px; line-height: 1.4; }
+}

@@ -206,4 +206,4 @@ Once a month, check each Shop & Dine business's hours (and prices, where the pag
 
 Also check the hours shown for Middlebrook's own places when their seasons turn: the Town Garden Farm Stand (`farm-stand.js`), Fridays at the Farm, and The Merc's private rental page.
 ## File version stamps (December 28, 2026)
-Every page links its CSS and JS with ?v=20261229q so phones download fresh copies after a push. When style.css or a .js file changes, bump the stamp on every page, e.g. sed -i "s/?v=20261229q/?v=NEWSTAMP/g" *.html
+Every page links its CSS and JS with ?v=20261230a so phones download fresh copies after a push. When style.css or a .js file changes, bump the stamp on every page, e.g. sed -i "s/?v=20261230a/?v=NEWSTAMP/g" *.html
