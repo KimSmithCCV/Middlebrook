@@ -1005,21 +1005,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 
-// "Get dates by email" links (href="#newsletter"): scroll to the footer signup, put the cursor in the email box, and flash the form so it is easy to spot
+// "Get dates by email" links (href="#newsletter") open a small signup popup where they are clicked.
+// The form is not connected yet: add the Mailchimp form action to NEWSLETTER_ACTION (and the footer form) when the client sends it.
 (function () {
-  const form = document.getElementById('newsletter');
-  if (!form) return;
-  const input = form.querySelector('input[type="email"]');
-  document.querySelectorAll('a[href="#newsletter"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => {
-        if (input) input.focus({ preventScroll: true });
-        form.classList.remove('is-flash');
-        void form.offsetWidth;
-        form.classList.add('is-flash');
-      }, 600);
-    });
-  });
+  const links = document.querySelectorAll('a[href="#newsletter"]');
+  if (!links.length) return;
+  const NEWSLETTER_ACTION = '#';
+  const dialog = document.createElement('dialog');
+  dialog.className = 'nl-dialog';
+  dialog.setAttribute('aria-labelledby', 'nl-dialog-title');
+  dialog.innerHTML = `
+    <button type="button" class="nl-close" aria-label="Close" data-nl-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <img src="images/brand/sprigs/sprig-13.svg" alt="" class="nl-sprig" aria-hidden="true">
+    <h2 class="serif" id="nl-dialog-title">Get event dates by email</h2>
+    <p>Be the first to hear about new lineups, classes, and events at Middlebrook.</p>
+    <form class="nl-form" action="${NEWSLETTER_ACTION}" method="post">
+      <label class="sr-only" for="nl-email">Email address</label>
+      <input id="nl-email" type="email" name="email" placeholder="Email" autocomplete="email" required>
+      <button type="submit" class="btn-dark">Sign up</button>
+    </form>`;
+  document.body.appendChild(dialog);
+  const input = dialog.querySelector('input');
+  links.forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    dialog.showModal();
+    input.focus();
+  }));
+  dialog.querySelector('[data-nl-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 })();

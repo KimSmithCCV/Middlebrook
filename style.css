@@ -8660,6 +8660,15 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   .evp-about-inner { grid-template-columns: 1fr; gap: 24px; }
 }
 
-/* Footer signup flash when a "Get dates by email" link brings someone to it */
-@keyframes footer-form-flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(197, 155, 85, 0); } 30% { box-shadow: 0 0 0 6px rgba(197, 155, 85, 0.55); } }
-.footer-form.is-flash { animation: footer-form-flash 1.6s ease 2; }
+/* Newsletter popup (script.js), opened by "Get dates by email" links */
+.nl-dialog { width: min(520px, calc(100vw - 32px)); padding: 48px 44px 44px; border: 0; background: var(--sand); color: var(--ink); text-align: center; box-shadow: 0 30px 80px rgba(20, 22, 16, 0.3); }
+.nl-dialog::backdrop { background: rgba(20, 22, 16, 0.6); }
+.nl-sprig { display: block; width: 96px; margin: 0 auto 14px; }
+.nl-dialog h2 { margin: 0 0 10px; font-size: 32px; font-weight: 400; color: var(--forest); }
+.nl-dialog p { margin: 0 auto 26px; max-width: 380px; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
+.nl-form { display: flex; gap: 0; }
+.nl-form input { flex: 1; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-right: 0; background: #fff; font: inherit; font-size: 15px; }
+.nl-form input::placeholder { font-family: 'Playfair Display', serif; font-style: italic; color: #a7a493; }
+.nl-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; padding: 9px; border: 0; background: none; cursor: pointer; color: var(--ink); }
+.nl-close svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; }
+@media (max-width: 480px) { .nl-dialog { padding: 44px 22px 28px; } .nl-form { flex-direction: column; gap: 10px; } .nl-form input { border-right: 1px solid var(--line); } }
