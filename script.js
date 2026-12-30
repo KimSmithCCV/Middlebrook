@@ -1048,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const MC_HONEYPOT = 'b_39bfccd6adb938cc8a4b21a53_118cb9c4c0';
   const MC_LIST_FIELD = 'MMERGE8';
   const MC_LIST_VALUE = 'Middlebrook';
-  const MC_TAG_ID = '';
+  const MC_TAG_ID = '84723'; // Middlebrook tag (client, December 30, 2026)
   let n = 0;
   const say = (form, text, ok) => {
     let note = form.parentNode.querySelector('.nl-note');
