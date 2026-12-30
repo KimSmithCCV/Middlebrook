@@ -11,5 +11,9 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/admin", "/admin/*"]
-  }
+  },
+  // Saved form requests (D1 database "middlebrook-forms"), listed on the locked page /admin
+  "d1_databases": [
+    { "binding": "DB", "database_name": "middlebrook-forms", "database_id": "4a737dfd-205f-4004-bcfe-a51a14c07841" }
+  ]
 }
