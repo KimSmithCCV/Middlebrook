@@ -1094,3 +1094,31 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(script);
   });
 })();
+
+// Spam trap (honeypot) for every form: Request Info, the private event, Merc, and photography requests, and the newsletter signups.
+// Each form gets a hidden "website" field that people never see. Bots that fill in every field get stopped here, before anything is sent.
+(function () {
+  const SEL = '.ri-form, .footer-form, .nl-form';
+  const addTraps = () => document.querySelectorAll(SEL).forEach((form) => {
+    if (form.querySelector('.form-trap')) return;
+    const trap = document.createElement('div');
+    trap.className = 'form-trap';
+    trap.setAttribute('aria-hidden', 'true');
+    trap.innerHTML = '<label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>';
+    form.appendChild(trap);
+  });
+  addTraps();
+  document.addEventListener('DOMContentLoaded', addTraps);
+  window.addEventListener('load', addTraps);
+  document.addEventListener('focusin', addTraps, { once: true });
+  // Capture phase, so this runs before the forms' own submit code
+  document.addEventListener('submit', (event) => {
+    const form = event.target.closest(SEL);
+    const trap = form && form.querySelector('.form-trap input');
+    if (trap && trap.value) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      form.reset();
+    }
+  }, true);
+})();

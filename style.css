@@ -8677,3 +8677,6 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 .nl-note { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--forest); }
 .nl-note.is-error { color: #9a3b2f; }
 .nl-dialog .nl-note { margin: 16px auto 0; max-width: 380px; }
+
+/* Spam trap field (script.js): kept off screen, never shown to people */
+.form-trap { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
