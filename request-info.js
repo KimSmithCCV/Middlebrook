@@ -6,20 +6,49 @@
 
   Where submissions go:
   - Inboxes set by the client, October 28, 2026 (see below).
-  - Submit sends the request straight from the page through FormSubmit (formsubmit.co, free, no account).
-    The first request to each inbox triggers a one-time "Activate form" email from FormSubmit to that inbox;
-    someone has to click it before that inbox starts receiving requests.
+  - Submit sends the request straight from the page through Web3Forms (web3forms.com, free plan) with
+    window.mbSendForm below. FormSubmit was used until December 30, 2026, when its domain (formsubmit.co)
+    stopped existing. Each inbox needs its own Web3Forms access key in MIDDLEBROOK_FORM_KEYS:
+    get one at web3forms.com by entering that inbox's address; the key is emailed to that inbox.
+    The same keys serve the booking forms (fg-booking.js, merc-booking.js, photo-booking.js).
   - The visitor never leaves the page or sees their email app. If sending fails, the form says so and
     gives the Info@MiddlebrookFarm.com address (the office phone was taken off the site, client, December 30, 2026).
-  - To use a different service later, change ENDPOINT and the fetch call below.
+  - To use a different service later, change window.mbSendForm only.
 
   To change the choices, edit INTERESTS (homes) and COMMERCIAL. Private rentals were taken out of this form (client, December 30, 2026). A visitor picks at least one.
   Each request goes to the inbox for what was picked: homes to INBOX (Kalen)
   and commercial to COMMERCIAL_INBOX (Tim, like the commercial pages). A request with picks from more than one group goes to each of those inboxes.
 */
 
+// Web3Forms access key for each inbox (paste each key between the quotes)
+window.MIDDLEBROOK_FORM_KEYS = {
+  'Kalen@PeoplesCompany.com': '',
+  'Tim@DiligentDevelopment.com': '',
+  'Events@MiddlebrookFarm.com': ''
+};
+
+// Sends one form to one inbox. Field names become the rows of the email; "email" becomes the reply-to address.
+window.mbSendForm = (inbox, fields) => {
+  const key = window.MIDDLEBROOK_FORM_KEYS[inbox];
+  if (!key) {
+    const err = new Error(`No Web3Forms key yet for ${inbox}`);
+    err.notSetUp = true;
+    return Promise.reject(err);
+  }
+  const { _subject, ...rows } = fields;
+  return fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ access_key: key, subject: _subject, from_name: 'Middlebrook website', ...rows })
+  })
+    .then((response) => response.json())
+    .then((result) => {
+      if (!result.success) throw new Error(result.message || 'Not sent');
+      return result;
+    });
+};
+
 window.MIDDLEBROOK_REQUEST_INFO = {
-  ENDPOINT: 'https://formsubmit.co/ajax/',
   INBOX: 'Kalen@PeoplesCompany.com',
   COMMERCIAL_INBOX: 'Tim@DiligentDevelopment.com',
   INTERESTS: ['Townhomes', 'Villas', 'Cottages', 'Homes for sale', 'Lots and custom builds', 'LiveWork Townhomes', 'Rental loft apartments', 'Renting a house', 'Not sure yet'],
@@ -115,24 +144,17 @@ document.addEventListener('DOMContentLoaded', () => {
       ].filter(Boolean);
       const subject = `Request More Information: ${name}`;
       const failed = (err) => {
-        // Before an inbox clicks FormSubmit's one-time "Activate form" email, every send fails with an activation message
-        error.textContent = /activat/i.test(err && err.message)
-          ? `This form is waiting on a one-time activation. Check ${to} for an email from FormSubmit and click Activate Form, then send again.`
+        error.textContent = err && err.notSetUp
+          ? 'This form is still being set up. For now, please email Info@MiddlebrookFarm.com.'
           : 'Sorry, your request did not go through. Please try again in a moment, or email Info@MiddlebrookFarm.com.';
         error.hidden = false;
       };
 
-      // Sent straight from the page by FormSubmit to the first inbox, with the others copied
-      const [to, ...cc] = groups;
+      // Sent straight from the page by Web3Forms, once to each group's inbox
       const button = form.querySelector('[type="submit"]');
       button.disabled = true;
-      fetch(`${settings.ENDPOINT}${encodeURIComponent(to)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
+      Promise.all(groups.map((inbox) => window.mbSendForm(inbox, {
           _subject: subject,
-          _cc: cc.join(','),
-          _template: 'table',
           Name: name,
           email: data.get('email'),
           Phone: data.get('phone') || 'not given',
@@ -141,11 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
           Commercial: commercial.join(', ') || 'none',
           Comments: data.get('comments') || 'none',
           'Sent from': document.title
-        })
-      })
-        .then((response) => response.json())
-        .then((result) => {
-          if (String(result.success) !== 'true') throw new Error(result.message);
+        })))
+        .then(() => {
           done('We received your request, and someone from Middlebrook will be in touch soon.');
         })
         .catch(failed)

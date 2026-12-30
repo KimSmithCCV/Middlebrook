@@ -48,12 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const date = new Date(`${data.get('date')}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
-    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(INBOX)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
+    window.mbSendForm(INBOX, {
         _subject: `Photo Session Request: ${name}, ${date}`,
-        _template: 'table',
         Name: name,
         email: data.get('email'),
         Phone: data.get('phone'),
@@ -65,17 +61,14 @@ document.addEventListener('DOMContentLoaded', () => {
         Comments: data.get('comments') || 'none',
         'Sent from': document.title
       })
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        if (String(result.success) !== 'true') throw new Error(result.message);
+      .then(() => {
         form.hidden = true;
         head.hidden = true;
         thanks.hidden = false;
       })
       .catch((err) => {
-        error.textContent = /activat/i.test(err && err.message)
-          ? `This form is waiting on a one-time activation. Check ${INBOX} for an email from FormSubmit and click Activate Form, then send again.`
+        error.textContent = err && err.notSetUp
+          ? `This form is still being set up. For now, please email ${INBOX}.`
           : 'Sorry, your request did not go through. Please try again in a moment, or email Events@MiddlebrookFarm.com.';
         error.hidden = false;
       })
