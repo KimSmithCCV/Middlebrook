@@ -1178,7 +1178,7 @@ document.addEventListener('change', (event) => {
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Cookie notice');
     banner.innerHTML =
-      '<p class="cookie-notice-text">We use cookies to see how visitors use this site, so we can keep improving it. ' +
+      '<p class="cookie-notice-text">We use cookies to see how visitors use this site, so we can keep improving the experience at Middlebrook. ' +
       'You can say no, and the site works the same. <a href="cookie-policy.html">Cookie Policy</a></p>' +
       '<div class="cookie-notice-actions">' +
       '<button type="button" class="cookie-notice-btn cookie-notice-btn--decline" data-cookie-choice="declined">Decline</button>' +
