@@ -8672,3 +8672,8 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 .nl-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; padding: 9px; border: 0; background: none; cursor: pointer; color: var(--ink); }
 .nl-close svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; }
 @media (max-width: 480px) { .nl-dialog { padding: 44px 22px 28px; } .nl-form { flex-direction: column; gap: 10px; } .nl-form input { border-right: 1px solid var(--line); } }
+
+/* Newsletter signup result message, under the footer form and the popup form */
+.nl-note { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--forest); }
+.nl-note.is-error { color: #9a3b2f; }
+.nl-dialog .nl-note { margin: 16px auto 0; max-width: 380px; }

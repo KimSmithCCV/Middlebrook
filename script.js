@@ -1006,11 +1006,11 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // "Get dates by email" links (href="#newsletter") open a small signup popup where they are clicked.
-// The form is not connected yet: add the Mailchimp form action to NEWSLETTER_ACTION (and the footer form) when the client sends it.
+// Signups from this popup and the footer form go to Mailchimp (see the newsletter signup code below).
 (function () {
   const links = document.querySelectorAll('a[href="#newsletter"]');
   if (!links.length) return;
-  const NEWSLETTER_ACTION = '#';
+  const NEWSLETTER_ACTION = 'https://peoplescompany.us19.list-manage.com/subscribe/post?u=39bfccd6adb938cc8a4b21a53&id=118cb9c4c0&f_id=007b37e7f0';
   const dialog = document.createElement('dialog');
   dialog.className = 'nl-dialog';
   dialog.setAttribute('aria-labelledby', 'nl-dialog-title');
@@ -1037,4 +1037,60 @@ document.addEventListener('DOMContentLoaded', () => {
   }, true);
   dialog.querySelector('[data-nl-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+})();
+
+// Newsletter signups (footer form on every page and the "Get dates by email" popup) go to Mailchimp.
+// Mailchimp embedded form from the client, December 30, 2026: the Peoples Company account (us19), audience 118cb9c4c0.
+// Every website signup sets the audience field "Email Lists" (MMERGE8) to Middlebrook, so these contacts can be filtered.
+// To add a true Mailchimp tag as well, put its numeric tag ID in MC_TAG_ID.
+(function () {
+  const MC_POST = 'https://peoplescompany.us19.list-manage.com/subscribe/post-json?u=39bfccd6adb938cc8a4b21a53&id=118cb9c4c0&f_id=007b37e7f0';
+  const MC_HONEYPOT = 'b_39bfccd6adb938cc8a4b21a53_118cb9c4c0';
+  const MC_LIST_FIELD = 'MMERGE8';
+  const MC_LIST_VALUE = 'Middlebrook';
+  const MC_TAG_ID = '';
+  let n = 0;
+  const say = (form, text, ok) => {
+    let note = form.parentNode.querySelector('.nl-note');
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'nl-note';
+      note.setAttribute('role', 'status');
+      form.insertAdjacentElement('afterend', note);
+    }
+    note.textContent = text;
+    note.classList.toggle('is-error', !ok);
+  };
+  document.addEventListener('submit', (event) => {
+    const form = event.target.closest('.footer-form, .nl-form');
+    if (!form) return;
+    event.preventDefault();
+    const input = form.querySelector('input[type="email"]');
+    const email = input ? input.value.trim() : '';
+    if (!email) return;
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    const cb = 'mcSignup' + Date.now() + (n++);
+    const params = new URLSearchParams({ EMAIL: email, [MC_LIST_FIELD]: MC_LIST_VALUE, [MC_HONEYPOT]: '', c: cb });
+    if (MC_TAG_ID) params.set('tags', MC_TAG_ID);
+    const script = document.createElement('script');
+    const done = () => { delete window[cb]; script.remove(); if (button) button.disabled = false; };
+    const timer = setTimeout(() => { done(); say(form, 'Something went wrong. Please try again in a moment.', false); }, 10000);
+    window[cb] = (data) => {
+      clearTimeout(timer);
+      done();
+      const msg = String((data && data.msg) || '').replace(/<[^>]*>/g, '').replace(/^\d+\s*-\s*/, '');
+      if (data && data.result === 'success') {
+        say(form, 'Thanks! You are on the list. Watch your inbox for event dates and news from Middlebrook.', true);
+        form.reset();
+      } else if (/already subscribed/i.test(msg)) {
+        say(form, 'You are already on the list. Thanks!', true);
+      } else {
+        say(form, msg || 'Something went wrong. Please try again.', false);
+      }
+    };
+    script.src = MC_POST + '&' + params.toString();
+    script.onerror = () => { clearTimeout(timer); done(); say(form, 'Something went wrong. Please try again in a moment.', false); };
+    document.body.appendChild(script);
+  });
 })();
