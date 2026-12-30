@@ -78,7 +78,8 @@ window.MIDDLEBROOK_LISTINGS = {
       agent: 'Kalen Ludwig, REALTOR® | Peoples Company | Cumming, Iowa | Licensed in Iowa',
       contacts: PEOPLES_COMPANY_AGENTS,
       photos: ONE_STORY_PHOTOS,
-      link: 'https://groundbreakerhomes.com/109-windmill-loop/'
+      link: 'https://groundbreakerhomes.com/109-windmill-loop/',
+      tour: 'https://groundbreaker.utourhomes.com/visitor/select-home'
     },
     {
       type: 'townhomes',
@@ -271,7 +272,8 @@ window.MIDDLEBROOK_LISTINGS = {
         { src: 'images/single-family/middlebrook-home-117-n-36th-st-bath.webp', alt: 'A bathroom vanity' },
         { src: 'images/single-family/middlebrook-home-117-n-36th-st-bedroom.webp', alt: 'A bedroom' }
       ],
-      link: 'https://groundbreakerhomes.com/117-n-36th-street/'
+      link: 'https://groundbreakerhomes.com/117-n-36th-street/',
+      tour: 'https://groundbreaker.utourhomes.com/visitor/select-home'
     },
     {
       type: 'single-family',
