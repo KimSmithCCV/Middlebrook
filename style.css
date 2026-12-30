@@ -6627,7 +6627,7 @@ body.map-drawer-open { overflow: hidden; }
 .ri-field .label em, .ri-interests em { margin-left: 6px; font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mustard-deep); }
 .ri-field input, .ri-field textarea { display: block; width: 100%; margin-top: 6px; padding: 8px 0 9px; border: 0; border-bottom: 1px solid rgba(62, 67, 50, 0.3); border-radius: 0; background: transparent; font: 400 16px 'Montserrat', sans-serif; color: var(--forest); transition: border-color 0.2s ease; }
 .ri-field textarea { resize: vertical; min-height: 84px; line-height: 1.6; }
-.ri-field textarea::placeholder { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: #a7a493; }
+.ri-field textarea::placeholder, .ri-field input::placeholder { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: #a7a493; }
 .ri-field input:focus, .ri-field textarea:focus { outline: none; border-bottom-color: var(--forest); box-shadow: 0 1px 0 var(--forest); }
 .ri-field--wide { margin-top: 28px; }
 .ri-interests { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
