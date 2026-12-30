@@ -8538,3 +8538,35 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 
 /* Farm event interest pop-up (farmhouse-and-farm-grounds.html): room between the space choices and the next field */
 .fg-bk-spaces { margin-bottom: 24px; }
+
+/* Farm event interest pop-up, larger screens: wider, with the contact and date fields in two rows of four and tighter spacing,
+   so the form and the rate panel fit a laptop screen without scrolling (client, December 30, 2026) */
+@media (min-width: 821px) {
+  #fg-book-dialog { width: min(1320px, calc(100vw - 32px)); }
+  #fg-book-dialog .ri-grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.5fr); height: auto; max-height: calc(100vh - 32px); }
+  #fg-book-dialog .mc-bk-details img { height: 150px; }
+  #fg-book-dialog .mc-bk-details-body { padding: 20px 30px 24px; }
+  #fg-book-dialog .mc-bk-details .season-stamp { margin-bottom: 12px; font-size: 18px; }
+  #fg-book-dialog .mc-bk-details dl div { padding: 8px 0; }
+  #fg-book-dialog .mc-bk-details dd { font-size: 13px; line-height: 1.5; }
+  #fg-book-dialog .ri-body { padding: 30px 44px 26px; }
+  #fg-book-dialog .ri-sprig { width: 44px; margin-bottom: 6px; }
+  #fg-book-dialog .ri-title { font-size: clamp(28px, 2.4vw, 34px); margin-bottom: 6px; }
+  #fg-book-dialog .ri-lede { max-width: 640px; line-height: 1.6; }
+  #fg-book-dialog .ri-head { margin-bottom: 18px; }
+  #fg-book-dialog .ri-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 22px; margin-bottom: 18px; }
+  #fg-book-dialog .ri-row .ri-field:nth-child(n) { grid-column: auto; }
+  #fg-book-dialog .ri-interests legend { margin-bottom: 8px; }
+  #fg-book-dialog .ri-interests span { padding: 7px 14px; }
+  #fg-book-dialog .fg-bk-spaces { margin-bottom: 16px; }
+  #fg-book-dialog .ri-field--wide { margin-bottom: 16px; }
+  #fg-book-dialog .ri-field textarea { min-height: 52px; }
+  #fg-book-dialog .ri-send { margin-top: 12px; }
+}
+@media (min-width: 821px) {
+  #fg-book-dialog .ri-head .ri-sprig { display: none; }
+  #fg-book-dialog .mc-bk-details img { height: 130px; }
+  #fg-book-dialog .ri-body { padding-top: 24px; padding-bottom: 20px; }
+  #fg-book-dialog .ri-head { margin-bottom: 14px; }
+  #fg-book-dialog .ri-field textarea { height: 56px; }
+}
