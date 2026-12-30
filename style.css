@@ -8570,3 +8570,14 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   #fg-book-dialog .ri-head { margin-bottom: 14px; }
   #fg-book-dialog .ri-field textarea { height: 56px; }
 }
+/* Farm event pop-up: a little more breathing room in the form (client, December 30, 2026) */
+@media (min-width: 821px) {
+  #fg-book-dialog .ri-grid { grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.5fr); }
+  #fg-book-dialog .ri-body { padding: 36px 56px 30px; }
+  #fg-book-dialog .ri-head { margin-bottom: 22px; }
+  #fg-book-dialog .ri-row { gap: 20px 28px; margin-bottom: 24px; }
+  #fg-book-dialog .ri-interests { gap: 10px; }
+  #fg-book-dialog .fg-bk-spaces { margin-bottom: 22px; }
+  #fg-book-dialog .ri-field--wide { margin-bottom: 20px; }
+  #fg-book-dialog .ri-send { margin-top: 16px; }
+}
