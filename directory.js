@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const money = (n) => (n >= 1000000 ? `$${(n / 1000000).toFixed(n % 1000000 ? 2 : 0)}M` : `$${Math.round(n / 1000)}K`);
   const typeNames = { 'single-family': 'Single-family', villas: 'Villas', townhomes: 'Townhomes', cottages: 'Cottages', lots: 'Lots', 'live-work': 'LiveWork Townhomes' };
-  const state = { q: '', min: 0, max: Infinity, types: new Set(), statuses: new Set(), beds: 0, baths: 0, sort: 'featured' };
+  const state = { q: '', min: 0, max: Infinity, types: new Set(), statuses: new Set(), tour: false, beds: 0, baths: 0, sort: 'featured' };
 
   // Build the checkbox lists from the homes actually listed, with a count for each
   const count = (attr) => rows.reduce((map, row) => { const v = row.dataset[attr]; if (v) map.set(v, (map.get(v) || 0) + 1); return map; }, new Map());
@@ -23,6 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
       <li><label class="dir-check"><input type="checkbox" value="${esc(value)}" data-filter="${key}"><span>${esc(names[value] || value)}</span><small>${n}</small></label></li>`).join('');
   };
   fillChecks(page.querySelector('[data-filter-types]'), count('type'), typeNames, 'types');
+  // Self-Tour Today (client, December 30, 2026): homes with a "tour" link in listings.js (Ground Breaker's UTour self-guided showings)
+  const tourCount = rows.filter((row) => row.dataset.tour).length;
+  if (tourCount) page.querySelector('[data-filter-types]').insertAdjacentHTML('beforeend', `
+      <li><label class="dir-check"><input type="checkbox" data-filter-tour><span>Self-Tour Today</span><small>${tourCount}</small></label></li>`);
   // Status filter lists sale statuses only (a feature tag like "Geothermal" is left out)
   const statuses = count('status');
   statuses.delete('Geothermal');
@@ -57,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         && (!price || (price >= state.min && price <= state.max))
         && (!state.types.size || state.types.has(row.dataset.type))
         && (!state.statuses.size || state.statuses.has(row.dataset.status))
+        && (!state.tour || row.dataset.tour)
         && Number(row.dataset.beds) >= state.beds
         && Number(row.dataset.baths) >= state.baths;
       row.hidden = !ok;
@@ -84,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (state.min > floor || state.max < ceil) chips.push(['price', '', priceLabel.textContent]);
     state.types.forEach((t) => chips.push(['types', t, typeNames[t] || t]));
     state.statuses.forEach((s) => chips.push(['statuses', s, s]));
+    if (state.tour) chips.push(['tour', '', 'Self-Tour Today']);
     if (state.beds) chips.push(['beds', '', `${state.beds}+ beds`]);
     if (state.baths) chips.push(['baths', '', `${state.baths}+ baths`]);
     page.querySelector('[data-dir-chips]').innerHTML = chips.length
@@ -98,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (value) state[key].delete(value); else state[key].clear();
       page.querySelectorAll(`[data-filter="${key}"]`).forEach((box) => { if (!value || box.value === value) box.checked = false; });
     }
+    if (key === 'tour' || key === 'types') { state.tour = false; const t = page.querySelector('[data-filter-tour]'); if (t) t.checked = false; }
     if (key === 'beds' || key === 'baths') { state[key] = 0; page.querySelector(`[name="${key}"][value="0"]`).checked = true; }
   };
 
@@ -119,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
   page.addEventListener('change', (event) => {
     const box = event.target;
     if (box.dataset.filter) { if (box.checked) state[box.dataset.filter].add(box.value); else state[box.dataset.filter].delete(box.value); apply(); }
+    if (box.matches('[data-filter-tour]')) { state.tour = box.checked; apply(); }
     if (box.name === 'beds' || box.name === 'baths') { state[box.name] = Number(box.value); apply(); }
     if (box.matches('[data-dir-sort]')) { state.sort = box.value; apply(); }
   });
@@ -127,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearButton = event.target.closest('[data-clear]');
     if (chip) { clear(chip.dataset.chip, chip.dataset.value); apply(); }
     if (clearButton) {
-      const keys = clearButton.dataset.clear === 'all' ? ['q', 'price', 'types', 'statuses', 'beds', 'baths'] : [clearButton.dataset.clear];
+      const keys = clearButton.dataset.clear === 'all' ? ['q', 'price', 'types', 'tour', 'statuses', 'beds', 'baths'] : [clearButton.dataset.clear];
       keys.forEach((k) => clear(k));
       apply();
     }

@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `<a href="${escapeHtml(home.link)}" class="underline-link" target="_blank" rel="noopener">View listing<span class="sr-only"> for ${escapeHtml(title)} (opens in a new tab)</span></a>`
         : (contactLine ? '' : `<a href="#request-info" class="underline-link">Ask about this home</a>`);
       return `
-        <li class="listing" id="${listingId(home)}" data-type="${escapeHtml(home.type || '')}" data-price="${priceValue}" data-beds="${Number(home.beds) || 0}" data-baths="${Number(home.baths) || 0}" data-sqft="${Number(String(home.sqft || '').replace(/[^0-9]/g, '')) || 0}" data-status="${escapeHtml(home.status || '')}" data-order="${index}" data-search="${escapeHtml([title, home.plan, typeLabel, home.neighborhood, home.builder, home.status].filter(Boolean).join(' ').toLowerCase())}">
+        <li class="listing" id="${listingId(home)}" data-type="${escapeHtml(home.type || '')}" data-price="${priceValue}" data-beds="${Number(home.beds) || 0}" data-baths="${Number(home.baths) || 0}" data-sqft="${Number(String(home.sqft || '').replace(/[^0-9]/g, '')) || 0}" data-status="${escapeHtml(home.status || '')}" data-tour="${home.tour ? '1' : ''}" data-order="${index}" data-search="${escapeHtml([title, home.plan, typeLabel, home.neighborhood, home.builder, home.status].filter(Boolean).join(' ').toLowerCase())}">
           <div class="listing-media pin-gallery" aria-label="${escapeHtml(title)} photos">
             <div class="listing-photo"${photoLinks ? '' : ' data-lightbox-group'}>
               ${photos.map((photo, i) => photoLinks
