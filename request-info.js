@@ -38,6 +38,8 @@ window.mbSendForm = (routes, fields) => {
         err.notSetUp = Boolean(result.notSetUp);
         throw err;
       }
+      // Counts each sent form as a lead in Google Analytics
+      if (window.gtag) gtag('event', 'generate_lead', { form_destination: routes.join(','), form_subject: String(_subject || '').split(':')[0] });
       return result;
     });
 };

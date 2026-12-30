@@ -1081,6 +1081,7 @@ document.addEventListener('DOMContentLoaded', () => {
       done();
       const msg = String((data && data.msg) || '').replace(/<[^>]*>/g, '').replace(/^\d+\s*-\s*/, '');
       if (data && data.result === 'success') {
+        if (window.gtag) gtag('event', 'sign_up', { method: 'newsletter' });
         say(form, 'Thanks! You are on the list. Watch your inbox for event dates and news from Middlebrook.', true);
         form.reset();
       } else if (/already subscribed/i.test(msg)) {

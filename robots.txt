@@ -1,0 +1,19 @@
+# Middlebrook Agrihood (middlebrookfarm.com)
+# Search engines and AI assistants are welcome; the form handler and the locked requests page are not for crawling.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://middlebrookfarm.com/sitemap.xml
