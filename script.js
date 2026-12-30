@@ -1004,3 +1004,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 })();
+
+// "Get dates by email" links (href="#newsletter"): scroll to the footer signup, put the cursor in the email box, and flash the form so it is easy to spot
+(function () {
+  const form = document.getElementById('newsletter');
+  if (!form) return;
+  const input = form.querySelector('input[type="email"]');
+  document.querySelectorAll('a[href="#newsletter"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        if (input) input.focus({ preventScroll: true });
+        form.classList.remove('is-flash');
+        void form.offsetWidth;
+        form.classList.add('is-flash');
+      }, 600);
+    });
+  });
+})();
