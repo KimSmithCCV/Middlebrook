@@ -8591,3 +8591,6 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 /* Footer: Contact us link after the address, to the Our Team page (replaces the office phone, client, December 30, 2026) */
 .footer-contact { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .footer-contact:hover { color: var(--forest); }
+
+/* Our Team: every contact block holds two lines, so the rule and first line sit level across a row even when one person lists a phone */
+.team-contact { min-height: calc(3.8em + 13px); }
