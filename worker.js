@@ -147,6 +147,14 @@ const sameText = (a, b) => {
 const admins = (env) => String(env.ADMIN_EMAILS || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
 const SESSION_DAYS = 30;
 const signInReady = (env) => Boolean(env.ADMIN_SECRET && env.DB && env.RESEND_API_KEY && admins(env).length);
+// While setting up, the locked page names what is still missing (names only, never values)
+const missingSetup = (env) => [
+  !env.RESEND_API_KEY && 'RESEND_API_KEY',
+  !admins(env).length && 'ADMIN_EMAILS',
+  !env.ADMIN_SECRET && 'ADMIN_SECRET',
+  !env.DB && 'the database'
+].filter(Boolean);
+const notSetUpMessage = (env) => `Sign-in is not set up yet. Still needed in Cloudflare: ${missingSetup(env).join(', ')}.`;
 
 async function signedInEmail(request, env) {
   if (!env.ADMIN_SECRET) return null;
@@ -172,7 +180,7 @@ const signInPage = (message, step, email = '') => page('Sign in: Middlebrook web
     ${step === 'code' ? '<p class="note"><a href="/admin">Use a different email</a></p>' : ''}`);
 
 async function handleLogin(request, env) {
-  if (!signInReady(env)) return signInPage('Sign-in is not set up yet.', 'email');
+  if (!signInReady(env)) return signInPage(notSetUpMessage(env), 'email');
   const form = await request.formData();
   const email = clean(form.get('email'), 200).toLowerCase();
   if (admins(env).includes(email)) {
@@ -191,7 +199,7 @@ async function handleLogin(request, env) {
 }
 
 async function handleVerify(request, env) {
-  if (!signInReady(env)) return signInPage('Sign-in is not set up yet.', 'email');
+  if (!signInReady(env)) return signInPage(notSetUpMessage(env), 'email');
   const form = await request.formData();
   const email = clean(form.get('email'), 200).toLowerCase();
   const code = clean(form.get('code'), 6);
@@ -271,7 +279,7 @@ async function handleAdmin(request, env, url) {
   if (url.pathname === '/admin/verify' && request.method === 'POST') return handleVerify(request, env);
   if (url.pathname === '/admin/sign-out') return signOut();
   const who = await signedInEmail(request, env);
-  if (!who) return signInPage(signInReady(env) ? 'Sign in with your email to see form requests.' : 'Sign-in is not set up yet.', 'email');
+  if (!who) return signInPage(signInReady(env) ? 'Sign in with your email to see form requests.' : notSetUpMessage(env), 'email');
   const route = ROUTE_NAMES[url.searchParams.get('to')] ? url.searchParams.get('to') : '';
   const list = await loadSubmissions(env, route);
 
