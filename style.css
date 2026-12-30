@@ -8535,3 +8535,6 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   .ri-dialog:not(.mc-bk-dialog) .ri-field textarea { min-height: 56px; }
   .ri-dialog:not(.mc-bk-dialog) .ri-send { margin-top: 20px; }
 }
+
+/* Farm event interest pop-up (farmhouse-and-farm-grounds.html): room between the space choices and the next field */
+.fg-bk-spaces { margin-bottom: 24px; }

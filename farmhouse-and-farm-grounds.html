@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/tcg6hwg.css">
-<link rel="stylesheet" href="style.css?v=20261230f">
+<link rel="stylesheet" href="style.css?v=20261230g">
 </head>
 <body class="nav-light">
   <div class="page-wrap">
@@ -263,7 +263,7 @@
             </div>
             <div>
               <p class="text-hero-lede">Middlebrook is the backdrop for all kinds of gatherings, from farm to table dinners and graduation open houses to showers, reunions, and corporate outings. Gather inside the renovated turn-of-the-century Farmhouse, out on the side yard under the bistro lights, or in the garden.</p>
-              <span class="meadow-links dg-links fg-hero-links"><a href="#rates" class="underline-link">Rates and options</a><a href="mailto:Events@MiddlebrookFarm.com?subject=Private%20event%20at%20Middlebrook%20Farm" class="underline-link">Email the event team</a></span>
+              <span class="meadow-links dg-links fg-hero-links"><a href="#rates" class="underline-link">Rates and options</a><a href="#plan-your-event" class="underline-link" data-dialog-open="fg-book-dialog">Start planning your event</a></span>
             </div>
           </div>
           <figure class="text-hero-photo fg-hero-photo">
@@ -428,8 +428,68 @@
         <img src="images/brand/sprigs/sprig-13.svg" alt="" class="sprig sprig-center" aria-hidden="true">
         <h2 class="serif" id="fg-cta-title">Start planning your event</h2>
         <p>Tell us your date, your guest count, and what you have in mind. We will follow up with pricing and availability.</p>
-        <a href="mailto:Events@MiddlebrookFarm.com?subject=Private%20event%20at%20Middlebrook%20Farm" class="btn-outline">Email Events@MiddlebrookFarm.com</a>
+        <a href="#plan-your-event" class="btn-outline" data-dialog-open="fg-book-dialog">Tell us about your event</a>
       </section>
+      <!-- Event interest pop-up (client, December 30, 2026): replaces the "Email the event team" link. Laid out like The Merc booking pop-up;
+           fg-booking.js sends it to Events@MiddlebrookFarm.com through FormSubmit. Opened by any link with data-dialog-open="fg-book-dialog". -->
+      <dialog class="ri-dialog mc-bk-dialog" id="fg-book-dialog" aria-labelledby="fg-bk-title">
+        <button class="profile-dialog-close ri-close" type="button" aria-label="Close" data-dialog-close>
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+        </button>
+        <div class="ri-grid">
+          <aside class="mc-bk-details">
+            <img src="images/farmhouse/middlebrook-farmhouse-picnic-lawn-string-lights.jpg" alt="Picnic tables on The Farmhouse side yard under bistro lights" decoding="async">
+            <div class="mc-bk-details-body">
+              <p class="season-stamp">The Farm</p>
+              <dl>
+                <div><dt>The Farmhouse</dt><dd>$200 per hour, up to 40 guests, year-round.</dd></div>
+                <div><dt>Farmhouse and Side Yard</dt><dd>$250 per hour, up to 75 guests, May through September.</dd></div>
+                <div><dt>The Garden</dt><dd>$100 per hour, up to 50 guests, May through September.</dd></div>
+                <div><dt>Good to know</dt><dd>3-hour minimum, including setup and teardown. Middlebrook residents receive 20% off. <a href="#rates" class="inline-link" data-dialog-close>See rates and options</a></dd></div>
+              </dl>
+            </div>
+          </aside>
+          <div class="ri-body">
+            <div class="ri-head">
+              <img src="images/brand/sprigs/sprig-12.svg" alt="" class="ri-sprig" aria-hidden="true">
+              <h2 class="serif ri-title" id="fg-bk-title">Tell us about your event</h2>
+              <p class="ri-lede">Share your date, guest count, and what you have in mind, and the events team will follow up with pricing and availability.</p>
+            </div>
+            <form class="ri-form mc-bk-form fg-bk-form" novalidate>
+              <div class="ri-row">
+                <label class="ri-field"><span class="label">First name</span><input name="first_name" type="text" autocomplete="given-name" required></label>
+                <label class="ri-field"><span class="label">Last name</span><input name="last_name" type="text" autocomplete="family-name" required></label>
+                <label class="ri-field"><span class="label">Email</span><input name="email" type="email" autocomplete="email" required></label>
+                <label class="ri-field"><span class="label">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+                <label class="ri-field"><span class="label">Guests</span><input name="guests" type="number" min="1" max="200" inputmode="numeric" required></label>
+                <label class="ri-field"><span class="label">Event date</span><input name="date" type="date" required></label>
+                <label class="ri-field"><span class="label">Start time</span><input name="start" type="time"></label>
+                <label class="ri-field"><span class="label">End time</span><input name="end" type="time"></label>
+              </div>
+              <fieldset class="ri-interests fg-bk-spaces">
+                <legend class="label">Space <em>Choose any</em></legend>
+                <label><input type="checkbox" name="space" value="The Farmhouse"><span>The Farmhouse</span></label>
+                <label><input type="checkbox" name="space" value="Farmhouse and Side Yard"><span>Farmhouse and Side Yard</span></label>
+                <label><input type="checkbox" name="space" value="The Garden"><span>The Garden</span></label>
+                <label><input type="checkbox" name="space" value="Not sure yet"><span>Not sure yet</span></label>
+              </fieldset>
+              <label class="ri-field ri-field--wide"><span class="label">Type of event</span><input name="type" type="text" placeholder="Shower, graduation open house, reunion, work outing" required></label>
+              <label class="ri-field ri-field--wide"><span class="label">Anything else? <em>Optional</em></span><textarea name="comments" rows="3" placeholder="Catering plans, setup, or questions"></textarea></label>
+              <p class="ri-error" role="alert" hidden></p>
+              <div class="ri-send">
+                <button type="submit" class="btn-dark">Send my request</button>
+                <p class="ri-note">Goes to Events@MiddlebrookFarm.com</p>
+              </div>
+            </form>
+            <div class="ri-thanks" hidden>
+              <img src="images/brand/sprigs/sprig-12.svg" alt="" class="ri-sprig" aria-hidden="true">
+              <p class="serif ri-title">Thank you</p>
+              <p class="ri-lede">We received your request, and the events team will be in touch soon about your date.</p>
+              <button type="button" class="btn-dark" data-dialog-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
     </main>
     <footer class="site-footer" id="stay">
       <div class="footer-newsletter">
@@ -536,15 +596,16 @@
   </div>
 
 
-  <script src="testimonials.js?v=20261230f"></script>
-  <script src="drive-times.js?v=20261230f"></script>
-  <script src="listings.js?v=20261230f"></script>
+  <script src="testimonials.js?v=20261230g"></script>
+  <script src="drive-times.js?v=20261230g"></script>
+  <script src="listings.js?v=20261230g"></script>
 
 
-  <script src="map.js?v=20261230f"></script>
-  <script src="search.js?v=20261230f"></script>
-  <script src="request-info.js?v=20261230f"></script>
-  <script src="events-calendar.js?v=20261230f"></script>
-  <script src="this-week.js?v=20261230f"></script>
-  <script src="script.js?v=20261230f"></script>
+  <script src="map.js?v=20261230g"></script>
+  <script src="search.js?v=20261230g"></script>
+  <script src="request-info.js?v=20261230g"></script>
+  <script src="events-calendar.js?v=20261230g"></script>
+  <script src="this-week.js?v=20261230g"></script>
+  <script src="fg-booking.js?v=20261230g"></script>
+  <script src="script.js?v=20261230g"></script>
 </body>
