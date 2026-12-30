@@ -6,51 +6,43 @@
 
   Where submissions go:
   - Inboxes set by the client, October 28, 2026 (see below).
-  - Submit sends the request straight from the page through Web3Forms (web3forms.com, free plan) with
-    window.mbSendForm below. FormSubmit was used until December 30, 2026, when its domain (formsubmit.co)
-    stopped existing. Each inbox needs its own Web3Forms access key in MIDDLEBROOK_FORM_KEYS:
-    get one at web3forms.com by entering that inbox's address; the key is emailed to that inbox.
-    The same keys serve the booking forms (fg-booking.js, merc-booking.js, photo-booking.js).
+  - Submit sends the request to the site's own form handler (worker.js, run by Cloudflare at /api/form), which
+    emails it through Resend from Forms@MiddlebrookFarm.com. The page only names the group (homes, commercial, events);
+    worker.js holds the inbox addresses. FormSubmit was used until December 30, 2026, when its domain stopped existing.
+    The booking forms (fg-booking.js, merc-booking.js, photo-booking.js) use the same window.mbSendForm.
   - The visitor never leaves the page or sees their email app. If sending fails, the form says so and
     gives the Info@MiddlebrookFarm.com address (the office phone was taken off the site, client, December 30, 2026).
-  - To use a different service later, change window.mbSendForm only.
 
   To change the choices, edit INTERESTS (homes) and COMMERCIAL. Private rentals were taken out of this form (client, December 30, 2026). A visitor picks at least one.
   Each request goes to the inbox for what was picked: homes to INBOX (Kalen)
-  and commercial to COMMERCIAL_INBOX (Tim, like the commercial pages). A request with picks from more than one group goes to each of those inboxes.
+  and commercial to Tim (like the commercial pages); the addresses are in worker.js. A request with picks from both groups goes to both.
 */
 
-// Web3Forms access key for each inbox (paste each key between the quotes)
-window.MIDDLEBROOK_FORM_KEYS = {
-  'Kalen@PeoplesCompany.com': '',
-  'Tim@DiligentDevelopment.com': '',
-  'Events@MiddlebrookFarm.com': ''
-};
+// Where forms are sent. On Cloudflare it is the same site. If the live site moves to GitHub Pages,
+// set this to the Cloudflare address, for example https://middlebrook.ACCOUNT.workers.dev/api/form
+window.MB_FORM_ENDPOINT = window.MB_FORM_ENDPOINT || '/api/form';
 
-// Sends one form to one inbox. Field names become the rows of the email; "email" becomes the reply-to address.
-window.mbSendForm = (inbox, fields) => {
-  const key = window.MIDDLEBROOK_FORM_KEYS[inbox];
-  if (!key) {
-    const err = new Error(`No Web3Forms key yet for ${inbox}`);
-    err.notSetUp = true;
-    return Promise.reject(err);
-  }
+// Sends a form to the site's form handler (worker.js). routes: ['homes'], ['commercial'], ['events'], or several.
+// Field names become the rows of the email; "email" becomes the reply-to address.
+window.mbSendForm = (routes, fields) => {
   const { _subject, ...rows } = fields;
-  return fetch('https://api.web3forms.com/submit', {
+  return fetch(window.MB_FORM_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ access_key: key, subject: _subject, from_name: 'Middlebrook website', ...rows })
+    body: JSON.stringify({ routes, subject: _subject, rows })
   })
-    .then((response) => response.json())
+    .then((response) => response.json().catch(() => ({})))
     .then((result) => {
-      if (!result.success) throw new Error(result.message || 'Not sent');
+      if (!result.success) {
+        const err = new Error(result.message || 'Not sent');
+        err.notSetUp = Boolean(result.notSetUp);
+        throw err;
+      }
       return result;
     });
 };
 
 window.MIDDLEBROOK_REQUEST_INFO = {
-  INBOX: 'Kalen@PeoplesCompany.com',
-  COMMERCIAL_INBOX: 'Tim@DiligentDevelopment.com',
   INTERESTS: ['Townhomes', 'Villas', 'Cottages', 'Homes for sale', 'Lots and custom builds', 'LiveWork Townhomes', 'Rental loft apartments', 'Renting a house', 'Not sure yet'],
   COMMERCIAL: ['Town Center storefronts', 'Market Hall', 'Middlebrook West Commercial', 'Land to build on']
 };
@@ -139,8 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Each group's inbox gets the request; a mixed request goes to all of them (client, October 28, 2026)
       const groups = [
-        interests.length && settings.INBOX,
-        commercial.length && settings.COMMERCIAL_INBOX
+        interests.length && 'homes',
+        commercial.length && 'commercial'
       ].filter(Boolean);
       const subject = `Request More Information: ${name}`;
       const failed = (err) => {
@@ -150,10 +142,10 @@ document.addEventListener('DOMContentLoaded', () => {
         error.hidden = false;
       };
 
-      // Sent straight from the page by Web3Forms, once to each group's inbox
+      // Sent to the site's form handler, which emails each group's inbox
       const button = form.querySelector('[type="submit"]');
       button.disabled = true;
-      Promise.all(groups.map((inbox) => window.mbSendForm(inbox, {
+      window.mbSendForm(groups, {
           _subject: subject,
           Name: name,
           email: data.get('email'),
@@ -163,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
           Commercial: commercial.join(', ') || 'none',
           Comments: data.get('comments') || 'none',
           'Sent from': document.title
-        })))
+        })
         .then(() => {
           done('We received your request, and someone from Middlebrook will be in touch soon.');
         })

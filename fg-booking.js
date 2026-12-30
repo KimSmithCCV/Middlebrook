@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const end = time(data.get('end'));
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
-    window.mbSendForm(INBOX, {
+    window.mbSendForm(['events'], {
         _subject: `Private Event Request: ${name}, ${date}`,
         Name: name,
         email: data.get('email'),

@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const date = new Date(`${data.get('date')}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
-    window.mbSendForm(INBOX, {
+    window.mbSendForm(['events'], {
         _subject: `Photo Session Request: ${name}, ${date}`,
         Name: name,
         email: data.get('email'),

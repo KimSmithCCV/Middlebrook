@@ -1,10 +1,15 @@
-// Cloudflare Workers settings for the preview site: serve this folder as a static website.
-// Files listed in .assetsignore (notes, spreadsheets, scripts) are left off the public site.
+// Cloudflare Workers settings for the site: serve this folder as a static website,
+// with worker.js handling the forms at /api/form (December 30, 2026). Every other request goes straight to the files.
+// Files listed in .assetsignore (notes, spreadsheets, scripts, worker.js) are left off the public site.
+// The Resend API key is a secret (RESEND_API_KEY) set in the Cloudflare dashboard, not in this file.
 {
   "name": "middlebrook",
   "compatibility_date": "2026-10-01",
+  "main": "worker.js",
   "assets": {
     "directory": "./",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }
