@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
     const bad = form.querySelector('input:invalid');
     if (bad) {
-      error.textContent = 'Please fill in your name, email, phone, guest count, date, and type of event.';
+      error.textContent = window.mbFormProblems ? window.mbFormProblems(form) : 'Please fill in every required field.';
       error.hidden = false;
       bad.focus();
       return;

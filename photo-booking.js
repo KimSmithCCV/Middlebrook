@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
     const bad = form.querySelector('input:invalid');
     if (bad) {
-      error.textContent = 'Please fill in your name, email, phone, party size, date, arrival and departure, photographer, and type of session.';
+      error.textContent = window.mbFormProblems ? window.mbFormProblems(form) : 'Please fill in every required field.';
       error.hidden = false;
       bad.focus();
       return;

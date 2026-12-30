@@ -1122,3 +1122,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, true);
 })();
+
+/* Booking form checks (December 30, 2026): name the field that needs fixing, instead of listing every required field,
+   and mark it in red until the visitor changes it. Used by fg-booking.js, merc-booking.js, and photo-booking.js. */
+window.mbFormProblems = (form) => {
+  form.querySelectorAll('.ri-field--bad').forEach((box) => box.classList.remove('ri-field--bad'));
+  const items = [];
+  const seen = new Set();
+  form.querySelectorAll('input:invalid, select:invalid, textarea:invalid').forEach((input) => {
+    const box = input.closest('.ri-field, fieldset');
+    if (!box || seen.has(box)) return;
+    seen.add(box);
+    box.classList.add('ri-field--bad');
+    const label = box.querySelector('.label, legend');
+    const name = label ? label.firstChild.textContent.trim() : input.name;
+    const v = input.validity;
+    let why = 'needs a second look';
+    if (v.valueMissing) why = 'missing';
+    else if (v.typeMismatch) why = 'check the address';
+    else if (v.rangeOverflow) why = `${input.max} at most`;
+    else if (v.rangeUnderflow) why = `at least ${input.min}`;
+    else if (v.badInput) why = input.type === 'number' ? 'one number, like 40' : 'not complete';
+    items.push(`${name} (${why})`);
+  });
+  return items.length ? `Please check: ${items.join(', ')}.` : '';
+};
+document.addEventListener('input', (event) => {
+  const box = event.target.closest && event.target.closest('.ri-field--bad');
+  if (box) box.classList.remove('ri-field--bad');
+});
+document.addEventListener('change', (event) => {
+  const box = event.target.closest && event.target.closest('.ri-field--bad');
+  if (box) box.classList.remove('ri-field--bad');
+});
