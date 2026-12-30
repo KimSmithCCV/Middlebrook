@@ -1026,11 +1026,15 @@ document.addEventListener('DOMContentLoaded', () => {
     </form>`;
   document.body.appendChild(dialog);
   const input = dialog.querySelector('input');
-  links.forEach((link) => link.addEventListener('click', (event) => {
+  // One listener on the page (capture phase) so every "Get dates by email" link opens the popup, whatever else listens for clicks
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href="#newsletter"]');
+    if (!link) return;
     event.preventDefault();
-    dialog.showModal();
+    event.stopPropagation();
+    if (!dialog.open) dialog.showModal();
     input.focus();
-  }));
+  }, true);
   dialog.querySelector('[data-nl-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 })();
