@@ -71,8 +71,10 @@ document.addEventListener('DOMContentLoaded', () => {
         head.hidden = true;
         thanks.hidden = false;
       })
-      .catch(() => {
-        error.textContent = 'Sorry, your request did not go through. Please try again in a moment, or email Events@MiddlebrookFarm.com.';
+      .catch((err) => {
+        error.textContent = /activat/i.test(err && err.message)
+          ? `This form is waiting on a one-time activation. Check ${INBOX} for an email from FormSubmit and click Activate Form, then send again.`
+          : 'Sorry, your request did not go through. Please try again in a moment, or email Events@MiddlebrookFarm.com.';
         error.hidden = false;
       })
       .finally(() => { button.disabled = false; });

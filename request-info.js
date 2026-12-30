@@ -114,8 +114,11 @@ document.addEventListener('DOMContentLoaded', () => {
         commercial.length && settings.COMMERCIAL_INBOX
       ].filter(Boolean);
       const subject = `Request More Information: ${name}`;
-      const failed = () => {
-        error.textContent = 'Sorry, your request did not go through. Please try again in a moment, or email Info@MiddlebrookFarm.com.';
+      const failed = (err) => {
+        // Before an inbox clicks FormSubmit's one-time "Activate form" email, every send fails with an activation message
+        error.textContent = /activat/i.test(err && err.message)
+          ? `This form is waiting on a one-time activation. Check ${to} for an email from FormSubmit and click Activate Form, then send again.`
+          : 'Sorry, your request did not go through. Please try again in a moment, or email Info@MiddlebrookFarm.com.';
         error.hidden = false;
       };
 
