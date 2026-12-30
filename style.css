@@ -8498,3 +8498,20 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   .stat-unit { font-size: 22px; }
   .stat-label { max-width: none; margin: 0; font-size: 15px; line-height: 1.4; }
 }
+
+/* Footer accordion: script.js wraps each column's links and turns its heading into a button.
+   On desktop the button reads as a plain heading; below 980px the columns become ruled rows that open one at a time */
+.footer-col-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-col-toggle { all: unset; display: block; font: inherit; color: inherit; cursor: default; pointer-events: none; }
+@media (max-width: 980px) {
+  .footer-cols { gap: 0; padding-top: 0; padding-bottom: 12px; }
+  .footer-col { gap: 0; border-bottom: 1px solid var(--line); }
+  .footer-col h4 { margin: 0; font-size: 16px; }
+  .footer-col-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 0; cursor: pointer; pointer-events: auto; box-sizing: border-box; }
+  .footer-col-toggle::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform 0.2s ease; }
+  .footer-col.is-open .footer-col-toggle::after { transform: translateY(2px) rotate(-135deg); }
+  .footer-col-toggle:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+  .footer-col-links { display: none; gap: 0; padding-bottom: 12px; }
+  .footer-col.is-open .footer-col-links { display: flex; }
+  .footer-col-links a { padding: 8px 0; font-size: 15px; }
+}

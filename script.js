@@ -979,3 +979,28 @@ document.addEventListener('DOMContentLoaded', () => {
   tag.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Homes for sale at Middlebrook', itemListElement: items });
   document.head.appendChild(tag);
 });
+
+// Footer: below 980px the six link columns stack, so each heading opens and closes its own list
+(() => {
+  const cols = document.querySelectorAll('.site-footer .footer-col');
+  cols.forEach((col, i) => {
+    const heading = col.querySelector('h4');
+    if (!heading) return;
+    const list = document.createElement('div');
+    list.className = 'footer-col-links';
+    list.id = `footer-col-links-${i + 1}`;
+    [...col.children].filter((el) => el !== heading).forEach((el) => list.appendChild(el));
+    col.appendChild(list);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'footer-col-toggle';
+    toggle.setAttribute('aria-controls', list.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = heading.innerHTML;
+    heading.replaceChildren(toggle);
+    toggle.addEventListener('click', () => {
+      const open = col.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  });
+})();
