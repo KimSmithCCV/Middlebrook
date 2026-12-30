@@ -8587,3 +8587,7 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 .book-issue { margin-bottom: 24px; }
 .book-cover { display: block; width: 78%; margin: 6px auto 0 0; height: auto; aspect-ratio: 600 / 676; object-fit: cover; box-shadow: 1px 1px 0 rgba(62, 67, 50, 0.25), 3px 4px 0 #fff, 4px 5px 0 rgba(62, 67, 50, 0.2), 0 8px 16px rgba(20, 22, 16, 0.18); transform: rotate(-1.5deg); transition: transform 0.25s ease; }
 .messenger-issues a:hover .book-cover { transform: translateY(-4px) rotate(-2.5deg); }
+
+/* Footer: Contact us link after the address, to the Our Team page (replaces the office phone, client, December 30, 2026) */
+.footer-contact { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer-contact:hover { color: var(--forest); }
