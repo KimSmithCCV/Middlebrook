@@ -8594,3 +8594,8 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 
 /* Our Team: every contact block holds two lines, so the rule and first line sit level across a row even when one person lists a phone */
 .team-contact { min-height: calc(3.8em + 13px); }
+
+/* Single-family mosaic: nine photos (3 x 3); on two columns the odd last photo spans the row */
+@media (max-width: 900px) {
+  .sf-mosaic img:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 2 / 1; }
+}
