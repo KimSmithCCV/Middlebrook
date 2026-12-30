@@ -13,18 +13,16 @@
     gives the Middlebrook office number (515.309.0705).
   - To use a different service later, change ENDPOINT and the fetch call below.
 
-  To change the choices, edit INTERESTS (homes), RENTALS (private rentals), and COMMERCIAL. A visitor picks at least one.
-  Each request goes to the inbox for what was picked: homes to INBOX (Kalen), private rentals to RENTALS_INBOX
-  (the events team), and commercial to COMMERCIAL_INBOX (Tim, like the commercial pages). A request with picks from more than one group goes to each of those inboxes.
+  To change the choices, edit INTERESTS (homes) and COMMERCIAL. Private rentals were taken out of this form (client, December 30, 2026). A visitor picks at least one.
+  Each request goes to the inbox for what was picked: homes to INBOX (Kalen)
+  and commercial to COMMERCIAL_INBOX (Tim, like the commercial pages). A request with picks from more than one group goes to each of those inboxes.
 */
 
 window.MIDDLEBROOK_REQUEST_INFO = {
   ENDPOINT: 'https://formsubmit.co/ajax/',
   INBOX: 'Kalen@PeoplesCompany.com',
-  RENTALS_INBOX: 'Events@MiddlebrookFarm.com',
   COMMERCIAL_INBOX: 'Tim@DiligentDevelopment.com',
   INTERESTS: ['Townhomes', 'Villas', 'Cottages', 'Homes for sale', 'Lots and custom builds', 'LiveWork Townhomes', 'Rental loft apartments', 'Renting a house', 'Not sure yet'],
-  RENTALS: ['Farmhouse & Farm Grounds', 'The Merc private rental', 'Private photography session'],
   COMMERCIAL: ['Town Center storefronts', 'Market Hall', 'Middlebrook West Commercial', 'Land to build on']
 };
 
@@ -54,10 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
           <fieldset class="ri-interests">
             <legend class="label">Homes <em>Choose any</em></legend>
             ${settings.INTERESTS.map((item) => `<label><input type="checkbox" name="interest" value="${item}"><span>${item}</span></label>`).join('')}
-          </fieldset>
-          <fieldset class="ri-interests ri-interests--rentals">
-            <legend class="label">Private rentals <em>Choose any</em></legend>
-            ${settings.RENTALS.map((item) => `<label><input type="checkbox" name="rental" value="${item}"><span>${item}</span></label>`).join('')}
           </fieldset>
           <fieldset class="ri-interests ri-interests--rentals">
             <legend class="label">Commercial <em>Choose any</em></legend>
@@ -93,13 +87,12 @@ document.addEventListener('DOMContentLoaded', () => {
       event.preventDefault();
       const data = new FormData(form);
       const interests = data.getAll('interest');
-      const rentals = data.getAll('rental');
       const commercial = data.getAll('commercial');
       const firstBad = form.querySelector('input:invalid, textarea:invalid');
-      if (firstBad || !(interests.length + rentals.length + commercial.length)) {
+      if (firstBad || !(interests.length + commercial.length)) {
         error.textContent = firstBad
           ? 'Please add your first and last name, email, and a 5-digit zip code.'
-          : 'Please choose at least one home, private rental, or commercial option.';
+          : 'Please choose at least one home or commercial option.';
         error.hidden = false;
         (firstBad || form.querySelector('[name="interest"]')).focus();
         return;
@@ -118,7 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
       // Each group's inbox gets the request; a mixed request goes to all of them (client, October 28, 2026)
       const groups = [
         interests.length && settings.INBOX,
-        rentals.length && settings.RENTALS_INBOX,
         commercial.length && settings.COMMERCIAL_INBOX
       ].filter(Boolean);
       const subject = `Request More Information: ${name}`;
@@ -143,7 +135,6 @@ document.addEventListener('DOMContentLoaded', () => {
           Phone: data.get('phone') || 'not given',
           'Zip code': data.get('zip'),
           Homes: interests.join(', ') || 'none',
-          'Private rentals': rentals.join(', ') || 'none',
           Commercial: commercial.join(', ') || 'none',
           Comments: data.get('comments') || 'none',
           'Sent from': document.title
