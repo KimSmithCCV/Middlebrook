@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/tcg6hwg.css">
-<link rel="stylesheet" href="style.css?v=20261230w">
+<link rel="stylesheet" href="style.css?v=20261230x">
 </head>
-<body>
+<body class="nav-light">
   <div class="page-wrap">
     <!-- Top bar above the menu: Upcoming Events, Farm Stand, Open Houses. The words live in this-week.js; edit that file, not this markup. -->
     <div class="topbar" data-topbar hidden></div>
@@ -254,12 +254,25 @@
     <main>
       <!-- Farm to Table Dinners. Facts from the client (October 14, 2026): 16 seats in The Farmhouse, 36 in the garden, wine pairings from Capital Call Vintners, and The Farmhouse and garden can be rented for a private dinner.
            Intro copy is a placeholder until the client's text arrives (see TODO.md). Photos: images/middlebrook-farm-to-table-dinner-*.webp, all 1,000 px. -->
-      <section class="page-hero ev-hero" style="--page-hero-image: url('images/middlebrook-farmhouse-event-live-music.webp');" aria-labelledby="ev-title">
-        <div class="page-hero-copy">
-          <p class="eyebrow eyebrow-light">Events</p>
-          <h1 class="serif page-hero-title" id="ev-title">Event Calendar</h1>
-          <p class="page-hero-lede">Keep an eye out for upcoming events at Middlebrook, from community favorites like Fridays at the Farm to Fall Fest, seasonal workshops, live music at The Merc, and holiday shopping events.</p>
+      <!-- Split hero with a mosaic of the kinds of events held through the year, so the page shows what happens here even before dates are set (December 30, 2026, client). -->
+      <section class="split-hero ev-split" aria-labelledby="ev-title">
+        <div class="split-hero-copy">
+          <p class="eyebrow eyebrow-mustard">Events</p>
+          <h1 class="serif split-hero-title" id="ev-title">Event Calendar</h1>
+          <p class="split-hero-lede">Keep an eye out for upcoming events at Middlebrook, from community favorites like Fridays at the Farm to Fall Fest, seasonal workshops, live music at The Merc, and holiday shopping events.</p>
+          <div class="split-hero-actions">
+            <a href="#calendar" class="btn-dark">See upcoming events</a>
+            <a href="#newsletter" class="underline-link">Get event dates by email</a>
+          </div>
         </div>
+        <ul class="ev-mosaic" aria-label="Events at Middlebrook through the year">
+          <li><a href="#calendar"><img src="images/middlebrook-goat-yoga-at-the-farm.webp" alt="" decoding="async"><span>Goat yoga</span></a></li>
+          <li><a href="#calendar"><img src="images/middlebrook-seed-starting-workshop-greenhouse.webp" alt="" decoding="async"><span>Workshops</span></a></li>
+          <li><a href="fridays-at-the-farm.html"><img src="images/home/Fridays-at-the-Farm/01-middlebrook-fridays-at-the-farm-band-on-porch.webp" alt="" decoding="async"><span>Fridays at the Farm</span></a></li>
+          <li><a href="porchfest.html"><img src="images/porchfest/middlebrook-porchfest-2026-farmhouse-finale-crowd.webp" alt="" decoding="async"><span>Porchfest</span></a></li>
+          <li><a href="#farm-to-table"><img src="images/middlebrook-farm-to-table-dinner-long-table-guests.webp" alt="" decoding="async"><span>Farm to Table Dinners</span></a></li>
+          <li><a href="the-merc.html"><img src="images/mercantile/middlebrook-mercantile-event-crowd.webp" alt="" decoding="async"><span>Events at The Merc</span></a></li>
+        </ul>
       </section>
 
       <!-- 2027 calendar, started from the Events Calendar section of middlebrookfarm.com/events. Classes and What Is Middlebrook? come from the events grid on middlebrookfarm.com/events (December 21, 2026); the rest from the event pages. Remove each event after it passes. Fridays at the Farm start date: "mid-May" until the client sets it. -->
@@ -418,15 +431,15 @@
   </div>
 
 
-  <script src="testimonials.js?v=20261230w"></script>
-  <script src="drive-times.js?v=20261230w"></script>
-  <script src="listings.js?v=20261230w"></script>
+  <script src="testimonials.js?v=20261230x"></script>
+  <script src="drive-times.js?v=20261230x"></script>
+  <script src="listings.js?v=20261230x"></script>
 
 
-  <script src="map.js?v=20261230w"></script>
-  <script src="search.js?v=20261230w"></script>
-  <script src="request-info.js?v=20261230w"></script>
-  <script src="this-week.js?v=20261230w"></script>
-  <script src="script.js?v=20261230w"></script>
-  <script src="events-calendar.js?v=20261230w"></script>
+  <script src="map.js?v=20261230x"></script>
+  <script src="search.js?v=20261230x"></script>
+  <script src="request-info.js?v=20261230x"></script>
+  <script src="this-week.js?v=20261230x"></script>
+  <script src="script.js?v=20261230x"></script>
+  <script src="events-calendar.js?v=20261230x"></script>
 </body>

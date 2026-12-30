@@ -8605,3 +8605,19 @@ html:has(body.map-drawer-open) { overflow: hidden; }
   .lots-home-bleed { height: auto; aspect-ratio: 2 / 1; max-height: none; }
   .lots-home-bleed img { object-position: center 62%; }
 }
+
+/* Events: split hero with a mosaic of event types (3 x 2), each tile labeled and linked */
+.ev-mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; min-height: 520px; }
+.ev-mosaic li { position: relative; overflow: hidden; }
+.ev-mosaic a { position: absolute; inset: 0; display: block; color: #fff; text-decoration: none; }
+.ev-mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.ev-mosaic a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(14, 18, 12, 0.72)); }
+.ev-mosaic span { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; font-family: var(--font-accent); font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
+.ev-mosaic a:hover img, .ev-mosaic a:focus-visible img { transform: scale(1.04); }
+@media (max-width: 980px) {
+  .ev-mosaic { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 180px; }
+}
+@media (max-width: 560px) {
+  .ev-mosaic { grid-auto-rows: 140px; }
+  .ev-mosaic span { left: 12px; bottom: 10px; font-size: 17px; }
+}
