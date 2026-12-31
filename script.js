@@ -1050,6 +1050,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const MC_LIST_VALUE = 'Middlebrook';
   const MC_TAG_ID = '84723'; // Middlebrook tag (client, December 30, 2026)
   let n = 0;
+  // Adds someone to the list without a form of its own (the Google Ads landing page, December 30, 2026).
+  // Always resolves, after Mailchimp answers or 5 seconds, so the page can move on either way.
+  window.mbMailchimp = (fields) => new Promise((resolve) => {
+    if (!fields || !fields.EMAIL) return resolve(false);
+    const cb = 'mcSignup' + Date.now() + (n++);
+    const params = new URLSearchParams({ ...fields, [MC_LIST_FIELD]: MC_LIST_VALUE, [MC_HONEYPOT]: '', c: cb });
+    if (MC_TAG_ID) params.set('tags', MC_TAG_ID);
+    const script = document.createElement('script');
+    const finish = (ok) => { clearTimeout(timer); delete window[cb]; script.remove(); resolve(ok); };
+    const timer = setTimeout(() => finish(false), 5000);
+    window[cb] = (data) => finish(Boolean(data && data.result === 'success'));
+    script.onerror = () => finish(false);
+    script.src = MC_POST + '&' + params.toString();
+    document.body.appendChild(script);
+  });
   const say = (form, text, ok) => {
     let note = form.parentNode.querySelector('.nl-note');
     if (!note) {

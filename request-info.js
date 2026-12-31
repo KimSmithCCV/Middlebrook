@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         form.hidden = true;
         head.hidden = true;
         thanks.hidden = false;
-        if (onDone) onDone();
+        if (onDone) onDone(data);
       };
 
       // Each group's inbox gets the request; a mixed request goes to all of them (client, October 28, 2026)
@@ -230,7 +230,14 @@ document.addEventListener('DOMContentLoaded', () => {
     box.innerHTML = formHTML(`ri-inline-title-${i}`, box.dataset.title || 'Find your place at Middlebrook', box.dataset.lede || 'Tell us a little about what you are looking for, and we will follow up.', 'Send another');
     // data-routes="ads" sends to that group; data-source names where it came from (shown on /admin);
     // data-redirect opens a thank-you page after sending (the Google Ads landing page, December 30, 2026)
-    const inline = wire(box, box.dataset.redirect ? () => window.location.assign(box.dataset.redirect) : null, {
+    // data-mailchimp also adds the person to the Middlebrook newsletter list (script.js, window.mbMailchimp) before moving on
+    const afterSend = (data) => {
+      const signup = box.dataset.mailchimp && window.mbMailchimp
+        ? window.mbMailchimp({ EMAIL: data.get('email'), FNAME: data.get('first_name'), LNAME: data.get('last_name') })
+        : Promise.resolve();
+      signup.then(() => { if (box.dataset.redirect) window.location.assign(box.dataset.redirect); });
+    };
+    const inline = wire(box, (box.dataset.redirect || box.dataset.mailchimp) ? afterSend : null, {
       routes: box.dataset.routes ? box.dataset.routes.split(',') : null,
       source: box.dataset.source || ''
     });

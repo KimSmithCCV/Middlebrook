@@ -8,7 +8,7 @@
   - homes       -> Kalen (Request Info, any home pick)
   - commercial  -> Tim (Request Info, any commercial pick)
   - events      -> Events@MiddlebrookFarm.com (Farmhouse and Farm Grounds, The Merc, and Private Photography booking forms)
-  - ads         -> Kalen, Tim, and Jayne (the Google Ads landing page, /request-more-information, client, December 30, 2026)
+  - ads         -> Kalen and Jayne (the Google Ads landing page, /request-more-information, client, December 30, 2026)
   The page only says which group a request is for; the addresses live here, so nobody can use the form to email anyone else.
 
   Setup: the Resend API key is a secret named RESEND_API_KEY in Cloudflare (Workers > middlebrook > Settings >
@@ -22,7 +22,7 @@ const INBOXES = {
   homes: 'Kalen@PeoplesCompany.com',
   commercial: 'Tim@DiligentDevelopment.com',
   events: 'Events@MiddlebrookFarm.com',
-  ads: ['Kalen@PeoplesCompany.com', 'Tim@DiligentDevelopment.com', 'Jayne@MiddlebrookFarm.com']
+  ads: ['Kalen@PeoplesCompany.com', 'Jayne@MiddlebrookFarm.com']
 };
 const inboxList = (routes) => [...new Set(routes.flatMap((r) => [].concat(INBOXES[r])))];
 const FROM = 'Middlebrook Website <Forms@MiddlebrookFarm.com>';
@@ -96,7 +96,7 @@ async function handleForm(request, env) {
 
 /* ---------- Saved requests (Cloudflare D1 database, binding DB) ---------- */
 
-const ROUTE_NAMES = { homes: 'Homes (Kalen)', commercial: 'Commercial (Tim)', events: 'Events', ads: 'Google Ads (Kalen, Tim, Jayne)' };
+const ROUTE_NAMES = { homes: 'Homes (Kalen)', commercial: 'Commercial (Tim)', events: 'Events', ads: 'Google Ads (Kalen, Jayne)' };
 // Where a request came from: the landing page sends a "Source" row; everything else is the website
 const sourceOf = (r) => { const row = JSON.parse(r.rows || '[]').find(([k]) => k === 'Source'); return row ? String(row[1]) : 'Website'; };
 
