@@ -52,7 +52,7 @@ window.MIDDLEBROOK_REQUEST_INFO = {
 /*
   The same form can also sit right on a page (the FAQ page, December 28, 2026): add
   <div class="ri-inline" data-request-info-inline data-title="..." data-lede="..."></div>
-  and the form fills it. It sends to the same inboxes as the pop-up.
+  and the form fills it. It sends to the same inboxes as the pop-up, unless the box sets data-routes.
 */
 document.addEventListener('DOMContentLoaded', () => {
   const settings = window.MIDDLEBROOK_REQUEST_INFO;
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>`;
 
   // Checks and sends one copy of the form. onDone runs after a successful send.
-  const wire = (body, onDone) => {
+  const wire = (body, onDone, opts = {}) => {
     const form = body.querySelector('.ri-form');
     const error = body.querySelector('.ri-error');
     const thanks = body.querySelector('.ri-thanks');
@@ -132,7 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       // Each group's inbox gets the request; a mixed request goes to all of them (client, October 28, 2026)
-      const groups = [
+      // A page can send every request to its own group instead (the Google Ads landing page uses "ads")
+      const groups = opts.routes || [
         interests.length && 'homes',
         commercial.length && 'commercial'
       ].filter(Boolean);
@@ -156,7 +157,8 @@ document.addEventListener('DOMContentLoaded', () => {
           Homes: interests.join(', ') || 'none',
           Commercial: commercial.join(', ') || 'none',
           Comments: data.get('comments') || 'none',
-          'Sent from': document.title
+          'Sent from': document.title,
+          ...(opts.source ? { Source: opts.source } : {})
         })
         .then(() => {
           done('We received your request, and someone from Middlebrook will be in touch soon.');
@@ -226,7 +228,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-request-info-inline]').forEach((box, i) => {
     box.classList.add('ri-body');
     box.innerHTML = formHTML(`ri-inline-title-${i}`, box.dataset.title || 'Find your place at Middlebrook', box.dataset.lede || 'Tell us a little about what you are looking for, and we will follow up.', 'Send another');
-    const inline = wire(box);
+    // data-routes="ads" sends to that group; data-source names where it came from (shown on /admin);
+    // data-redirect opens a thank-you page after sending (the Google Ads landing page, December 30, 2026)
+    const inline = wire(box, box.dataset.redirect ? () => window.location.assign(box.dataset.redirect) : null, {
+      routes: box.dataset.routes ? box.dataset.routes.split(',') : null,
+      source: box.dataset.source || ''
+    });
     box.querySelector('[data-ri-done]').addEventListener('click', () => { inline.form.reset(); inline.reset(); });
   });
 });

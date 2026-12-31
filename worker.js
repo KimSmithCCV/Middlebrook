@@ -8,6 +8,7 @@
   - homes       -> Kalen (Request Info, any home pick)
   - commercial  -> Tim (Request Info, any commercial pick)
   - events      -> Events@MiddlebrookFarm.com (Farmhouse and Farm Grounds, The Merc, and Private Photography booking forms)
+  - ads         -> Kalen, Tim, and Jayne (the Google Ads landing page, /request-more-information, client, December 30, 2026)
   The page only says which group a request is for; the addresses live here, so nobody can use the form to email anyone else.
 
   Setup: the Resend API key is a secret named RESEND_API_KEY in Cloudflare (Workers > middlebrook > Settings >
@@ -20,8 +21,10 @@
 const INBOXES = {
   homes: 'Kalen@PeoplesCompany.com',
   commercial: 'Tim@DiligentDevelopment.com',
-  events: 'Events@MiddlebrookFarm.com'
+  events: 'Events@MiddlebrookFarm.com',
+  ads: ['Kalen@PeoplesCompany.com', 'Tim@DiligentDevelopment.com', 'Jayne@MiddlebrookFarm.com']
 };
+const inboxList = (routes) => [...new Set(routes.flatMap((r) => [].concat(INBOXES[r])))];
 const FROM = 'Middlebrook Website <Forms@MiddlebrookFarm.com>';
 
 // Pages allowed to send forms here: the live domain, the GitHub Pages copy, and Cloudflare previews
@@ -81,7 +84,7 @@ async function handleForm(request, env) {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: routes.map((r) => INBOXES[r]), reply_to: replyTo, subject, html, text })
+      body: JSON.stringify({ from: FROM, to: inboxList(routes), reply_to: replyTo, subject, html, text })
     }).catch(() => null);
     emailed = Boolean(response && response.ok);
   }
@@ -93,7 +96,9 @@ async function handleForm(request, env) {
 
 /* ---------- Saved requests (Cloudflare D1 database, binding DB) ---------- */
 
-const ROUTE_NAMES = { homes: 'Homes (Kalen)', commercial: 'Commercial (Tim)', events: 'Events' };
+const ROUTE_NAMES = { homes: 'Homes (Kalen)', commercial: 'Commercial (Tim)', events: 'Events', ads: 'Google Ads (Kalen, Tim, Jayne)' };
+// Where a request came from: the landing page sends a "Source" row; everything else is the website
+const sourceOf = (r) => { const row = JSON.parse(r.rows || '[]').find(([k]) => k === 'Source'); return row ? String(row[1]) : 'Website'; };
 
 async function ensureTable(env) {
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS submissions (
@@ -285,10 +290,10 @@ async function handleAdmin(request, env, url) {
 
   if (url.pathname === '/admin/requests.csv') {
     const cell = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-    const lines = [['Received (Central)', 'Sent to', 'Subject', 'Name', 'Email', 'Emailed', 'Details'].map(cell).join(',')];
+    const lines = [['Received (Central)', 'Source', 'Sent to', 'Subject', 'Name', 'Email', 'Emailed', 'Details'].map(cell).join(',')];
     (list || []).forEach((r) => {
       const details = JSON.parse(r.rows || '[]').map(([k, v]) => `${k}: ${v}`).join('\n');
-      lines.push([formatWhen(r.created_at), r.routes.split(',').map((x) => ROUTE_NAMES[x] || x).join(', '), r.subject, r.name, r.email, r.emailed ? 'Yes' : 'No', details].map(cell).join(','));
+      lines.push([formatWhen(r.created_at), sourceOf(r), r.routes.split(',').map((x) => ROUTE_NAMES[x] || x).join(', '), r.subject, r.name, r.email, r.emailed ? 'Yes' : 'No', details].map(cell).join(','));
     });
     return new Response(lines.join('\r\n'), { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="middlebrook-requests.csv"', 'Cache-Control': 'no-store' } });
   }
@@ -299,12 +304,13 @@ async function handleAdmin(request, env, url) {
     ? '<p class="note">Saving is not connected yet. Once the database is linked in Cloudflare, every request shows up here as well as in email.</p>'
     : !list.length
       ? '<p class="note">No requests yet.</p>'
-      : `<table><thead><tr><th>Received</th><th>Sent to</th><th>From</th><th>Details</th><th>Emailed</th></tr></thead><tbody>${
+      : `<table><thead><tr><th>Received</th><th>Source</th><th>Sent to</th><th>From</th><th>Details</th><th>Emailed</th></tr></thead><tbody>${
         list.map((r) => `<tr>
           <td class="when">${escape(formatWhen(r.created_at))}</td>
+          <td>${escape(sourceOf(r))}</td>
           <td>${escape(r.routes.split(',').map((x) => ROUTE_NAMES[x] || x).join(', '))}</td>
           <td>${escape(r.name || '')}<br><a href="mailto:${escape(r.email)}">${escape(r.email)}</a></td>
-          <td><dl>${JSON.parse(r.rows || '[]').filter(([k]) => !['Name', 'email', 'Sent from'].includes(k)).map(([k, v]) => `<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('')}</dl></td>
+          <td><dl>${JSON.parse(r.rows || '[]').filter(([k]) => !['Name', 'email', 'Sent from', 'Source'].includes(k)).map(([k, v]) => `<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('')}</dl></td>
           <td class="${r.emailed ? 'yes' : 'no'}">${r.emailed ? 'Yes' : 'Not emailed'}</td>
         </tr>`).join('')}</tbody></table>`;
 
@@ -321,6 +327,7 @@ async function handleAdmin(request, env, url) {
       <div><span class="label">Request Info, homes</span><b>${escape(INBOXES.homes)}</b></div>
       <div><span class="label">Request Info, commercial</span><b>${escape(INBOXES.commercial)}</b></div>
       <div><span class="label">Farmhouse, The Merc, and photo bookings</span><b>${escape(INBOXES.events)}</b></div>
+      <div><span class="label">Google Ads landing page</span><b>${escape(INBOXES.ads.join(', '))}</b></div>
     </div>
     <p class="note">A Request Info with both homes and commercial picks goes to both people. Every email comes from Forms@MiddlebrookFarm.com, and Reply goes to the visitor.</p>
 

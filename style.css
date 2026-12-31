@@ -8750,3 +8750,57 @@ html:has(body.map-drawer-open) { overflow: hidden; }
 @media (min-width: 561px) and (max-width: 900px) {
   .ct-lots-exterior { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- Google Ads landing page (/request-more-information) and its thank-you page, December 30, 2026 ----------
+   No menu and no links off the page, so visitors stay with the form. The Privacy and Cookie Policy open in a pop-up. */
+body.lp{background:var(--sand)}
+.lp-bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gutter)}
+.lp-bar img{height:34px;width:auto}
+.lp-bar .lp-bar-cta{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.7);padding:12px 20px;background:transparent;cursor:pointer}
+.lp-hero{position:relative;padding:150px var(--gutter) 120px;background:#2f3326 url('images/middlebrook-neighborhood-residents-walking-home.webp') center/cover no-repeat;color:#fff}
+.lp-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,16,.72),rgba(20,22,16,.25) 70%)}
+.lp-hero-copy{position:relative;max-width:var(--container);margin:0 auto}
+.lp-hero h1{margin:10px 0 16px;font-size:clamp(40px,5vw,68px);font-weight:400;line-height:1.05;max-width:13ch}
+.lp-hero p.lede{max-width:44ch;font-size:18px;line-height:1.6;margin:0}
+.lp-body{padding:0 var(--gutter) 96px}
+.lp-grid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:56px;max-width:var(--container);margin:0 auto;align-items:start}
+.lp-form{position:sticky;top:24px;margin-top:-80px;background:#fff;padding:34px 32px;border:1px solid rgba(62,67,50,.15);box-shadow:var(--shadow-lift);z-index:2}
+.lp-form .ri-interests--rentals{display:none}
+.lp-form .ri-field input,.lp-form .ri-field textarea{font-size:15px}
+.lp-types-head{padding-top:64px}
+.lp-types-head h2{margin:0 0 10px;font-size:clamp(28px,3vw,40px);font-weight:400;color:var(--forest)}
+.lp-types-head p{margin:0 0 36px;max-width:52ch}
+.lp-types{display:grid;gap:22px}
+.lp-type{display:grid;grid-template-columns:220px minmax(0,1fr);background:#fff;border:1px solid rgba(62,67,50,.12)}
+.lp-type img{width:100%;height:100%;min-height:170px;object-fit:cover;display:block}
+.lp-type-copy{padding:22px 26px}
+.lp-type h3{margin:0 0 6px;font-size:24px;font-weight:400;color:var(--forest)}
+.lp-type p{margin:0 0 14px;font-size:15px;line-height:1.6;color:var(--text-soft)}
+.lp-ask{font:600 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard-deep);background:none;border:0;padding:0;cursor:pointer}
+.lp-why{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lp-why div{border-top:2px solid var(--mustard);padding-top:14px}
+.lp-why h3{margin:0 0 6px;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}
+.lp-why p{margin:0;font-size:15px;line-height:1.6;color:var(--text-soft)}
+.lp-foot{padding:28px var(--gutter);text-align:center;font-size:13px;color:var(--text-soft);border-top:1px solid var(--line)}
+.lp-sticky{display:none}
+@media (max-width:980px){
+ .lp-grid{grid-template-columns:1fr;gap:0}
+ .lp-form{position:static;margin-top:-60px;order:-1;padding:26px 20px}
+ .lp-type{grid-template-columns:1fr}.lp-type img{height:200px}
+ .lp-why{grid-template-columns:1fr}
+ .lp-hero{padding:120px var(--gutter) 100px}
+ .lp-bar .lp-bar-cta{display:none}
+ .lp-sticky{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;text-align:center;padding:16px;background:var(--forest);color:#fff;font:600 13px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:0;box-shadow:var(--shadow-lift)}
+}
+.lp-foot button{font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+.lp-policy{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:0;background:#fff;box-shadow:var(--shadow-lift)}
+.lp-policy::backdrop{background:rgba(20,22,16,.55)}
+.lp-policy-inner{padding:44px 40px 36px}
+.lp-policy .cookie-policy-body{padding:0;max-width:none}
+.lp-policy-close{position:sticky;top:0;float:right;margin:12px 12px 0 0;width:40px;height:40px;border:0;background:#fff;cursor:pointer;font-size:26px;line-height:1;color:var(--forest)}
+.lp-thanks{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px var(--gutter);background:#2f3326 url('images/middlebrook-string-lights-vertical.webp') center/cover no-repeat;position:relative;color:#fff;text-align:center}
+.lp-thanks::before{content:"";position:absolute;inset:0;background:rgba(20,22,16,.6)}
+.lp-thanks-copy{position:relative;max-width:620px}
+.lp-thanks h1{margin:10px 0 16px;font-size:clamp(40px,5vw,64px);font-weight:400}
+.lp-thanks p{font-size:18px;line-height:1.6;margin:0 0 14px}
+.lp-thanks .lp-foot{border:0;color:rgba(255,255,255,.8);position:absolute;left:0;right:0;bottom:0}

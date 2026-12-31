@@ -4,6 +4,7 @@
 # (OLD_SITE_ANCHORS) sends each one on to the right new page. Update both together.
 # Old pages crawled December 28, 2026: /, /about, /connect, /contact, /events, /live-in-the-agrihood,
 # /request-more-information, /the-farm, /visit.
+# /request-more-information is its own page again: the Google Ads landing page (request-more-information.html, December 30, 2026).
 # No line for /events: Cloudflare already serves events.html at /events, and a redirect there loops forever.
 
 /about                      /vision.html                    301
@@ -14,8 +15,6 @@
 /contact/                   /our-team.html                  301
 /live-in-the-agrihood       /homes-for-sale.html            301
 /live-in-the-agrihood/      /homes-for-sale.html            301
-/request-more-information   /index.html?request-info        301
-/request-more-information/  /index.html?request-info        301
 /the-farm                   /town-garden.html               301
 /the-farm/                  /town-garden.html               301
 /visit                      /middlebrook-town-center.html   301

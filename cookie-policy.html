@@ -7,11 +7,11 @@
 <link rel="canonical" href="https://middlebrookfarm.com/cookie-policy">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="How middlebrookfarm.com uses cookies, what Google Analytics measures, and how to accept or decline.">
+<meta name="description" content="How middlebrookfarm.com uses cookies, what Google Analytics and our ad tools measure, and how to accept or decline.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Middlebrook Agrihood">
 <meta property="og:title" content="Cookie Policy | Middlebrook Agrihood">
-<meta property="og:description" content="How middlebrookfarm.com uses cookies, what Google Analytics measures, and how to accept or decline.">
+<meta property="og:description" content="How middlebrookfarm.com uses cookies, what Google Analytics and our ad tools measure, and how to accept or decline.">
 <meta property="og:url" content="https://middlebrookfarm.com/cookie-policy">
 <meta property="og:image" content="https://middlebrookfarm.com/images/share/index.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,12 +21,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/tcg6hwg.css">
-<link rel="stylesheet" href="style.css?v=20261230lt">
-<!-- Google Analytics 4 (same property as the old site, G-1YL8F82WJD) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1YL8F82WJD"></script>
-<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} var mbConsent=null; try{mbConsent=localStorage.getItem('mb_cookie_consent');}catch(e){} gtag('consent','default',{analytics_storage: mbConsent==='accepted'?'granted':'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'}); gtag('js', new Date()); gtag('config', 'G-1YL8F82WJD');</script>
+<link rel="stylesheet" href="style.css?v=20261230ad">
+<!-- Google Tag Manager (GTM-53CST8B), December 30, 2026. It runs Google Analytics (G-1YL8F82WJD), the Google Ads conversion,
+     and the Facebook pixel. Consent comes first: analytics and ad cookies stay off until a visitor clicks Accept on the cookie notice
+     (script.js). The Facebook pixel waits for Accept too: until then fbq only queues, and script.js loads it on Accept. -->
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} var mbConsent=null; try{mbConsent=localStorage.getItem('mb_cookie_consent');}catch(e){} var mbOk=mbConsent==='accepted'; gtag('consent','default',{analytics_storage: mbOk?'granted':'denied', ad_storage: mbOk?'granted':'denied', ad_user_data: mbOk?'granted':'denied', ad_personalization: mbOk?'granted':'denied'}); if(!mbOk){!function(w){var f=w.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};w._fbq=f;f.push=f;f.loaded=!0;f.version='2.0';f.queue=[];}(window);}</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-53CST8B');</script>
+<!-- End Google Tag Manager -->
 </head>
 <body>
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-53CST8B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="page-wrap">
     <!-- Top bar above the menu: Upcoming Events, Farm Stand, Open Houses. The words live in this-week.js; edit that file, not this markup. -->
     <div class="topbar" data-topbar hidden></div>
@@ -272,18 +276,20 @@
         <p>Cookies are small text files a website saves in your browser. They help a site remember things between visits, like a choice you made, or count how many people visit a page.</p>
 
         <h2>How we use cookies</h2>
-        <p>We use Google Analytics to see which pages people visit, how they find us, and when someone sends a form or signs up for our newsletter. This helps us keep improving the experience at Middlebrook. Google Analytics only sets its cookies if you choose Accept. If you choose Decline, the site works exactly the same.</p>
+        <p>We use Google Analytics to see which pages people visit, how they find us, and when someone sends a form or signs up for our newsletter. We also use Google Ads and the Meta (Facebook) pixel to see whether our ads lead people to send a request, so we can tell which ads are working. These tools run through Google Tag Manager, and none of them set cookies unless you choose Accept. If you choose Decline, the site works exactly the same.</p>
         <table>
           <thead><tr><th>Cookie</th><th>Who sets it</th><th>Why</th><th>How long</th></tr></thead>
           <tbody>
             <tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Counts visits and how the site is used. Only set if you accept.</td><td>Up to 2 years</td></tr>
+            <tr><td>_gcl_au</td><td>Google Ads</td><td>Tells us when someone who clicked one of our ads sends a request. Only set if you accept.</td><td>Up to 90 days</td></tr>
+            <tr><td>_fbp</td><td>Meta (Facebook)</td><td>Tells us when someone who saw one of our ads visits or sends a request. Only set if you accept.</td><td>Up to 90 days</td></tr>
             <tr><td>mb_cookie_consent</td><td>Middlebrook</td><td>Remembers whether you accepted or declined, so we don't ask on every page. Saved in your browser's local storage.</td><td>Until you clear it</td></tr>
             <tr><td>mb_admin</td><td>Middlebrook</td><td>Keeps Middlebrook staff signed in to the private requests page. Never set for site visitors.</td><td>Up to 30 days</td></tr>
           </tbody>
         </table>
 
         <h2>Other services on our pages</h2>
-        <p>When you sign up for our newsletter, your email address goes to Mailchimp, which sends our emails. Videos on our pages play through YouTube's privacy-enhanced mode. Links to Facebook and Instagram take you to those sites, which have their own cookie policies. We don't use advertising cookies.</p>
+        <p>When you sign up for our newsletter, your email address goes to Mailchimp, which sends our emails. Videos on our pages play through YouTube's privacy-enhanced mode. Links to Facebook and Instagram take you to those sites, which have their own cookie policies. We don't sell your information, and we only use advertising cookies if you accept.</p>
 
         <h2>Changing your choice</h2>
         <p>You can change your choice at any time with <button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button>, also found at the bottom of every page. You can also clear or block cookies in your browser settings.</p>
@@ -398,15 +404,15 @@
   </div>
 
 
-  <script src="testimonials.js?v=20261230lt"></script>
-  <script src="drive-times.js?v=20261230lt"></script>
+  <script src="testimonials.js?v=20261230ad"></script>
+  <script src="drive-times.js?v=20261230ad"></script>
 
 
-  <script src="map.js?v=20261230lt"></script>
-  <script src="listings.js?v=20261230lt"></script>
-  <script src="search.js?v=20261230lt"></script>
-  <script src="request-info.js?v=20261230lt"></script>
-  <script src="events-calendar.js?v=20261230lt"></script>
-  <script src="this-week.js?v=20261230lt"></script>
-  <script src="script.js?v=20261230lt"></script>
+  <script src="map.js?v=20261230ad"></script>
+  <script src="listings.js?v=20261230ad"></script>
+  <script src="search.js?v=20261230ad"></script>
+  <script src="request-info.js?v=20261230ad"></script>
+  <script src="events-calendar.js?v=20261230ad"></script>
+  <script src="this-week.js?v=20261230ad"></script>
+  <script src="script.js?v=20261230ad"></script>
 </body>

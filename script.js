@@ -1168,7 +1168,15 @@ document.addEventListener('change', (event) => {
   const close = () => { if (banner) { banner.remove(); banner = null; } };
   const choose = (value) => {
     save(value);
-    if (window.gtag) gtag('consent', 'update', { analytics_storage: value === 'accepted' ? 'granted' : 'denied' });
+    const ok = value === 'accepted' ? 'granted' : 'denied';
+    if (window.gtag) gtag('consent', 'update', { analytics_storage: ok, ad_storage: ok, ad_user_data: ok, ad_personalization: ok });
+    // The Facebook pixel (run by Tag Manager) only queued until now; Accept loads it and sends what it queued
+    if (value === 'accepted' && window.fbq && !window.fbq.callMethod && !document.querySelector('script[src*="connect.facebook.net"]')) {
+      const fb = document.createElement('script');
+      fb.async = true;
+      fb.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(fb);
+    }
     close();
   };
   const open = () => {
@@ -1178,7 +1186,7 @@ document.addEventListener('change', (event) => {
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Cookie notice');
     banner.innerHTML =
-      '<p class="cookie-notice-text">We use cookies to see how visitors use this site, so we can keep improving the experience at Middlebrook. ' +
+      '<p class="cookie-notice-text">We use cookies to see how visitors use this site and how our ads perform, so we can keep improving the experience at Middlebrook. ' +
       'You can say no, and the site works the same. <a href="cookie-policy.html">Cookie Policy</a></p>' +
       '<div class="cookie-notice-actions">' +
       '<button type="button" class="cookie-notice-btn cookie-notice-btn--decline" data-cookie-choice="declined">Decline</button>' +
