@@ -6657,7 +6657,7 @@ body.map-drawer-open { overflow: hidden; }
 
 /* Home page Live & Build: compact list of home types with their "from" prices (prices fill in from listings.js) */
 .lb-types { margin: 8px 0 28px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.lb-types a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-family: 'Playfair Display', serif; font-size: 18px; color: var(--forest); transition: color 0.2s ease, padding 0.2s ease; }
+.lb-types a, .lb-types-item { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-family: 'Playfair Display', serif; font-size: 18px; color: var(--forest); transition: color 0.2s ease, padding 0.2s ease; }
 .lb-types a:hover { color: var(--mustard-deep); padding-left: 6px; }
 .lb-types .accent { font-size: 20px; letter-spacing: 0.06em; color: var(--mustard-deep); white-space: nowrap; }
 
@@ -8806,3 +8806,6 @@ body.lp{background:var(--sand)}
 .lp-thanks .lp-foot{border:0;color:rgba(255,255,255,.8);position:absolute;left:0;right:0;bottom:0}
 .lp-thanks-btn{display:inline-block;margin-top:18px;padding:16px 30px;border:1px solid rgba(255,255,255,.8);color:#fff;font:600 13px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
 .lp-thanks-btn:hover,.lp-thanks-btn:focus-visible{background:#fff;color:var(--forest)}
+
+/* A business in the list with no page yet (Littlebrook Pediatric Dentistry, December 30, 2026): same row, no link */
+.lb-types-item { cursor: default; }
