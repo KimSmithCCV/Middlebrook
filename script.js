@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Single cards elsewhere on the site that mirror one "This week" item, e.g. data-week-card="Farm Stand".
+  // Single cards elsewhere on the site that mirror one "This week" item, e.g. data-week-card="Middlebrook Farm Stand".
   // If the item is missing or out of its date range, the card keeps its built-in fallback text.
   document.querySelectorAll('[data-week-card]').forEach((card) => {
     const todayIso = new Date().toLocaleDateString('en-CA');

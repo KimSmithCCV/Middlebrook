@@ -26,7 +26,7 @@ window.MIDDLEBROOK_THIS_WEEK = [
     link: { text: 'See the event calendar', href: 'events.html' }
   },
   {
-    label: 'Farm Stand',
+    label: 'Middlebrook Farm Stand',
     // Closed for the season (client, December 14, 2026). In May, switch back to:
     //   title: 'Open daylight hours',
     //   detail: 'Self-service through October. On the shelves: {produce}.',
