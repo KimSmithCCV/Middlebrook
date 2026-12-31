@@ -8804,3 +8804,5 @@ body.lp{background:var(--sand)}
 .lp-thanks h1{margin:10px 0 16px;font-size:clamp(40px,5vw,64px);font-weight:400}
 .lp-thanks p{font-size:18px;line-height:1.6;margin:0 0 14px}
 .lp-thanks .lp-foot{border:0;color:rgba(255,255,255,.8);position:absolute;left:0;right:0;bottom:0}
+.lp-thanks-btn{display:inline-block;margin-top:18px;padding:16px 30px;border:1px solid rgba(255,255,255,.8);color:#fff;font:600 13px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.lp-thanks-btn:hover,.lp-thanks-btn:focus-visible{background:#fff;color:var(--forest)}
